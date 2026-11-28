@@ -167,7 +167,7 @@ const ImageStage = ({ src, alt, onError }: { src: string; alt: string; onError: 
           <button type="button" className={toolBtn} onClick={() => applyZoom(zoom - 0.5)} disabled={zoom <= MIN_ZOOM} aria-label="Zoom out">
             <ZoomOut className="w-5 h-5" />
           </button>
-          <span className="w-12 text-center text-[13px] font-medium text-white tabular" aria-live="polite">
+          <span className="w-12 text-center text-sm font-medium text-white tabular" aria-live="polite">
             {Math.round(zoom * 100)}%
           </span>
           <button type="button" className={toolBtn} onClick={() => applyZoom(zoom + 0.5)} disabled={zoom >= MAX_ZOOM} aria-label="Zoom in">
@@ -310,7 +310,7 @@ export const DocumentViewerModal: React.FC<DocumentViewerModalProps> = ({ isOpen
             {docType === 'IMAGE' ? <ImageIcon className="w-4 h-4" /> : <FileText className="w-4 h-4" />}
           </span>
           <div className="min-w-0">
-            <h3 className="text-[15px] font-medium text-white truncate leading-tight">{title || 'Document'}</h3>
+            <h3 className="text-base font-medium text-white truncate leading-tight">{title || 'Document'}</h3>
             <p className="text-xs text-white/50">{TYPE_LABEL[docType]}</p>
           </div>
         </div>

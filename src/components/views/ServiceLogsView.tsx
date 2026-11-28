@@ -148,7 +148,7 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
             role="tab"
             aria-selected={activeSubTab === tab.key}
             onClick={() => setActiveSubTab(tab.key as typeof activeSubTab)}
-            className={`h-8 px-4 rounded-lg text-[13px] font-medium transition-colors ${
+            className={`h-8 px-4 rounded-lg text-sm font-medium transition-colors ${
               activeSubTab === tab.key ? 'bg-surface text-ink-1 shadow-sm' : 'text-ink-2 hover:text-ink-1'
             }`}
           >
@@ -219,11 +219,11 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                   <li key={service.id} className="px-4 sm:px-5 py-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <h3 className="text-[15px] font-medium text-ink-1 truncate flex items-center gap-2">
+                        <h3 className="text-base font-medium text-ink-1 truncate flex items-center gap-2">
                           <span className="truncate">{service.serviceCenter || 'Bajaj Authorized Centre'}</span>
                           {service.documentUrl && (
                             <span
-                              className="shrink-0 inline-flex items-center gap-1 h-5 px-1.5 rounded bg-info-bg text-info-fg text-[11px] font-medium"
+                              className="shrink-0 inline-flex items-center gap-1 h-5 px-1.5 rounded bg-info-bg text-info-fg text-xs font-medium"
                               title={docType === 'PDF' ? 'PDF invoice attached' : 'Photo attached'}
                             >
                               {docType === 'PDF' ? <FileText className="w-3 h-3" /> : <ImageIcon className="w-3 h-3" />}
@@ -231,19 +231,19 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                             </span>
                           )}
                         </h3>
-                        <p className="text-[13px] text-ink-2 mt-0.5 tabular">
+                        <p className="text-sm text-ink-2 mt-0.5 tabular">
                           {[dateLabel, service.serviceType, `${(service.odometer || 0).toLocaleString('en-IN')} km`]
                             .filter(Boolean)
                             .join(' · ')}
                         </p>
                       </div>
-                      <div className="text-[15px] font-semibold text-ink-1 tabular shrink-0">
+                      <div className="text-base font-semibold text-ink-1 tabular shrink-0">
                         ₹{(service.totalCost || 0).toLocaleString('en-IN')}
                       </div>
                     </div>
 
                     {service.notes && (
-                      <p className="mt-2 text-[13px] text-ink-2 leading-relaxed max-w-2xl">{service.notes}</p>
+                      <p className="mt-2 text-sm text-ink-2 leading-relaxed max-w-2xl">{service.notes}</p>
                     )}
 
                     {(service.documentUrl || isOwnerMode) && (
@@ -255,7 +255,7 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                               title: `${service.serviceType} Bill (${service.date ? service.date.split('T')[0] : ''})`,
                               url: service.documentUrl!
                             })}
-                            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-blue-600 hover:text-blue-700"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700"
                           >
                             {docType === 'PDF' ? <FileText className="w-4 h-4" /> : <ImageIcon className="w-4 h-4" />}
                             View invoice
@@ -352,7 +352,7 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                         <span className="text-xs font-bold text-ink-3">
                           #{interval.id}
                         </span>
-                        <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${
+                        <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                           isCompleted
                             ? 'bg-blue-100 text-blue-800'
                             : isMissed
@@ -375,7 +375,7 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                       {/* Service checklist — expand/collapse */}
                       <div className={`grid transition-all duration-300 ${isExpanded ? 'grid-rows-[1fr] opacity-100 mt-2.5' : 'grid-rows-[0fr] opacity-0'}`}>
                         <div className="overflow-hidden">
-                          <ul className="text-[11px] text-ink-2 leading-relaxed pb-0.5 space-y-0.5">
+                          <ul className="text-xs text-ink-2 leading-relaxed pb-0.5 space-y-0.5">
                             {checklistFor(interval.id).map((it) => (
                               <li key={it.rowId}>
                                 <span className="text-ink-1 font-medium">{it.name}</span>: {it.action}
@@ -386,7 +386,7 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-2.5 border-t border-slate-200/50 flex items-center justify-between text-[11px]">
+                    <div className="mt-4 pt-2.5 border-t border-slate-200/50 flex items-center justify-between text-xs">
                       <span className="text-ink-3">{interval.km.toLocaleString('en-IN')} km mark</span>
                       <span className={`font-bold flex items-center gap-1 ${
                         isCompleted ? 'text-blue-700' : isMissed || isCurrentTarget ? 'text-red-700' : 'text-ink-3'

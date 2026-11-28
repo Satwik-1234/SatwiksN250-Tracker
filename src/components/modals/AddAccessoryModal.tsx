@@ -104,7 +104,7 @@ export const AddAccessoryModal: React.FC<AddAccessoryModalProps> = ({ isOpen, on
           </SheetField>
           <SheetField label="Cost">
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[15px] text-ink-3">₹</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base text-ink-3">₹</span>
               <input
                 type="number"
                 required
@@ -149,7 +149,7 @@ export const AddAccessoryModal: React.FC<AddAccessoryModalProps> = ({ isOpen, on
           />
         </SheetField>
 
-        <button type="submit" className="btn btn-accent w-full !h-12 text-[15px]">
+        <button type="submit" className="btn btn-accent w-full !h-12 text-base">
           {editData ? 'Save changes' : 'Save item'}
         </button>
       </form>

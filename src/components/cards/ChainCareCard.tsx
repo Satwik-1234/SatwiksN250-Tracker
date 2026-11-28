@@ -147,7 +147,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
 
           <div className="bg-slate-50/80 rounded-xl p-3 border border-[var(--color-border)]">
             <span className="text-xs text-ink-2 block font-medium">Factory Guideline</span>
-            <span className="text-[11px] font-bold text-ink-2 block mt-0.5">Keep O-rings wet</span>
+            <span className="text-xs font-bold text-ink-2 block mt-0.5">Keep O-rings wet</span>
             <span className="text-xs text-ink-2 block mt-0.5 leading-tight">
               Wash with diesel/SAE 90 (50:50). Never use petrol.
             </span>

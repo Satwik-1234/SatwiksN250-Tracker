@@ -294,8 +294,8 @@ export const Navigation: React.FC<NavigationProps> = ({
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="flex-1 min-w-0">
-                      <span className="block text-[15px] font-medium text-[var(--color-text-1)]">{label}</span>
-                      <span className="block text-[13px] text-[var(--color-text-2)] truncate">{description}</span>
+                      <span className="block text-base font-medium text-[var(--color-text-1)]">{label}</span>
+                      <span className="block text-sm text-[var(--color-text-2)] truncate">{description}</span>
                     </span>
                     <ChevronRight className="h-4 w-4 text-[var(--color-text-3)]" />
                   </button>

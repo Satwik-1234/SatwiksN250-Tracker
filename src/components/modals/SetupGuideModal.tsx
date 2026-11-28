@@ -89,7 +89,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <span className="text-xs font-bold text-white block">Sync Status</span>
-                <span className="text-[11px] text-ink-3 block truncate">
+                <span className="text-xs text-ink-3 block truncate">
                   {config.lastSyncedAt
                     ? `Last rewritten: ${new Date(config.lastSyncedAt).toLocaleString('en-IN')}`
                     : 'Never synced yet'}
@@ -106,7 +106,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
               </button>
             </div>
             {syncStatus && (
-              <p className={`text-[11px] ${syncStatus.ok ? 'text-blue-400' : 'text-red-400'}`}>
+              <p className={`text-xs ${syncStatus.ok ? 'text-blue-400' : 'text-red-400'}`}>
                 {syncStatus.ok ? '✓' : '✗'} {syncStatus.message}
                 {syncStatus.counts
                   ? ` · ${syncStatus.counts.fuelLogs} fuels, ${syncStatus.counts.trips} trips, ${syncStatus.counts.services} services, ${syncStatus.counts.accessories} accessories`
@@ -204,10 +204,10 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
             </div>
 
             <div className="pl-8">
-              <pre className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-[11px] text-blue-300 max-h-40 overflow-y-auto no-scrollbar">
+              <pre className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-blue-300 max-h-40 overflow-y-auto no-scrollbar">
                 {scriptCode}
               </pre>
-              <p className="text-[11px] text-red-400/90 mt-2 flex items-start gap-1.5">
+              <p className="text-xs text-red-400/90 mt-2 flex items-start gap-1.5">
                 <RefreshCw className="h-3 w-3 mt-0.5 shrink-0" />
                 <span>
                   v2 script rewrites <strong>5 tabs</strong> (Fuel Logs, Trips, Service Logs, Accessories, Chain Care).

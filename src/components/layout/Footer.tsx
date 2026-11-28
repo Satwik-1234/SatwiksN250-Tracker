@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ isOwnerMode, onOpenSetupModal })
           </div>
           <div className="flex flex-col">
             <p className="text-sm font-semibold text-ink-1">N250 Fuel Tracker</p>
-            <p className="text-[11px] text-ink-3 font-mono">249cc · 14L tank · MY2025 · Bajaj Pulsar</p>
+            <p className="text-xs text-ink-3 font-mono">249cc · 14L tank · MY2025 · Bajaj Pulsar</p>
           </div>
         </div>
 

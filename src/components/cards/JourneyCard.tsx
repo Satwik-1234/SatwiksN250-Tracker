@@ -26,7 +26,7 @@ export const JourneyCard: React.FC<{ logs: FuelLog[]; odometer: number }> = ({ l
 
   return (
     <section className="card p-5 sm:p-6 overflow-hidden">
-      <p className="font-display italic font-bold text-[13px] tracking-[0.2em] text-accent">THE ROAD SO FAR</p>
+      <p className="font-display italic font-bold text-sm tracking-[0.2em] text-accent">THE ROAD SO FAR</p>
       <div className="flex items-start justify-between gap-3">
         <h2 className="font-display italic font-bold text-[26px] sm:text-[32px] leading-tight text-ink-1 mt-1">
           {days} days. {odometer.toLocaleString('en-IN')} km.
@@ -48,10 +48,10 @@ export const JourneyCard: React.FC<{ logs: FuelLog[]; odometer: number }> = ({ l
         {stops.map((m) => (
           <div key={m} className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center" style={{ left: `${(m / end) * 100}%` }}>
             <span className={`w-3.5 h-3.5 rounded-full border-2 ${odometer >= m ? 'bg-accent border-accent' : 'bg-surface border-[var(--color-text-1)]'}`} />
-            <span className="absolute top-5 text-[11px] text-ink-2 tabular whitespace-nowrap">{m >= 1000 ? `${m / 1000}k` : m}</span>
+            <span className="absolute top-5 text-xs text-ink-2 tabular whitespace-nowrap">{m >= 1000 ? `${m / 1000}k` : m}</span>
           </div>
         ))}
-        <div className="absolute -top-[26px] -translate-x-1/2 text-[11px] font-semibold text-accent tabular whitespace-nowrap" style={{ left: `${pos}%` }}>▼ you</div>
+        <div className="absolute -top-[26px] -translate-x-1/2 text-xs font-semibold text-accent tabular whitespace-nowrap" style={{ left: `${pos}%` }}>▼ you</div>
       </div>
 
       <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[var(--color-border)] rounded-xl overflow-hidden tabular">
@@ -62,8 +62,8 @@ export const JourneyCard: React.FC<{ logs: FuelLog[]; odometer: number }> = ({ l
           ['Best tank', best ? `${best.toFixed(1)} km/L` : '—'],
         ].map(([k, v]) => (
           <div key={k} className="bg-surface px-3.5 py-3">
-            <dt className="text-[12px] text-ink-2">{k}</dt>
-            <dd className="font-display italic font-bold text-[22px] text-ink-1 leading-tight">{v}</dd>
+            <dt className="text-xs text-ink-2">{k}</dt>
+            <dd className="readout text-[22px] text-ink-1 leading-tight">{v}</dd>
           </div>
         ))}
       </dl>

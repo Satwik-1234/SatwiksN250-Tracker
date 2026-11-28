@@ -58,10 +58,10 @@ const Readout = ({
   hint?: string;
 }) => (
   <div className="bg-[#1b1e25] px-5 py-4 sm:px-6 min-w-0">
-    <div className="text-[13px] text-white/50">{label}</div>
+    <div className="text-sm text-white/50">{label}</div>
     <div className="mt-1 flex items-baseline gap-1">
       <span className="font-display text-[28px] leading-none font-semibold tabular">{children}</span>
-      {unit && <span className="text-[13px] text-white/50">{unit}</span>}
+      {unit && <span className="text-sm text-white/50">{unit}</span>}
     </div>
     {hint && <div className="mt-0.5 text-xs text-white/35 truncate">{hint}</div>}
   </div>
@@ -82,7 +82,7 @@ const SectionCard = ({
 }) => (
   <section className="card overflow-hidden h-full">
     <div className="flex items-center justify-between px-5 sm:px-6 pt-5 pb-3">
-      <h2 className="text-[15px] font-semibold text-ink-1 flex items-center gap-2">
+      <h2 className="text-base font-semibold text-ink-1 flex items-center gap-2">
         <Icon className="h-4 w-4 text-ink-3" />
         {title}
       </h2>
@@ -90,7 +90,7 @@ const SectionCard = ({
         <button
           type="button"
           onClick={onAction}
-          className="group text-[13px] font-medium text-ink-1 hover:text-accent flex items-center gap-1"
+          className="group text-sm font-medium text-ink-1 hover:text-accent flex items-center gap-1"
         >
           {actionLabel}
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -220,14 +220,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
-            <h2 className="text-[15px] font-semibold text-ink-1">{insight.title}</h2>
-            <p className="text-[14px] text-ink-2 mt-0.5 leading-relaxed">{insight.body}</p>
+            <h2 className="text-base font-semibold text-ink-1">{insight.title}</h2>
+            <p className="text-sm text-ink-2 mt-0.5 leading-relaxed">{insight.body}</p>
           </div>
           {insight.tone === 'warn' && (
             <button
               type="button"
               onClick={() => onNavigateTab('console')}
-              className="text-[13px] font-medium text-ink-1 hover:text-accent shrink-0 mt-0.5"
+              className="text-sm font-medium text-ink-1 hover:text-accent shrink-0 mt-0.5"
             >
               Open console
             </button>
@@ -242,7 +242,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           <div className="min-w-0">
             {avg > 0 ? (
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-2 text-[13px]">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-2 text-sm">
                 <span className="inline-flex items-center h-6 px-2.5 rounded-full bg-white/10 text-white font-medium">
                   {economyRating(avg)}
                 </span>
@@ -268,7 +268,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 )}
               </div>
             ) : (
-              <p className="text-[13px] text-white/60 text-center lg:text-left">
+              <p className="text-sm text-white/60 text-center lg:text-left">
                 Fill the tank to full twice and your real mileage shows up here.
               </p>
             )}
@@ -313,7 +313,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-full flex items-center justify-center text-[13px] text-white/40">
+                <div className="h-full flex items-center justify-center text-sm text-white/40">
                   Mileage trend appears after a few full tanks
                 </div>
               )}
@@ -327,7 +327,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigateTab('console')}
-            className="text-[12px] text-white/60 hover:text-white flex items-center gap-1 shrink-0"
+            className="text-xs text-white/60 hover:text-white flex items-center gap-1 shrink-0"
           >
             Open console <ArrowRight className="h-3 w-3" />
           </button>

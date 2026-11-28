@@ -82,8 +82,8 @@ export const CareCard: React.FC<CareCardProps> = ({
       {!bare && (
         <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--color-border)]">
           <div>
-            <h2 className="text-[15px] font-semibold text-ink-1">Routine care</h2>
-            <p className="text-[13px] text-ink-2 mt-0.5">
+            <h2 className="text-base font-semibold text-ink-1">Routine care</h2>
+            <p className="text-sm text-ink-2 mt-0.5">
               {overdueCount > 0 ? `${overdueCount} ${overdueCount === 1 ? 'task' : 'tasks'} overdue` : 'Everything on schedule'}
             </p>
           </div>
@@ -111,16 +111,16 @@ export const CareCard: React.FC<CareCardProps> = ({
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-ink-1 truncate">{view.def.label}</p>
-                    <p className="text-[12px] text-ink-2 truncate">{view.def.detail}</p>
+                    <p className="text-xs text-ink-2 truncate">{view.def.detail}</p>
                   </div>
                 </div>
-                <span className={`shrink-0 inline-flex items-center h-6 px-2 rounded-full text-[12px] font-medium ${t.pill}`}>
+                <span className={`shrink-0 inline-flex items-center h-6 px-2 rounded-full text-xs font-medium ${t.pill}`}>
                   {statusWord[view.status]}
                 </span>
               </div>
 
               <div className="mt-3">
-                <div className="flex items-center justify-between text-[12px] mb-1.5">
+                <div className="flex items-center justify-between text-xs mb-1.5">
                   <span className={t.text}>{careStatusLabel(view)}</span>
                   <span className="text-ink-3 tabular">
                     every {view.def.interval.toLocaleString('en-IN')} {view.def.unit}
@@ -135,7 +135,7 @@ export const CareCard: React.FC<CareCardProps> = ({
                 <button
                   type="button"
                   onClick={() => handleDone(view)}
-                  className={`flex-1 h-9 rounded-lg text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors ${
+                  className={`flex-1 h-9 rounded-lg text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors ${
                     view.status === 'overdue'
                       ? 'bg-[var(--color-inverse)] text-[var(--color-inverse-fg)] hover:opacity-90'
                       : 'border border-[var(--color-border)] text-ink-2 hover:bg-surface-2'
@@ -174,10 +174,10 @@ export const CareCard: React.FC<CareCardProps> = ({
         })}
       </ul>
       {attentionOnly && shown.length === 0 && (
-        <p className="text-[14px] text-ink-2">Nothing needs attention right now.</p>
+        <p className="text-sm text-ink-2">Nothing needs attention right now.</p>
       )}
       {onOpenConsole && (
-        <button type="button" onClick={onOpenConsole} className="mt-4 text-[13px] font-medium text-ink-1 hover:text-accent">
+        <button type="button" onClick={onOpenConsole} className="mt-4 text-sm font-medium text-ink-1 hover:text-accent">
           Open console for all {tasks.length + 1} items
         </button>
       )}

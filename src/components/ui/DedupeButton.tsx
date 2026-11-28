@@ -40,8 +40,8 @@ export const DedupeButton: React.FC = () => {
 
   return (
     <div className="card p-5">
-      <h2 className="text-[15px] font-semibold text-ink-1">Duplicate records</h2>
-      <p className="text-[13px] text-ink-2 mt-1">Finds identical copies of fuel logs, services, gear and trips. One copy of each is always kept.</p>
+      <h2 className="text-base font-semibold text-ink-1">Duplicate records</h2>
+      <p className="text-sm text-ink-2 mt-1">Finds identical copies of fuel logs, services, gear and trips. One copy of each is always kept.</p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button type="button" className="btn btn-secondary btn-sm" disabled={state.busy} onClick={scan}>{state.busy ? 'Working…' : 'Check for duplicates'}</button>
         {state.found > 0 && (
@@ -50,7 +50,7 @@ export const DedupeButton: React.FC = () => {
           </button>
         )}
       </div>
-      {state.msg && <p className="mt-2 text-[13px] text-ink-2" role="status">{state.msg}</p>}
+      {state.msg && <p className="mt-2 text-sm text-ink-2" role="status">{state.msg}</p>}
     </div>
   );
 };

@@ -16,12 +16,12 @@ export const OwnershipCard: React.FC<{ odometer: number }> = ({ odometer }) => {
   ];
   return (
     <section className="card p-5">
-      <p className="font-display italic font-bold text-[13px] tracking-[0.2em] text-accent">WARRANTY CLOCK</p>
+      <p className="font-display italic font-bold text-sm tracking-[0.2em] text-accent">WARRANTY CLOCK</p>
       <h2 className="font-display italic font-bold text-[26px] text-ink-1 leading-tight">5 years or 75,000 km</h2>
       <div className="mt-3 space-y-3 tabular">
         {bars.map(([k, p, note]) => (
           <div key={k}>
-            <div className="flex justify-between text-[13px]">
+            <div className="flex justify-between text-sm">
               <span className="text-ink-2">{k}</span>
               <span className="text-ink-1 font-medium">{note}</span>
             </div>

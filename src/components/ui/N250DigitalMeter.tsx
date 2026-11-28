@@ -61,7 +61,7 @@ export const N250DigitalMeter: React.FC<N250DigitalMeterProps> = ({ metrics, lat
             
             {/* 1. TOP SWEEPING TACHOMETER BAR (x1000 RPM) */}
             <div className="space-y-1">
-              <div className="flex items-center justify-between text-[11px] text-ink-3 font-bold tracking-normal px-1">
+              <div className="flex items-center justify-between text-xs text-ink-3 font-bold tracking-normal px-1">
                 <span>x1000 rpm</span>
                 <div className="flex space-x-2 sm:space-x-4">
                   <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
@@ -109,7 +109,7 @@ export const N250DigitalMeter: React.FC<N250DigitalMeterProps> = ({ metrics, lat
               
               {/* Left: Vertical Fuel Gauge */}
               <div className="col-span-3 sm:col-span-2 flex flex-col items-center space-y-1 bg-slate-950 p-2 rounded-xl border border-slate-800/80">
-                <div className="flex items-center space-x-1 text-[11px] text-red-400 font-bold">
+                <div className="flex items-center space-x-1 text-xs text-red-400 font-bold">
                   <Fuel className="h-3 w-3" />
                   <span>FUEL</span>
                 </div>
@@ -132,12 +132,12 @@ export const N250DigitalMeter: React.FC<N250DigitalMeterProps> = ({ metrics, lat
                     );
                   })}
                 </div>
-                <span className="text-[11px] text-ink-3 font-bold">{fuelPercentage.toFixed(0)}%</span>
+                <span className="text-xs text-ink-3 font-bold">{fuelPercentage.toFixed(0)}%</span>
               </div>
 
               {/* Center Left: Boxed Gear Indicator */}
               <div className="col-span-2 flex flex-col items-center justify-center">
-                <div className="text-[11px] text-ink-3 font-bold mb-1">GEAR</div>
+                <div className="text-xs text-ink-3 font-bold mb-1">GEAR</div>
                 <div className="h-14 w-12 rounded-xl bg-slate-950 border-2 border-blue-500/50 flex items-center justify-center text-2xl font-semibold text-blue-300 shadow-md shadow-blue-500/20">
                   N
                 </div>
@@ -145,7 +145,7 @@ export const N250DigitalMeter: React.FC<N250DigitalMeterProps> = ({ metrics, lat
 
               {/* Center Right: HUGE SLANTED DIGITAL SPEEDOMETER */}
               <div className="col-span-4 flex flex-col items-center justify-center">
-                <div className="text-4xl sm:text-6xl font-semibold tracking-tight text-white italic drop-shadow-lg">
+                <div className="text-4xl sm:text-6xl font-semibold tracking-tight text-white drop-shadow-lg">
                   00
                 </div>
                 <span className="text-xs font-medium text-ink-2 font-sans">
@@ -155,14 +155,14 @@ export const N250DigitalMeter: React.FC<N250DigitalMeterProps> = ({ metrics, lat
 
               {/* Right: TFT Navigation Wheel & Bluetooth Status */}
               <div className="col-span-3 flex flex-col items-center justify-center bg-slate-950 p-2 rounded-xl border border-slate-800/80 text-ink-3 space-y-1">
-                <div className="flex items-center space-x-1 text-[11px] text-blue-400 font-bold">
+                <div className="flex items-center space-x-1 text-xs text-blue-400 font-bold">
                   <Bluetooth className="h-3 w-3" />
                   <span>CONNECTED</span>
                 </div>
                 <div className="h-10 w-10 rounded-full border border-blue-500/40 flex items-center justify-center text-blue-400 bg-[var(--color-text-1)] shadow-sm">
                   <Compass className="h-5 w-5 animate-spin-slow" />
                 </div>
-                <span className="text-[11px] text-ink-3">TURN BY TURN</span>
+                <span className="text-xs text-ink-3">TURN BY TURN</span>
               </div>
             </div>
 
@@ -218,7 +218,7 @@ export const N250DigitalMeter: React.FC<N250DigitalMeterProps> = ({ metrics, lat
             </div>
 
             {/* ABS Warning Light */}
-            <div className="h-7 w-7 rounded-full bg-red-950/80 border border-red-500/60 flex items-center justify-center text-red-400 font-bold text-[11px]">
+            <div className="h-7 w-7 rounded-full bg-red-950/80 border border-red-500/60 flex items-center justify-center text-red-400 font-bold text-xs">
               (ABS)
             </div>
 

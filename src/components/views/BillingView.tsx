@@ -163,7 +163,7 @@ export const BillingView: React.FC<BillingViewProps> = ({ logs, services, access
 
       {/* Month total + split */}
       <section className="card p-5 sm:p-6">
-        <div className="text-[13px] text-ink-2">Total for {months[selectedMonth]}</div>
+        <div className="text-sm text-ink-2">Total for {months[selectedMonth]}</div>
         <div className="mt-1 text-4xl font-semibold text-ink-1 tracking-tight tabular">{inr(monthlyTotal)}</div>
 
         {monthlyTotal > 0 && (
@@ -175,14 +175,14 @@ export const BillingView: React.FC<BillingViewProps> = ({ logs, services, access
         )}
 
         <div className="mt-4">
-          <div className="flex items-center justify-between gap-3 text-[13px] text-ink-2">
+          <div className="flex items-center justify-between gap-3 text-sm text-ink-2">
             <label htmlFor="budget">Monthly budget</label>
-            <input id="budget" type="number" inputMode="numeric" placeholder="₹ amount" value={budget} onChange={(e) => saveBudget(e.target.value)} className="w-28 h-8 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-[13px] text-ink-1 tabular outline-none focus:border-slate-500" />
+            <input id="budget" type="number" inputMode="numeric" placeholder="₹ amount" value={budget} onChange={(e) => saveBudget(e.target.value)} className="w-28 h-8 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-slate-500" />
           </div>
           {Number(budget) > 0 && (
             <div className="mt-2">
               <div className="h-1.5 rounded-full bg-surface-2 overflow-hidden"><div className={`h-full rounded-full ${monthlyTotal > Number(budget) ? 'bg-accent' : 'bg-[var(--color-data)]'}`} style={{ width: `${Math.min(100, (monthlyTotal / Number(budget)) * 100)}%` }} /></div>
-              <p className={`mt-1 text-[12px] tabular ${monthlyTotal > Number(budget) ? 'text-accent font-medium' : 'text-ink-2'}`}>{monthlyTotal > Number(budget) ? `${inr(monthlyTotal - Number(budget))} over budget` : `${inr(Number(budget) - monthlyTotal)} left of ${inr(Number(budget))}`}</p>
+              <p className={`mt-1 text-xs tabular ${monthlyTotal > Number(budget) ? 'text-accent font-medium' : 'text-ink-2'}`}>{monthlyTotal > Number(budget) ? `${inr(monthlyTotal - Number(budget))} over budget` : `${inr(Number(budget) - monthlyTotal)} left of ${inr(Number(budget))}`}</p>
             </div>
           )}
         </div>
@@ -194,7 +194,7 @@ export const BillingView: React.FC<BillingViewProps> = ({ logs, services, access
             { label: 'Gear', value: monthlyAccessory, dot: 'bg-accent' },
           ].map((c) => (
             <div key={c.label}>
-              <dt className="flex items-center gap-1.5 text-[13px] text-ink-2">
+              <dt className="flex items-center gap-1.5 text-sm text-ink-2">
                 <span className={`w-2 h-2 rounded-full ${c.dot}`} />
                 {c.label}
               </dt>
@@ -206,7 +206,7 @@ export const BillingView: React.FC<BillingViewProps> = ({ logs, services, access
 
       {hasData ? (
         <section className="card overflow-hidden">
-          <h2 className="px-5 pt-5 pb-3 text-[15px] font-semibold text-ink-1">
+          <h2 className="px-5 pt-5 pb-3 text-base font-semibold text-ink-1">
             {lineItems.length} {lineItems.length === 1 ? 'expense' : 'expenses'}
           </h2>
           <ul className="divide-y divide-[var(--color-border)] border-t border-[var(--color-border)]">
@@ -217,7 +217,7 @@ export const BillingView: React.FC<BillingViewProps> = ({ logs, services, access
                 <li key={item.id} className="flex items-center justify-between gap-4 px-5 py-3">
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-ink-1 truncate">{item.title}</p>
-                    <p className="text-[13px] text-ink-2 mt-0.5">
+                    <p className="text-sm text-ink-2 mt-0.5">
                       {[day, item.kind].filter(Boolean).join(' · ')}
                     </p>
                   </div>

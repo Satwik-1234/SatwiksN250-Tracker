@@ -131,17 +131,17 @@ export const AccessoriesView: React.FC<AccessoriesViewProps> = ({
 
                 <div className="p-5 flex flex-col flex-1">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-[15px] font-semibold text-ink-1 leading-snug">{item.itemName}</h3>
-                    <span className="text-[15px] font-semibold text-ink-1 tabular shrink-0">
+                    <h3 className="text-base font-semibold text-ink-1 leading-snug">{item.itemName}</h3>
+                    <span className="text-base font-semibold text-ink-1 tabular shrink-0">
                       ₹{(item.cost || 0).toLocaleString('en-IN')}
                     </span>
                   </div>
-                  <p className="text-[13px] text-ink-2 mt-0.5">
+                  <p className="text-sm text-ink-2 mt-0.5">
                     {[titleCase(item.category || ''), item.brand, purchased].filter(Boolean).join(' · ')}
                   </p>
 
                   {item.notes && (
-                    <p className="text-[13px] text-ink-2 leading-relaxed mt-2.5 line-clamp-3">{item.notes}</p>
+                    <p className="text-sm text-ink-2 leading-relaxed mt-2.5 line-clamp-3">{item.notes}</p>
                   )}
 
                   {(hasBill || isOwnerMode) && (
@@ -150,7 +150,7 @@ export const AccessoriesView: React.FC<AccessoriesViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setViewingDoc({ title: item.itemName, url: item.photoUrl! })}
-                          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-blue-600 hover:text-blue-700"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700"
                         >
                           <FileText className="w-4 h-4" />
                           View bill

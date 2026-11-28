@@ -17,7 +17,7 @@ export const PageHeader = ({
     <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
       <div className="min-w-0">
         <h1 className="page-title text-ink-1">{title}</h1>
-        {subtitle && <p className="text-[15px] text-ink-2 mt-1.5">{subtitle}</p>}
+        {subtitle && <p className="text-base text-ink-2 mt-1.5">{subtitle}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
@@ -46,10 +46,10 @@ export const StatStrip = ({ items }: { items: StatItem[] }) => (
           items.length % 2 === 1 && i === items.length - 1 ? 'col-span-2 lg:col-span-1' : ''
         }`}
       >
-        <div className="text-[13px] text-ink-2 truncate">{item.label}</div>
+        <div className="text-sm text-ink-2 truncate">{item.label}</div>
         <div className="mt-1 flex items-baseline gap-1 min-w-0">
           <span className="font-display text-[26px] leading-none font-semibold text-ink-1 tabular truncate">{item.value}</span>
-          {item.unit && <span className="text-[13px] text-ink-2 shrink-0">{item.unit}</span>}
+          {item.unit && <span className="text-sm text-ink-2 shrink-0">{item.unit}</span>}
         </div>
         {item.hint && <div className="mt-0.5 text-xs text-ink-3 truncate">{item.hint}</div>}
       </div>
@@ -71,7 +71,7 @@ export const Chip = ({
     type="button"
     onClick={onClick}
     aria-pressed={active}
-    className={`h-8 px-3 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors ${
+    className={`h-8 px-3 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
       active
         ? 'bg-[var(--color-text-1)] text-white'
         : 'bg-surface border border-[var(--color-border)] text-ink-2 hover:bg-surface-2 hover:text-ink-1'
@@ -124,7 +124,7 @@ export const EmptyState = ({
     <div className="w-11 h-11 rounded-full bg-surface-2 flex items-center justify-center mx-auto">
       <Icon className="h-5 w-5 text-ink-3" />
     </div>
-    <p className="mt-3 text-[15px] font-semibold text-ink-1">{title}</p>
+    <p className="mt-3 text-base font-semibold text-ink-1">{title}</p>
     {body && <p className="mt-1 text-sm text-ink-2 max-w-sm mx-auto">{body}</p>}
     {action && <div className="mt-4">{action}</div>}
   </div>

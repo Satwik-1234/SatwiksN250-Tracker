@@ -51,10 +51,10 @@ export const PreRideCheck: React.FC = () => {
     <section className="card p-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="font-display italic font-bold text-[13px] tracking-[0.2em] text-accent">PRE-RIDE</p>
+          <p className="font-display italic font-bold text-sm tracking-[0.2em] text-accent">PRE-RIDE</p>
           <h2 className="font-display italic font-bold text-[24px] text-ink-1 leading-tight">{ready ? 'Clear to ride.' : '30-second walk-around'}</h2>
         </div>
-        <span className={`font-display italic font-bold text-[22px] tabular ${ready ? 'text-[var(--color-data)]' : 'text-ink-3'}`}>
+        <span className={`readout text-[22px] ${ready ? 'text-[var(--color-data)]' : 'text-ink-3'}`}>
           {done.length}/{ITEMS.length}
         </span>
       </div>
@@ -73,8 +73,8 @@ export const PreRideCheck: React.FC = () => {
                   {on && <Check className="w-3 h-3" strokeWidth={3} />}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[14px] font-medium text-ink-1">{t}</span>
-                  <span className="block text-[11px] text-ink-2 truncate">{s}</span>
+                  <span className="block text-sm font-medium text-ink-1">{t}</span>
+                  <span className="block text-xs text-ink-2 truncate">{s}</span>
                 </span>
               </button>
             </li>

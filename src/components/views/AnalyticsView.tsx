@@ -28,8 +28,8 @@ interface AnalyticsViewProps {
 
 const SectionHeader = ({ title, sub }: { title: string; sub?: string }) => (
   <div className="mb-4">
-    <h2 className="text-[15px] font-semibold text-ink-1">{title}</h2>
-    {sub && <p className="text-[13px] text-ink-2 mt-0.5">{sub}</p>}
+    <h2 className="text-base font-semibold text-ink-1">{title}</h2>
+    {sub && <p className="text-sm text-ink-2 mt-0.5">{sub}</p>}
   </div>
 );
 
@@ -295,7 +295,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, ser
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left tabular">
             <thead>
-              <tr className="border-y border-[var(--color-border)] text-[13px] text-ink-2">
+              <tr className="border-y border-[var(--color-border)] text-sm text-ink-2">
                 <th className="py-2.5 pl-5 sm:pl-6 pr-4 font-medium">Brand</th>
                 <th className="py-2.5 px-4 font-medium w-[32%] min-w-[140px]">Share of fuel</th>
                 <th className="py-2.5 px-4 font-medium text-right">Spent</th>
@@ -308,7 +308,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, ser
                 <tr key={b.name}>
                   <td className="py-3 pl-5 sm:pl-6 pr-4 whitespace-nowrap">
                     <div className="font-medium text-ink-1">{b.name}</div>
-                    <div className="text-[13px] text-ink-2">
+                    <div className="text-sm text-ink-2">
                       {b.fillCount} {b.fillCount === 1 ? 'refill' : 'refills'}
                     </div>
                   </td>
@@ -320,7 +320,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, ser
                           style={{ width: `${(b.totalLitres / maxLitres) * 100}%` }}
                         />
                       </div>
-                      <span className="text-[13px] text-ink-2 w-11 text-right">{b.percentLitres}%</span>
+                      <span className="text-sm text-ink-2 w-11 text-right">{b.percentLitres}%</span>
                     </div>
                   </td>
                   <td className="py-3 px-4 text-right text-ink-1 whitespace-nowrap">
@@ -386,7 +386,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, ser
           </div>
           <table className="w-full text-sm text-left tabular">
             <thead>
-              <tr className="border-y border-[var(--color-border)] text-[13px] text-ink-2">
+              <tr className="border-y border-[var(--color-border)] text-sm text-ink-2">
                 <th className="py-2.5 pl-5 sm:pl-6 pr-4 font-medium">Type</th>
                 <th className="py-2.5 px-4 font-medium text-right">Distance</th>
                 <th className="py-2.5 px-4 font-medium text-right">Spent</th>

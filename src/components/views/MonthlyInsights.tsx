@@ -59,7 +59,7 @@ interface MonthRow {
 const Delta = ({ value, unit, goodWhenUp }: { value: number | null; unit: string; goodWhenUp: boolean }) => {
   if (value === null || Math.abs(value) < 0.05) {
     return (
-      <span className="inline-flex items-center gap-0.5 text-[12px] text-ink-3 tabular">
+      <span className="inline-flex items-center gap-0.5 text-xs text-ink-3 tabular">
         <Minus className="w-3 h-3" /> —
       </span>
     );
@@ -67,7 +67,7 @@ const Delta = ({ value, unit, goodWhenUp }: { value: number | null; unit: string
   const up = value > 0;
   const good = up === goodWhenUp;
   return (
-    <span className={`inline-flex items-center gap-0.5 text-[12px] font-medium tabular ${good ? 'text-emerald-600' : 'text-accent'}`}>
+    <span className={`inline-flex items-center gap-0.5 text-xs font-medium tabular ${good ? 'text-emerald-600' : 'text-accent'}`}>
       {up ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
       {Math.abs(value).toLocaleString('en-IN', { maximumFractionDigits: unit === '₹' ? 0 : 1 })}
       {unit !== '₹' && unit}
@@ -169,13 +169,13 @@ export const MonthlyInsights: React.FC<Props> = ({ logs, services, accessories }
       {/* Lifecycle cost */}
       <section className="card p-5 sm:p-6">
         <div className="mb-4">
-          <h2 className="text-[15px] font-semibold text-ink-1">Lifecycle cost</h2>
-          <p className="text-[13px] text-ink-2 mt-0.5">Everything the bike has cost you, and what that works out to per km.</p>
+          <h2 className="text-base font-semibold text-ink-1">Lifecycle cost</h2>
+          <p className="text-sm text-ink-2 mt-0.5">Everything the bike has cost you, and what that works out to per km.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-5 sm:gap-8 items-end">
           <div>
-            <div className="text-[13px] text-ink-2">Total cost of ownership</div>
+            <div className="text-sm text-ink-2">Total cost of ownership</div>
             <div className="mt-1 font-display text-4xl sm:text-5xl font-semibold text-ink-1 tabular">{inr(lifetime.total)}</div>
             <div className="mt-4 flex h-2.5 rounded-full overflow-hidden bg-surface-2">
               <div style={{ width: share(lifetime.fuel), background: BLUE }} />
@@ -189,22 +189,22 @@ export const MonthlyInsights: React.FC<Props> = ({ logs, services, accessories }
                 { label: 'Gear', value: lifetime.gear, dot: RED },
               ].map((c) => (
                 <div key={c.label}>
-                  <dt className="flex items-center gap-1.5 text-[13px] text-ink-2">
+                  <dt className="flex items-center gap-1.5 text-sm text-ink-2">
                     <span className="w-2 h-2 rounded-full" style={{ background: c.dot }} />
                     {c.label}
                   </dt>
-                  <dd className="mt-0.5 text-[15px] font-semibold text-ink-1">{inr(c.value)}</dd>
+                  <dd className="mt-0.5 text-base font-semibold text-ink-1">{inr(c.value)}</dd>
                 </div>
               ))}
             </dl>
           </div>
 
           <div className="sm:text-right border-t sm:border-t-0 sm:border-l border-[var(--color-border)] pt-4 sm:pt-0 sm:pl-8">
-            <div className="text-[13px] text-ink-2">Cost per km</div>
+            <div className="text-sm text-ink-2">Cost per km</div>
             <div className="mt-1 font-display text-4xl font-semibold text-ink-1 tabular">
               ₹{lifetime.costPerKm.toFixed(2)}
             </div>
-            <div className="mt-1 text-[13px] text-ink-3">over {lifetime.km.toLocaleString('en-IN')} km</div>
+            <div className="mt-1 text-sm text-ink-3">over {lifetime.km.toLocaleString('en-IN')} km</div>
           </div>
         </div>
       </section>
@@ -212,8 +212,8 @@ export const MonthlyInsights: React.FC<Props> = ({ logs, services, accessories }
       {/* Month to month */}
       <section className="card p-5 sm:p-6">
         <div className="mb-4">
-          <h2 className="text-[15px] font-semibold text-ink-1">Month to month</h2>
-          <p className="text-[13px] text-ink-2 mt-0.5">Spend (bars) and mileage (line), and how each month jumped from the last.</p>
+          <h2 className="text-base font-semibold text-ink-1">Month to month</h2>
+          <p className="text-sm text-ink-2 mt-0.5">Spend (bars) and mileage (line), and how each month jumped from the last.</p>
         </div>
 
         <div className="h-60 w-full -ml-2">
@@ -255,7 +255,7 @@ export const MonthlyInsights: React.FC<Props> = ({ logs, services, accessories }
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm text-left tabular">
             <thead>
-              <tr className="border-y border-[var(--color-border)] text-[13px] text-ink-2">
+              <tr className="border-y border-[var(--color-border)] text-sm text-ink-2">
                 <th className="py-2.5 pr-4 font-medium">Month</th>
                 <th className="py-2.5 px-4 font-medium text-right">Distance</th>
                 <th className="py-2.5 px-4 font-medium text-right">Mileage</th>
@@ -292,17 +292,17 @@ export const MonthlyInsights: React.FC<Props> = ({ logs, services, accessories }
       {byCategory.length > 0 && (
         <section className="card p-5 sm:p-6">
           <div className="mb-4">
-            <h2 className="text-[15px] font-semibold text-ink-1">Gear spend by category</h2>
-            <p className="text-[13px] text-ink-2 mt-0.5">Where your accessory money has gone.</p>
+            <h2 className="text-base font-semibold text-ink-1">Gear spend by category</h2>
+            <p className="text-sm text-ink-2 mt-0.5">Where your accessory money has gone.</p>
           </div>
           <ul className="space-y-3">
             {byCategory.map((c) => (
               <li key={c.name} className="flex items-center gap-3">
-                <span className="w-28 shrink-0 text-[13px] text-ink-1 capitalize truncate">{c.name.toLowerCase()}</span>
+                <span className="w-28 shrink-0 text-sm text-ink-1 capitalize truncate">{c.name.toLowerCase()}</span>
                 <div className="flex-1 h-2.5 rounded-full bg-surface-2 overflow-hidden">
                   <div className="h-full rounded-full" style={{ width: `${(c.cost / maxCat) * 100}%`, background: RED }} />
                 </div>
-                <span className="w-20 text-right text-[13px] font-semibold text-ink-1 tabular">{inr(c.cost)}</span>
+                <span className="w-20 text-right text-sm font-semibold text-ink-1 tabular">{inr(c.cost)}</span>
               </li>
             ))}
           </ul>

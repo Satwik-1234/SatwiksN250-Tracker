@@ -53,7 +53,7 @@ export const FuelGauge: React.FC<FuelGaugeProps> = ({ value, max = 70 }) => {
           <span className="text-3xl font-semibold text-ink-1 leading-none">
             {value.toFixed(1)}
           </span>
-          <span className="text-[11px] font-medium text-ink-2 mt-1">
+          <span className="text-xs font-medium text-ink-2 mt-1">
             AVG MILEAGE
           </span>
         </div>

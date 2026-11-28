@@ -184,7 +184,7 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
                     autoFocus
                   />
                 </div>
-                <p className="text-[11px] text-ink-3 mt-1.5 text-center">
+                <p className="text-xs text-ink-3 mt-1.5 text-center">
                   Quick access for owner on mobile or desktop
                 </p>
               </div>
@@ -335,7 +335,7 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
             Google
           </button>
 
-          <p className="text-center text-[11px] text-ink-3 pt-2">
+          <p className="text-center text-xs text-ink-3 pt-2">
             Only the registered owner can write data to Supabase.
           </p>
         </div>

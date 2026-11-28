@@ -101,8 +101,8 @@ export const PushToggle: React.FC<{ isOwnerMode: boolean; onRequireOwner?: () =>
         {state === 'on' ? <Bell className="w-5 h-5 text-ink-1" /> : <BellOff className="w-5 h-5 text-ink-3" />}
       </span>
       <div className="min-w-0 flex-1">
-        <div className="text-[15px] font-semibold text-ink-1">Phone alerts</div>
-        <p className="text-[13px] text-ink-2 mt-0.5">{note || text[state]}</p>
+        <div className="text-base font-semibold text-ink-1">Phone alerts</div>
+        <p className="text-sm text-ink-2 mt-0.5">{note || text[state]}</p>
       </div>
       {(state === 'off' || state === 'on') && (
         <button type="button" disabled={busy} onClick={state === 'on' ? disable : enable} className="btn btn-secondary btn-sm disabled:opacity-60 shrink-0">

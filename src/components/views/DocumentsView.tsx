@@ -141,7 +141,7 @@ export const DocumentsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner }) 
       />
 
       {error && (
-        <div role="alert" className="card px-4 py-3 text-[14px] text-accent">
+        <div role="alert" className="card px-4 py-3 text-sm text-accent">
           {error}
         </div>
       )}
@@ -183,20 +183,20 @@ export const DocumentsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner }) 
                   {isPdf ? <FileText className="w-5 h-5 text-accent" /> : <ImageIcon className="w-5 h-5 text-ink-2" />}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-[15px] font-semibold text-ink-1 truncate">{d.title}</h3>
-                  <p className="text-[13px] text-ink-2 mt-0.5 tabular">
+                  <h3 className="text-base font-semibold text-ink-1 truncate">{d.title}</h3>
+                  <p className="text-sm text-ink-2 mt-0.5 tabular">
                     {d.category} · {isPdf ? 'PDF' : 'Photo'} · {formatSize(d.sizeBytes)}
                   </p>
                   {exp && (
                     <p
-                      className={`text-[13px] mt-1 font-medium ${
+                      className={`text-sm mt-1 font-medium ${
                         exp.tone === 'bad' ? 'text-accent' : exp.tone === 'warn' ? 'text-amber-500' : 'text-ink-2'
                       }`}
                     >
                       {exp.text}
                     </p>
                   )}
-                  {d.notes && <p className="text-[13px] text-ink-2 mt-1 line-clamp-2">{d.notes}</p>}
+                  {d.notes && <p className="text-sm text-ink-2 mt-1 line-clamp-2">{d.notes}</p>}
 
                   <div className="mt-3 flex items-center gap-2">
                     <button type="button" disabled={busy} onClick={() => view(d)} className="btn btn-secondary btn-sm disabled:opacity-60">
@@ -307,12 +307,12 @@ const AddDocumentSheet: React.FC<{ open: boolean; onClose: () => void; onSaved: 
         </SheetField>
 
         {err && (
-          <p role="alert" className="text-[13px] text-accent">
+          <p role="alert" className="text-sm text-accent">
             {err}
           </p>
         )}
 
-        <button type="submit" disabled={saving} className="btn btn-accent w-full !h-12 text-[15px] disabled:opacity-60">
+        <button type="submit" disabled={saving} className="btn btn-accent w-full !h-12 text-base disabled:opacity-60">
           {saving ? 'Saving…' : 'Save document'}
         </button>
       </form>
