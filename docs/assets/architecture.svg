@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" role="img" aria-labelledby="t">
+  <title id="t">N250 Tracker architecture: phone and browser talk to a Next.js app whose API routes use PostgreSQL, Gemini, GitHub and Web Push; Vercel Cron wakes the keepalive and notify routes.</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1f27"/><stop offset="1" stop-color="#0c0e12"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.05"/></pattern>
+    <style>
+      .h { font-family: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; }
+      .b { font-family: 'Barlow', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .m { font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace; }
+    </style>
+  </defs>
+  <rect width="1200" height="610" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="610" rx="20" fill="url(#grid)"/>
+  <text x="40" y="40" class="b" font-size="13" font-weight="700" letter-spacing="4" fill="#8db2ff">HOW THE PIECES TALK</text>
+  <path id="p1" d="M260 108 C320 108 320 140 380 140" fill="none" stroke="#3d7dff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+  <path id="p2" d="M260 214 C320 214 320 180 380 180" fill="none" stroke="#3d7dff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+  <path id="p3" d="M530 260 V310" fill="none" stroke="#3d7dff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+  <path id="p4" d="M680 340 C750 340 750 98 820 98" fill="none" stroke="#3d7dff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+  <path id="p5" d="M680 352 C760 352 760 208 820 208" fill="none" stroke="#8db2ff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+  <path id="p6" d="M680 366 C760 366 760 318 820 318" fill="none" stroke="#c9ced6" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+  <path id="p7" d="M680 236 C760 236 750 428 820 428" fill="none" stroke="#34d27b" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+  <path id="p8" d="M530 478 V420" fill="none" stroke="#d4a942" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+  <path id="p9" d="M680 404 C760 404 760 532 820 532" fill="none" stroke="#ffb020" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+  <path id="p10" d="M990 564 V586 H20 V108 H40" fill="none" stroke="#ffb020" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+  <path id="p11" d="M150 300 V252" fill="none" stroke="#6f7888" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 6"/>
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.00;1" dur="0.60s" fill="freeze"/>
+    <rect x="40" y="70" width="220" height="76" rx="12" fill="#141821" stroke="#2a303b" stroke-width="1.5"/>
+    <rect x="40" y="84" width="4" height="48" rx="2" fill="#3d7dff"/>
+    <text x="60" y="102" class="h" font-size="21" fill="#eef0f3">Phone · installed PWA</text>
+    <text x="60" y="124" class="b" font-size="13" fill="#8b93a1">offline shell · push alerts</text>
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.06;1" dur="0.68s" fill="freeze"/>
+    <rect x="40" y="176" width="220" height="76" rx="12" fill="#141821" stroke="#2a303b" stroke-width="1.5"/>
+    <rect x="40" y="190" width="4" height="48" rx="2" fill="#3d7dff"/>
+    <text x="60" y="208" class="h" font-size="21" fill="#eef0f3">Desktop browser</text>
+    <text x="60" y="230" class="b" font-size="13" fill="#8b93a1">same app, wider layout</text>
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.12;1" dur="0.76s" fill="freeze"/>
+    <rect x="40" y="300" width="220" height="76" rx="12" fill="#141821" stroke="#2a303b" stroke-width="1.5"/>
+    <rect x="40" y="314" width="4" height="48" rx="2" fill="#6f7888"/>
+    <text x="60" y="332" class="h" font-size="21" fill="#eef0f3">Service worker</text>
+    <text x="60" y="354" class="b" font-size="13" fill="#8b93a1">caches the shell, never /api</text>
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.18;1" dur="0.84s" fill="freeze"/>
+    <rect x="380" y="60" width="300" height="200" rx="12" fill="#141821" stroke="#2a303b" stroke-width="1.5"/>
+    <rect x="380" y="74" width="4" height="48" rx="2" fill="#3d7dff"/>
+    <text x="400" y="92" class="h" font-size="21" fill="#eef0f3">Next.js 16 · App Router</text>
+    
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.24;1" dur="0.92s" fill="freeze"/>
+    <rect x="380" y="310" width="300" height="110" rx="12" fill="#141821" stroke="#2a303b" stroke-width="1.5"/>
+    <rect x="380" y="324" width="4" height="48" rx="2" fill="#3d7dff"/>
+    <text x="400" y="342" class="h" font-size="21" fill="#eef0f3">API routes  /api/*</text>
+    
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.30;1" dur="1.00s" fill="freeze"/>
+    <rect x="380" y="478" width="300" height="76" rx="12" fill="#141821" stroke="#2a303b" stroke-width="1.5"/>
+    <rect x="380" y="492" width="4" height="48" rx="2" fill="#d4a942"/>
+    <text x="400" y="510" class="h" font-size="21" fill="#eef0f3">Vercel Cron</text>
+    <text x="400" y="532" class="b" font-size="13" fill="#8b93a1">03:00 keepalive · 03:30 notify (UTC)</text>
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.36;1" dur="1.08s" fill="freeze"/>
+    <rect x="820" y="60" width="340" height="76" rx="12" fill="#141821" stroke="#2a303b" stroke-width="1.5"/>
+    <rect x="820" y="74" width="4" height="48" rx="2" fill="#34d27b"/>
+    <text x="840" y="92" class="h" font-size="21" fill="#eef0f3">PostgreSQL</text>
+    <text x="840" y="114" class="b" font-size="13" fill="#8b93a1">Supabase / Neon · pooled pg + SSL</text>
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.42;1" dur="1.16s" fill="freeze"/>
+    <rect x="820" y="170" width="340" height="76" rx="12" fill="#141821" stroke="#2a303b" stroke-width="1.5"/>
+    <rect x="820" y="184" width="4" height="48" rx="2" fill="#8db2ff"/>
+    <text x="840" y="202" class="h" font-size="21" fill="#eef0f3">Gemini Flash</text>
+    <text x="840" y="224" class="b" font-size="13" fill="#8b93a1">reads pump display &amp; odometer photos</text>
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.48;1" dur="1.24s" fill="freeze"/>
+    <rect x="820" y="280" width="340" height="76" rx="12" fill="#141821" stroke="#2a303b" stroke-width="1.5"/>
+    <rect x="820" y="294" width="4" height="48" rx="2" fill="#c9ced6"/>
+    <text x="840" y="312" class="h" font-size="21" fill="#eef0f3">GitHub repo</text>
+    <text x="840" y="334" class="b" font-size="13" fill="#8b93a1">data/*.json + exports/*.csv commits</text>
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.54;1" dur="1.32s" fill="freeze"/>
+    <rect x="820" y="390" width="340" height="76" rx="12" fill="#141821" stroke="#2a303b" stroke-width="1.5"/>
+    <rect x="820" y="404" width="4" height="48" rx="2" fill="#34d27b"/>
+    <text x="840" y="422" class="h" font-size="21" fill="#eef0f3">Google Sheets</text>
+    <text x="840" y="444" class="b" font-size="13" fill="#8b93a1">full-state push via Apps Script</text>
+  </g>
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.60;1" dur="1.40s" fill="freeze"/>
+    <rect x="820" y="500" width="340" height="64" rx="12" fill="#141821" stroke="#2a303b" stroke-width="1.5"/>
+    <rect x="820" y="514" width="4" height="36" rx="2" fill="#ffb020"/>
+    <text x="840" y="532" class="h" font-size="21" fill="#eef0f3">Web Push (VAPID)</text>
+    <text x="840" y="554" class="b" font-size="13" fill="#8b93a1">due service · expiring papers</text>
+  </g>
+  <rect x="400" y="106" width="128" height="26" rx="13" fill="#1b2029" stroke="#2a303b"/><text x="464" y="123" class="m" font-size="11.5" fill="#a4acbb" text-anchor="middle">12 views</text>
+  <rect x="536" y="106" width="128" height="26" rx="13" fill="#1b2029" stroke="#2a303b"/><text x="600" y="123" class="m" font-size="11.5" fill="#a4acbb" text-anchor="middle">Tailwind v4</text>
+  <rect x="400" y="140" width="128" height="26" rx="13" fill="#1b2029" stroke="#2a303b"/><text x="464" y="157" class="m" font-size="11.5" fill="#a4acbb" text-anchor="middle">Recharts</text>
+  <rect x="536" y="140" width="128" height="26" rx="13" fill="#1b2029" stroke="#2a303b"/><text x="600" y="157" class="m" font-size="11.5" fill="#a4acbb" text-anchor="middle">localStorage</text>
+  <rect x="400" y="174" width="264" height="26" rx="13" fill="#1b2029" stroke="#2a303b"/><text x="532" y="191" class="m" font-size="11.5" fill="#a4acbb" text-anchor="middle">ownerFetch · bearer token</text>
+  <rect x="400" y="208" width="264" height="26" rx="13" fill="#1b2029" stroke="#2a303b"/><text x="532" y="225" class="m" font-size="11.5" fill="#a4acbb" text-anchor="middle">sheetsSync → Apps Script</text>
+  <rect x="400" y="352" width="128" height="26" rx="13" fill="#1b2029" stroke="#2a303b"/><text x="464" y="369" class="m" font-size="11.5" fill="#a4acbb" text-anchor="middle">requireOwner()</text>
+  <rect x="536" y="352" width="128" height="26" rx="13" fill="#1b2029" stroke="#2a303b"/><text x="600" y="369" class="m" font-size="11.5" fill="#a4acbb" text-anchor="middle">loginGuard</text>
+  <rect x="400" y="384" width="264" height="26" rx="13" fill="#1b2029" stroke="#2a303b"/><text x="532" y="401" class="m" font-size="11.5" fill="#a4acbb" text-anchor="middle">GET public · writes owner-only</text>
+  <circle r="4.5" fill="#3d7dff"><animateMotion dur="2.2s" begin="-0s" repeatCount="indefinite" rotate="auto"><mpath href="#p1"/></animateMotion></circle>
+  <circle r="4.5" fill="#3d7dff"><animateMotion dur="2.6s" begin="-0.8s" repeatCount="indefinite" rotate="auto"><mpath href="#p2"/></animateMotion></circle>
+  <circle r="4.5" fill="#3d7dff"><animateMotion dur="1.2s" begin="-0.3s" repeatCount="indefinite" rotate="auto"><mpath href="#p3"/></animateMotion></circle>
+  <circle r="4.5" fill="#3d7dff"><animateMotion dur="2s" begin="-0.5s" repeatCount="indefinite" rotate="auto"><mpath href="#p4"/></animateMotion></circle>
+  <circle r="4.5" fill="#8db2ff"><animateMotion dur="2.4s" begin="-1.4s" repeatCount="indefinite" rotate="auto"><mpath href="#p5"/></animateMotion></circle>
+  <circle r="4.5" fill="#c9ced6"><animateMotion dur="2.8s" begin="-2.1s" repeatCount="indefinite" rotate="auto"><mpath href="#p6"/></animateMotion></circle>
+  <circle r="4.5" fill="#34d27b"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite" rotate="auto"><mpath href="#p7"/></animateMotion></circle>
+  <circle r="4.5" fill="#d4a942"><animateMotion dur="1.4s" begin="-0.2s" repeatCount="indefinite" rotate="auto"><mpath href="#p8"/></animateMotion></circle>
+  <circle r="4.5" fill="#ffb020"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite" rotate="auto"><mpath href="#p9"/></animateMotion></circle>
+  <circle r="4.5" fill="#ffb020"><animateMotion dur="4.5s" begin="-2.6s" repeatCount="indefinite" rotate="auto"><mpath href="#p10"/></animateMotion></circle>
+  <circle r="4.5" fill="#6f7888"><animateMotion dur="1.2s" begin="-0.4s" repeatCount="indefinite" rotate="auto"><mpath href="#p11"/></animateMotion></circle>
+  <text x="300" y="600" class="b" font-size="12" fill="#6f7888">alert loop: cron → /api/notify → push → phone</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="t">
+  <title id="t">What the app tracks: fuel, console, service, trips, analytics and papers, shown as cluster warning lamps that do an ignition self-test and then light up one by one.</title>
+  <defs>
+    <linearGradient id="pearl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfdfe"/><stop offset="0.5" stop-color="#eff2f6"/><stop offset="1" stop-color="#dde2ea"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e8ee"/><stop offset="0.25" stop-color="#8b93a1"/><stop offset="0.6" stop-color="#3a404b"/><stop offset="1" stop-color="#c9ced6"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151920"/><stop offset="1" stop-color="#0b0d12"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.10"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.02"/><stop offset="0.46" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="bloom" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="drop" x="-0.1" y="-0.3" width="1.2" height="1.8"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#14204a" flood-opacity="0.3"/></filter>
+    <style>
+      .t { font-family: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', 'Segoe UI', sans-serif; }
+      .s { font-family: 'Barlow', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+  </defs>
+  <rect width="1200" height="280" rx="24" fill="url(#pearl)"/>
+  <path d="M0 280 L60 180 H84 L24 280 Z" fill="#1f56d6"/><path d="M34 280 L94 180 H100 L40 280 Z" fill="#d4a942"/>
+  <path d="M1200 0 L1140 100 H1116 L1176 0 Z" fill="#1f56d6"/><path d="M1166 0 L1106 100 H1100 L1160 0 Z" fill="#d4a942"/>
+  <g filter="url(#drop)">
+    <path d="M96 40 H1104 Q1124 40 1120 60 L1112 140 Q1110 156 1092 156 H108 Q90 156 88 140 L80 60 Q76 40 96 40 Z" fill="url(#panel)" stroke="url(#metal)" stroke-width="6"/>
+  </g>
+  
+  <g transform="translate(166.7 98)">
+    <g transform="scale(1.25)"><rect x="-13" y="-15" width="16" height="30" rx="2" fill="rgba(255,255,255,0.07)"/><rect x="-10" y="-11" width="10" height="8" fill="#0d1017"/><rect x="-16" y="13" width="22" height="4" rx="1" fill="rgba(255,255,255,0.07)"/><path d="M3 -8 H7 L12 -3 V9 A2.5 2.5 0 0 0 17 9 V-4 L12 -10" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2.6" stroke-linejoin="round"/></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0;1;1;0" keyTimes="0;0.03;0.17;0.2;0.211;0.231;0.94;1" dur="9s" repeatCount="indefinite"/>
+      <circle r="34" fill="#ffb020" opacity="0.22" filter="url(#bloom)"/>
+      <g><g transform="scale(1.25)"><rect x="-13" y="-15" width="16" height="30" rx="2" fill="#ffb020"/><rect x="-10" y="-11" width="10" height="8" fill="#0d1017"/><rect x="-16" y="13" width="22" height="4" rx="1" fill="#ffb020"/><path d="M3 -8 H7 L12 -3 V9 A2.5 2.5 0 0 0 17 9 V-4 L12 -10" fill="none" stroke="#ffb020" stroke-width="2.6" stroke-linejoin="round"/></g></g>
+    </g>
+  </g>
+  <text x="166.7" y="214" class="t" font-size="24" font-weight="700" fill="#15171c" text-anchor="middle">Fuel</text>
+  <text x="166.7" y="236" class="s" font-size="14" fill="#4a5363" text-anchor="middle">True km/L from</text><text x="166.7" y="254" class="s" font-size="14" fill="#4a5363" text-anchor="middle">every refill</text>
+  <g transform="translate(340.0 98)">
+    <g transform="scale(1.25)"><path d="M-17 -4 H-12 V-9 H-6 V-13 H5 V-9 H9 L13 -4 H17 V8 H13 L9 13 H-6 L-9 8 H-12 V3 H-17 Z" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2.4" stroke-linejoin="round"/></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0;1;1;0" keyTimes="0;0.03;0.17;0.2;0.247;0.267;0.94;1" dur="9s" repeatCount="indefinite"/>
+      <circle r="34" fill="#ffb020" opacity="0.22" filter="url(#bloom)"/>
+      <g><g transform="scale(1.25)"><path d="M-17 -4 H-12 V-9 H-6 V-13 H5 V-9 H9 L13 -4 H17 V8 H13 L9 13 H-6 L-9 8 H-12 V3 H-17 Z" fill="none" stroke="#ffb020" stroke-width="2.4" stroke-linejoin="round"/></g></g>
+    </g>
+  </g>
+  <text x="340.0" y="214" class="t" font-size="24" font-weight="700" fill="#15171c" text-anchor="middle">Console</text>
+  <text x="340.0" y="236" class="s" font-size="14" fill="#4a5363" text-anchor="middle">17 upkeep lamps,</text><text x="340.0" y="254" class="s" font-size="14" fill="#4a5363" text-anchor="middle">by km or by days</text>
+  <line x1="253.3" y1="58" x2="253.3" y2="138" stroke="#000" stroke-opacity="0.55" stroke-width="2"/><line x1="254.8" y1="58" x2="254.8" y2="138" stroke="#fff" stroke-opacity="0.05"/>
+  <g transform="translate(513.3 98)">
+    <g transform="scale(1.25)"><path d="M-16 2 H-6 L-3 -4 H6 L16 -10 L17 -7 L8 3 V10 H-12 V5 Z" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 1 C17 1 20 5 20 7 A3 3 0 0 1 14 7 C14 5 17 1 17 1 Z" fill="rgba(255,255,255,0.07)"/></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0;1;1;0" keyTimes="0;0.03;0.17;0.2;0.282;0.302;0.94;1" dur="9s" repeatCount="indefinite"/>
+      <circle r="34" fill="#ff3b30" opacity="0.22" filter="url(#bloom)"/>
+      <g><g transform="scale(1.25)"><path d="M-16 2 H-6 L-3 -4 H6 L16 -10 L17 -7 L8 3 V10 H-12 V5 Z" fill="none" stroke="#ff3b30" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 1 C17 1 20 5 20 7 A3 3 0 0 1 14 7 C14 5 17 1 17 1 Z" fill="#ff3b30"/></g></g>
+    </g>
+  </g>
+  <text x="513.3" y="214" class="t" font-size="24" font-weight="700" fill="#15171c" text-anchor="middle">Service</text>
+  <text x="513.3" y="236" class="s" font-size="14" fill="#4a5363" text-anchor="middle">Owner-manual chart</text><text x="513.3" y="254" class="s" font-size="14" fill="#4a5363" text-anchor="middle">and invoices</text>
+  <line x1="426.7" y1="58" x2="426.7" y2="138" stroke="#000" stroke-opacity="0.55" stroke-width="2"/><line x1="428.2" y1="58" x2="428.2" y2="138" stroke="#fff" stroke-opacity="0.05"/>
+  <g transform="translate(686.7 98)">
+    <g transform="scale(1.25)"><path d="M-24 0 L-11 -10 V-4 H-3 V4 H-11 V10 Z" fill="rgba(255,255,255,0.07)"/><path d="M24 0 L11 -10 V-4 H3 V4 H11 V10 Z" fill="rgba(255,255,255,0.07)"/></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0;1;1;0" keyTimes="0;0.03;0.17;0.2;0.318;0.338;0.94;1" dur="9s" repeatCount="indefinite"/>
+      <circle r="34" fill="#34d27b" opacity="0.22" filter="url(#bloom)"/>
+      <g><animate attributeName="opacity" values="1;1;0.15;0.15" keyTimes="0;0.5;0.5001;1" dur="0.8s" repeatCount="indefinite"/><g transform="scale(1.25)"><path d="M-24 0 L-11 -10 V-4 H-3 V4 H-11 V10 Z" fill="#34d27b"/><path d="M24 0 L11 -10 V-4 H3 V4 H11 V10 Z" fill="#34d27b"/></g></g>
+    </g>
+  </g>
+  <text x="686.7" y="214" class="t" font-size="24" font-weight="700" fill="#15171c" text-anchor="middle">Trips</text>
+  <text x="686.7" y="236" class="s" font-size="14" fill="#4a5363" text-anchor="middle">Cluster MID against</text><text x="686.7" y="254" class="s" font-size="14" fill="#4a5363" text-anchor="middle">real economy</text>
+  <line x1="600.0" y1="58" x2="600.0" y2="138" stroke="#000" stroke-opacity="0.55" stroke-width="2"/><line x1="601.5" y1="58" x2="601.5" y2="138" stroke="#fff" stroke-opacity="0.05"/>
+  <g transform="translate(860.0 98)">
+    <g transform="scale(1.25)"><path d="M2 -12 C18 -12 18 12 2 12 Z" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2.6" stroke-linejoin="round"/><path d="M-14 -8 H-3 M-14 -3 H-3 M-14 3 H-3 M-14 8 H-3" stroke="rgba(255,255,255,0.07)" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0;1;1;0" keyTimes="0;0.03;0.17;0.2;0.353;0.373;0.94;1" dur="9s" repeatCount="indefinite"/>
+      <circle r="34" fill="#3d7dff" opacity="0.22" filter="url(#bloom)"/>
+      <g><g transform="scale(1.25)"><path d="M2 -12 C18 -12 18 12 2 12 Z" fill="none" stroke="#3d7dff" stroke-width="2.6" stroke-linejoin="round"/><path d="M-14 -8 H-3 M-14 -3 H-3 M-14 3 H-3 M-14 8 H-3" stroke="#3d7dff" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    </g>
+  </g>
+  <text x="860.0" y="214" class="t" font-size="24" font-weight="700" fill="#15171c" text-anchor="middle">Analytics</text>
+  <text x="860.0" y="236" class="s" font-size="14" fill="#4a5363" text-anchor="middle">Trends, spend</text><text x="860.0" y="254" class="s" font-size="14" fill="#4a5363" text-anchor="middle">and records</text>
+  <line x1="773.3" y1="58" x2="773.3" y2="138" stroke="#000" stroke-opacity="0.55" stroke-width="2"/><line x1="774.8" y1="58" x2="774.8" y2="138" stroke="#fff" stroke-opacity="0.05"/>
+  <g transform="translate(1033.3 98)">
+    <g transform="scale(1.25)"><path d="M-11 -15 H5 L12 -8 V15 H-11 Z" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2.6" stroke-linejoin="round"/><path d="M5 -15 V-8 H12" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2.2"/><path d="M-6 -1 H7 M-6 5 H7 M-6 11 H2" stroke="rgba(255,255,255,0.07)" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0;1;1;0" keyTimes="0;0.03;0.17;0.2;0.389;0.409;0.94;1" dur="9s" repeatCount="indefinite"/>
+      <circle r="34" fill="#34d27b" opacity="0.22" filter="url(#bloom)"/>
+      <g><g transform="scale(1.25)"><path d="M-11 -15 H5 L12 -8 V15 H-11 Z" fill="none" stroke="#34d27b" stroke-width="2.6" stroke-linejoin="round"/><path d="M5 -15 V-8 H12" fill="none" stroke="#34d27b" stroke-width="2.2"/><path d="M-6 -1 H7 M-6 5 H7 M-6 11 H2" stroke="#34d27b" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    </g>
+  </g>
+  <text x="1033.3" y="214" class="t" font-size="24" font-weight="700" fill="#15171c" text-anchor="middle">Papers</text>
+  <text x="1033.3" y="236" class="s" font-size="14" fill="#4a5363" text-anchor="middle">RC and insurance,</text><text x="1033.3" y="254" class="s" font-size="14" fill="#4a5363" text-anchor="middle">expiry alerts</text>
+  <line x1="946.7" y1="58" x2="946.7" y2="138" stroke="#000" stroke-opacity="0.55" stroke-width="2"/><line x1="948.2" y1="58" x2="948.2" y2="138" stroke="#fff" stroke-opacity="0.05"/>
+  <path d="M100 46 H1100 L1096 96 H104 Z" fill="url(#glass)"/>
+</svg>
