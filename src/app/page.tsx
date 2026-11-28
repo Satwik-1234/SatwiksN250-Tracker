@@ -19,7 +19,9 @@ import { AccessoriesView } from '@/components/views/AccessoriesView';
 import { Footer } from '@/components/layout/Footer';
 import { ConsoleView } from '@/components/views/ConsoleView';
 import { applyServiceTasks } from '@/lib/care';
-import { saveCareToCloud } from '@/services/careService';
+import { saveCareToCloud, flushCareOutbox } from '@/services/careService';
+import { bestKnownOdometer } from '@/lib/careOutbox';
+import { useLiveOdometer } from '@/components/ui/useLiveOdometer';
 import { DocumentsView } from '@/components/views/DocumentsView';
 import { NotesView } from '@/components/views/NotesView';
 import { PartsView } from '@/components/views/PartsView';
@@ -191,7 +193,7 @@ export default function Home() {
       // Check if owner was previously unlocked
       if (typeof window !== 'undefined' && localStorage.getItem(STORAGE_KEY_OWNER_MODE) === 'true') {
         setIsOwnerMode(true);
-        ensureOwnerToken();
+        ensureOwnerToken().then(() => flushCareOutbox());
       }
     });
 
@@ -372,6 +374,27 @@ export default function Home() {
     setTimeout(() => setToastMessage(null), 3500);
   };
 
+  // A care save that did not reach the cloud is never silent; one that did also goes to the GitHub backup.
+  const careSavedNudge = React.useRef<(() => void) | null>(null);
+  React.useEffect(() => {
+    const onSync = (e: Event) => {
+      const { ok, reason, pending } = (e as CustomEvent<{ ok: boolean; reason?: string; pending: number }>).detail || {};
+      if (ok) {
+        careSavedNudge.current?.();
+        return;
+      }
+      const n = pending > 1 ? `${pending} care entries` : 'Care entry';
+      setToastMessage(
+        reason === 'locked'
+          ? `${n} saved on this phone only. Unlock owner mode to sync to the cloud.`
+          : `${n} saved on this phone only. It will sync when you are back online.`
+      );
+      setTimeout(() => setToastMessage(null), 5000);
+    };
+    window.addEventListener('n250:care-sync', onSync);
+    return () => window.removeEventListener('n250:care-sync', onSync);
+  }, []);
+
   // ── Google Sheets full-state sync (debounced) ─────────────────────────
   const sheetSyncTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const sheetSyncBusy = React.useRef(false);
@@ -474,6 +497,9 @@ export default function Home() {
     if (gitHubSyncTimer.current) clearTimeout(gitHubSyncTimer.current);
     gitHubSyncTimer.current = setTimeout(() => runGitHubSync(false), 5000);
   };
+  React.useEffect(() => {
+    careSavedNudge.current = scheduleGitHubSync;
+  });
 
   // Every mutation triggers both cloud backups (Sheets + GitHub)
   const scheduleCloudSync = () => {
@@ -565,6 +591,7 @@ export default function Home() {
       localStorage.setItem(STORAGE_KEY_OWNER_MODE, 'true');
     }
     showToast('Owner access unlocked');
+    void flushCareOutbox();
     syncLocalEntitiesToSupabase().then((res) => {
       if (res.totalSynced > 0) {
         showToast(`Synced ${res.totalSynced} offline entries`);
@@ -897,7 +924,8 @@ export default function Home() {
     }
   };
 
-  const latestOdometer = logs.length > 0 ? Math.max(...logs.map((l) => l.odometer)) : 0;
+  const liveOdo = useLiveOdometer();
+  const latestOdometer = bestKnownOdometer(logs.length > 0 ? Math.max(...logs.map((l) => l.odometer)) : 0, liveOdo);
 
   // Restarts the console lamps for items ticked on the manual checklist of a service.
   const handleApplyChecklist = (taskIds: string[], date: string, odo: number) => {

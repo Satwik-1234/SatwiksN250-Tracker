@@ -13,6 +13,8 @@ import { computeFullTankSegments, sortLogsByDate, economyRating, estimateTank } 
 import { CareState, ConsoleEntry, markCareDone, consoleEntries, ensureBaselines } from '@/lib/care';
 import { sortForLcd } from '@/lib/lcd';
 import { LcdPopup } from '@/components/ui/LcdPopup';
+import { bestKnownOdometer } from '@/lib/careOutbox';
+import { useLiveOdometer } from '@/components/ui/useLiveOdometer';
 import { mileageInsight } from '@/lib/insights';
 import { StorageService } from '@/services/googleSheetsService';
 import { saveCareToCloud, syncCareFromCloud } from '@/services/careService';
@@ -117,7 +119,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 }) => {
   const logs = React.useMemo(() => sortLogsByDate(recentLogs || []), [recentLogs]);
 
-  const latestOdo = logs.length > 0 ? Math.max(...logs.map((l) => Number(l.odometer) || 0)) : 0;
+  const liveOdo = useLiveOdometer();
+  const latestOdo = bestKnownOdometer(logs.length > 0 ? Math.max(...logs.map((l) => Number(l.odometer) || 0)) : 0, liveOdo);
   const lastLog = logs.length > 0 ? logs[logs.length - 1] : undefined;
 
   // Care state is owned here so the telltale lamps and the Routine-care card
