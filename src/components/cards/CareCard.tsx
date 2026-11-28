@@ -31,7 +31,7 @@ interface CareCardProps {
 
 const tone = {
   ok: { dot: 'bg-accent', bar: 'bg-accent', text: 'text-ink-2', pill: 'bg-accent-bg text-accent-fg' },
-  soon: { dot: 'bg-[var(--color-text-1)]', bar: 'bg-[var(--color-text-1)]', text: 'text-ink-2', pill: 'bg-surface-2 text-ink-2' },
+  soon: { dot: 'bg-[var(--lamp-soon)]', bar: 'bg-[var(--lamp-soon)]', text: 'text-ink-2', pill: 'bg-surface-2 text-ink-2' },
   overdue: { dot: 'bg-danger', bar: 'bg-danger', text: 'text-danger-fg', pill: 'bg-danger-bg text-danger-fg' },
 } as const;
 

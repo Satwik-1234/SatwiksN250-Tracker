@@ -73,3 +73,20 @@ export const ThemeToggle: React.FC<{ variant?: 'rail' | 'bar' }> = ({ variant = 
 
 /** Inline script string that applies the saved theme before first paint (no flash). */
 export const themeInitScript = `(function(){try{var t=localStorage.getItem('${STORAGE_KEY}');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
+
+/**
+ * Re-applies the saved theme after hydration. The inline script above runs before first
+ * paint, but if React ever re-creates the document (a hydration mismatch), it drops the
+ * html attribute and never re-runs the script, so dark mode silently turned off.
+ */
+export const ThemeSync: React.FC = () => {
+  React.useLayoutEffect(() => {
+    try {
+      const t = localStorage.getItem(STORAGE_KEY);
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch {
+      /* private mode */
+    }
+  }, []);
+  return null;
+};

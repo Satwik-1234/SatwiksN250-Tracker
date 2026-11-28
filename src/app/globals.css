@@ -13,7 +13,7 @@
   --color-border:    #dfe3ea;
   --color-text-1:    #15171c;
   --color-text-2:    #5b6474;
-  --color-text-3:    #8b93a1;
+  --color-text-3:    #667085;   /* 4.8:1 on white; was #8b93a1 (3.1:1) */
   --color-accent:    #1f56d6;   /* decal blue */
   --color-accent-strong: #1946b4;
   --color-accent-fg: #1f56d6;   /* accent text; lighter in dark */
@@ -26,7 +26,7 @@
   --color-danger-bg: #fdeceb;
   --color-warn-fg:   #a86400;
   --color-warn-bg:   #fff4e0;
-  --color-ok-fg:     #1a8a50;
+  --color-ok-fg:     #157a45;
   --color-ok-bg:     #e6f6ee;
   --color-chip-bg:   #eef1f6;
   --color-chip-fg:   #475062;
@@ -65,7 +65,7 @@
   --color-border:    #1f2430;
   --color-text-1:    #eef0f3;
   --color-text-2:    #a4acbb;
-  --color-text-3:    #6f7888;
+  --color-text-3:    #8a93a3;   /* 5.3:1 on #141821 */
   --color-accent:    #3d7dff;
   --color-accent-strong: #2f6af0;
   --color-accent-fg: #8db2ff;

@@ -42,7 +42,7 @@ export const JourneyCard: React.FC<{ logs: FuelLog[]; odometer: number }> = ({ l
       </div>
 
       {/* Road with checkpoints */}
-      <div className="relative mt-7 mb-9 h-2 rounded-full bg-[var(--color-text-1)]">
+      <div className="relative mt-7 mb-9 h-2 rounded-full bg-[#2a2e36]">
         <div className="absolute inset-y-[3px] left-0 right-0 border-t-2 border-dashed border-white/50" aria-hidden="true" />
         <div className="absolute inset-y-0 left-0 rounded-full bg-accent" style={{ width: `${pos}%` }} />
         {stops.map((m) => (
@@ -51,7 +51,7 @@ export const JourneyCard: React.FC<{ logs: FuelLog[]; odometer: number }> = ({ l
             <span className="absolute top-5 text-xs text-ink-2 tabular whitespace-nowrap">{m >= 1000 ? `${m / 1000}k` : m}</span>
           </div>
         ))}
-        <div className="absolute -top-[26px] -translate-x-1/2 text-xs font-semibold text-accent tabular whitespace-nowrap" style={{ left: `${pos}%` }}>▼ you</div>
+        <div className="absolute -top-[26px] -translate-x-1/2 text-xs font-semibold text-accent-fg tabular whitespace-nowrap" style={{ left: `${pos}%` }}>▼ you</div>
       </div>
 
       <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[var(--color-border)] rounded-xl overflow-hidden tabular">

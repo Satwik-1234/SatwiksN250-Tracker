@@ -12,7 +12,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ isOwnerMode, onOpenSetupModal }) => {
   return (
-    <footer className="mt-auto border-t border-[var(--color-border)] bg-gradient-to-r from-white to-surface-2">
+    <footer className="mt-auto border-t border-[var(--color-border)] bg-gradient-to-r from-surface to-surface-2">
       {/* Main row */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
 

@@ -40,7 +40,7 @@ const STOCK_DEFAULT = ['fork-oil', 'brake-fluid', 'brake-front', 'brake-rear', '
 const fullDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwnerMode, onRequireOwner, onQuickService, onChanged }) => {
-  const [care, setCare] = React.useState<CareState>(() => StorageService.getCareState());
+  const [care, setCare] = React.useState<CareState>({}); // server-safe; loaded in the effect below
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
   const [editingId, setEditingId] = React.useState<string | null>(null);
   const [undo, setUndo] = React.useState<{ id: string; label: string; prev: CareState } | null>(null);

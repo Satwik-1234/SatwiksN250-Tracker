@@ -145,7 +145,7 @@ export const PartsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
             {active.map((p) => {
               const used = Math.max(0, latestOdometer - (p.installedOdometer ?? 0));
               const pct = p.lifeKm ? Math.min(100, Math.round((used / p.lifeKm) * 100)) : null;
-              const bar = pct === null ? '' : pct >= 85 ? 'bg-danger' : pct >= 60 ? 'bg-[var(--color-text-1)]' : 'bg-[var(--color-data)]';
+              const bar = pct === null ? '' : pct >= 85 ? 'bg-danger' : pct >= 60 ? 'bg-[var(--lamp-soon)]' : 'bg-[var(--color-data)]';
               return (
                 <li key={p.id} className="card p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">

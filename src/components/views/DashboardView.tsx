@@ -125,7 +125,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   // Care state is owned here so the telltale lamps and the Routine-care card
   // always agree. Marking a lamp done updates both at once.
-  const [careState, setCareState] = React.useState<CareState>(() => StorageService.getCareState());
+  const [careState, setCareState] = React.useState<CareState>({}); // server-safe; the effect below loads this device's copy
   React.useEffect(() => {
     queueMicrotask(() => {
       const local = StorageService.getCareState();

@@ -73,7 +73,7 @@ export const Chip = ({
     aria-pressed={active}
     className={`h-8 px-3 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
       active
-        ? 'bg-[var(--color-text-1)] text-white'
+        ? 'bg-inverse text-inverse-fg'
         : 'bg-surface border border-[var(--color-border)] text-ink-2 hover:bg-surface-2 hover:text-ink-1'
     }`}
   >
