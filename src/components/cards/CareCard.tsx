@@ -30,9 +30,9 @@ interface CareCardProps {
 }
 
 const tone = {
-  ok: { dot: 'bg-blue-600', bar: 'bg-blue-600', text: 'text-ink-2', pill: 'bg-blue-50 text-blue-700' },
+  ok: { dot: 'bg-accent', bar: 'bg-accent', text: 'text-ink-2', pill: 'bg-accent-bg text-accent-fg' },
   soon: { dot: 'bg-[var(--color-text-1)]', bar: 'bg-[var(--color-text-1)]', text: 'text-ink-2', pill: 'bg-surface-2 text-ink-2' },
-  overdue: { dot: 'bg-accent', bar: 'bg-accent', text: 'text-accent', pill: 'bg-accent-bg text-accent' },
+  overdue: { dot: 'bg-danger', bar: 'bg-danger', text: 'text-danger-fg', pill: 'bg-danger-bg text-danger-fg' },
 } as const;
 
 const statusWord = { ok: 'On track', soon: 'Due soon', overdue: 'Overdue' } as const;
@@ -89,7 +89,7 @@ export const CareCard: React.FC<CareCardProps> = ({
           </div>
           <span
             className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold tabular ${
-              overdueCount > 0 ? 'bg-accent-bg text-accent' : 'bg-blue-50 text-blue-700'
+              overdueCount > 0 ? 'bg-danger-bg text-danger-fg' : 'bg-accent-bg text-accent-fg'
             }`}
             aria-hidden="true"
           >

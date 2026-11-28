@@ -104,7 +104,7 @@ export const SearchInput = ({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
-      className="w-full h-10 pl-9 pr-3 bg-surface border border-[var(--color-border)] rounded-[10px] text-sm text-ink-1 placeholder-[var(--color-text-3)] outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 transition"
+      className="w-full h-10 pl-9 pr-3 bg-surface border border-[var(--color-border)] rounded-[10px] text-sm text-ink-1 placeholder-[var(--color-text-3)] outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"
     />
   </div>
 );

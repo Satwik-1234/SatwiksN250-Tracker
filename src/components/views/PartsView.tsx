@@ -128,7 +128,7 @@ export const PartsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
         subtitle="How long tyres, chain and pads last, and what each km cost."
         action={<button type="button" className="btn btn-primary" onClick={() => setDraft(blank())}><Plus className="h-4 w-4" /> Add part</button>}
       />
-      {error && <div role="alert" className="card px-4 py-3 text-sm text-accent">{error}</div>}
+      {error && <div role="alert" className="card px-4 py-3 text-sm text-danger-fg">{error}</div>}
 
       {loading ? (
         <div className="space-y-3" role="status" aria-label="Loading"><div className="card p-5 space-y-3"><div className="skeleton h-4 w-1/3" /><div className="skeleton h-3 w-full" /><div className="skeleton h-3 w-2/3" /></div><div className="card p-5 space-y-3"><div className="skeleton h-4 w-1/4" /><div className="skeleton h-3 w-5/6" /></div></div>
@@ -157,7 +157,7 @@ export const PartsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
                     </div>
                     <div className="flex items-center -mr-2 -mt-1 shrink-0">
                       <button type="button" aria-label="Edit part" onClick={() => setDraft({ id: p.id, name: p.name, brand: p.brand ?? '', date: p.installedDate ?? '', odo: String(p.installedOdometer ?? ''), life: String(p.lifeKm ?? ''), cost: String(p.cost ?? ''), notes: p.notes ?? '' })} className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-ink-1 hover:bg-surface-2"><Pencil className="w-4 h-4" /></button>
-                      <button type="button" aria-label="Delete part" onClick={() => confirm(`Delete "${p.name}"?`) && run(() => deletePart(p.id))} className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-accent hover:bg-surface-2"><Trash2 className="w-4 h-4" /></button>
+                      <button type="button" aria-label="Delete part" onClick={() => confirm(`Delete "${p.name}"?`) && run(() => deletePart(p.id))} className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-danger-fg hover:bg-surface-2"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   </div>
                   <div className="mt-3">

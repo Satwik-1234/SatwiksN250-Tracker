@@ -27,8 +27,8 @@ export const FuelGauge: React.FC<FuelGaugeProps> = ({ value, max = 70 }) => {
             series={[
               {
                 data: [
-                  { id: 0, value: safeValue, color: '#3b82f6' },
-                  { id: 1, value: remaining, color: '#f1f5f9' },
+                  { id: 0, value: safeValue, color: '#1f56d6' },
+                  { id: 1, value: remaining, color: '#f3f5f8' },
                 ],
                 innerRadius: 60,
                 outerRadius: 100,

@@ -106,8 +106,8 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
   }, [services, filterType, searchQuery]);
 
   const subTabs = [
-    { key: 'records', label: 'Records', count: services.length, icon: FileText, iconColor: 'text-blue-600' },
-    { key: 'schedule', label: 'Schedule', count: 16, icon: Clock, iconColor: 'text-blue-600' },
+    { key: 'records', label: 'Records', count: services.length, icon: FileText, iconColor: 'text-accent-fg' },
+    { key: 'schedule', label: 'Schedule', count: 16, icon: Clock, iconColor: 'text-accent-fg' },
   ];
 
   return (
@@ -140,7 +140,7 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
       />
 
       {/* Records / Schedule */}
-      <div className="inline-flex p-1 bg-slate-200/60 rounded-xl" role="tablist">
+      <div className="inline-flex p-1 bg-[var(--color-border)]/60 rounded-xl" role="tablist">
         {subTabs.map((tab) => (
           <button
             key={tab.key}
@@ -255,7 +255,7 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                               title: `${service.serviceType} Bill (${service.date ? service.date.split('T')[0] : ''})`,
                               url: service.documentUrl!
                             })}
-                            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-fg hover:text-accent-fg"
                           >
                             {docType === 'PDF' ? <FileText className="w-4 h-4" /> : <ImageIcon className="w-4 h-4" />}
                             View invoice
@@ -282,7 +282,7 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                               onClick={() => onDeleteService(service.id)}
                               aria-label="Delete record"
                               title="Delete record"
-                              className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-red-600 hover:bg-red-50 transition-colors"
+                              className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-danger-fg hover:bg-danger-bg transition-colors"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -308,11 +308,11 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
             <WarrantyGuardianCard services={services} latestOdometer={maxOdometer} />
           </div>
 
-          <div className="bg-surface rounded-3xl border border-slate-200/85 p-6 shadow-sm space-y-6">
+          <div className="bg-surface rounded-3xl border border-[var(--color-border)]/85 p-6 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[var(--color-border)]">
               <div>
                 <h3 className="text-base font-bold text-ink-1 tracking-tight flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-blue-600" />
+                  <Clock className="w-4 h-4 text-accent-fg" />
                   Bajaj service schedule
                 </h3>
                 <p className="text-xs text-ink-2 mt-0.5">
@@ -339,12 +339,12 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                     onClick={() => setExpandedIntervalId(isExpanded ? null : interval.id)}
                     className={`p-4 rounded-2xl border transition-all flex flex-col justify-between cursor-pointer select-none ${
                       isCompleted
-                        ? 'bg-blue-50/50 border-blue-200'
+                        ? 'bg-accent-bg/50 border-accent/30'
                         : isMissed
-                        ? 'bg-red-50/70 border-red-400'
+                        ? 'bg-danger-bg/70 border-danger'
                         : isCurrentTarget
-                        ? 'bg-red-50/70 border-red-300 shadow-sm ring-2 ring-red-400/20'
-                        : 'bg-slate-50/70 border-slate-200/70 opacity-80'
+                        ? 'bg-danger-bg/70 border-danger shadow-sm ring-2 ring-danger/20'
+                        : 'bg-surface-2/70 border-[var(--color-border)]/70 opacity-80'
                     }`}
                   >
                     <div>
@@ -354,12 +354,12 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                         </span>
                         <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                           isCompleted
-                            ? 'bg-blue-100 text-blue-800'
+                            ? 'bg-accent-bg text-accent-fg'
                             : isMissed
-                            ? 'bg-red-100 text-red-800 font-semibold'
+                            ? 'bg-danger-bg text-danger-fg font-semibold'
                             : isCurrentTarget
-                            ? 'bg-red-100 text-red-800 font-semibold'
-                            : 'bg-slate-200 text-ink-2'
+                            ? 'bg-danger-bg text-danger-fg font-semibold'
+                            : 'bg-[var(--color-border)] text-ink-2'
                         }`}>
                           {row.state === 'done' ? 'Done' : row.state === 'late' ? 'Done late' : isMissed ? 'Not logged' : isCurrentTarget ? (row.state === 'due' ? 'Due now' : 'Up next') : 'Later'}
                         </span>
@@ -368,7 +368,7 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                       <h4 className="text-sm font-bold text-ink-1">
                         {interval.name}
                       </h4>
-                      <p className="text-xs font-bold text-blue-600 mt-0.5">
+                      <p className="text-xs font-bold text-accent-fg mt-0.5">
                         {`${row.lo.toLocaleString('en-IN')}–${row.hi.toLocaleString('en-IN')} km`}
                       </p>
 
@@ -386,10 +386,10 @@ export const ServiceLogsView: React.FC<ServiceLogsViewProps> = ({
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-2.5 border-t border-slate-200/50 flex items-center justify-between text-xs">
+                    <div className="mt-4 pt-2.5 border-t border-[var(--color-border)]/50 flex items-center justify-between text-xs">
                       <span className="text-ink-3">{interval.km.toLocaleString('en-IN')} km mark</span>
                       <span className={`font-bold flex items-center gap-1 ${
-                        isCompleted ? 'text-blue-700' : isMissed || isCurrentTarget ? 'text-red-700' : 'text-ink-3'
+                        isCompleted ? 'text-accent-fg' : isMissed || isCurrentTarget ? 'text-danger-fg' : 'text-ink-3'
                       }`}>
                         {isCompleted ? `Done at ${(row.record?.odometer || 0).toLocaleString('en-IN')} km` : isMissed ? 'Log it, or ask the dealer' : isCurrentTarget ? (row.state === 'due' ? 'Open now' : `In ${upcomingKm.toLocaleString('en-IN')} km`) : 'Scheduled'}
                         <ChevronDown className={`w-3 h-3 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />

@@ -45,7 +45,7 @@ export const DedupeButton: React.FC = () => {
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button type="button" className="btn btn-secondary btn-sm" disabled={state.busy} onClick={scan}>{state.busy ? 'Working…' : 'Check for duplicates'}</button>
         {state.found > 0 && (
-          <button type="button" className="btn btn-accent btn-sm" disabled={state.busy} onClick={() => confirm(`Remove ${state.found} duplicate record(s)? One copy of each stays. This cannot be undone.`) && clean()}>
+          <button type="button" className="btn btn-danger btn-sm" disabled={state.busy} onClick={() => confirm(`Remove ${state.found} duplicate record(s)? One copy of each stays. This cannot be undone.`) && clean()}>
             Remove {state.found} copies
           </button>
         )}

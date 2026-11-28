@@ -144,7 +144,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, ser
     'HPCL': '#ef4444',
     'Shell': '#eab308',
     'Nayara': '#8b5cf6',
-    'Other': '#64748b',
+    'Other': '#5b6474',
   };
 
   // -------------------------------------------------------------
@@ -152,7 +152,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, ser
   // -------------------------------------------------------------
   const brandLabels = brandStatsList.map(b => b.name);
   const brandLitres = brandStatsList.map(b => b.totalLitres);
-  const brandColorsList = brandStatsList.map(b => BRAND_COLORS[b.name] || '#64748b');
+  const brandColorsList = brandStatsList.map(b => BRAND_COLORS[b.name] || '#5b6474');
 
   // -------------------------------------------------------------
   // CHART DATA: MILEAGE TREND & MOVING AVERAGE
@@ -266,7 +266,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, ser
                 <Line
                   type="monotone"
                   dataKey="trend"
-                  stroke="#1f4fd8"
+                  stroke="#1f56d6"
                   strokeWidth={2}
                   dot={false}
                   activeDot={{ r: 4 }}
@@ -316,7 +316,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, ser
                     <div className="flex items-center gap-2.5">
                       <div className="flex-1 h-2 rounded-full bg-surface-2 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-blue-600"
+                          className="h-full rounded-full bg-accent"
                           style={{ width: `${(b.totalLitres / maxLitres) * 100}%` }}
                         />
                       </div>
@@ -329,7 +329,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, ser
                   <td className="py-3 px-4 text-right text-ink-2 whitespace-nowrap">₹{b.avgPrice}</td>
                   <td
                     className={`py-3 pl-4 pr-5 sm:pr-6 text-right font-semibold whitespace-nowrap ${
-                      bestBrand && b.name === bestBrand.name ? 'text-blue-600' : 'text-ink-1'
+                      bestBrand && b.name === bestBrand.name ? 'text-accent-fg' : 'text-ink-1'
                     }`}
                   >
                     {b.avgMileage ? `${b.avgMileage} km/L` : '—'}

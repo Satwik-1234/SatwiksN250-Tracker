@@ -168,7 +168,7 @@ export const BillingView: React.FC<BillingViewProps> = ({ logs, services, access
 
         {monthlyTotal > 0 && (
           <div className="mt-4 flex h-2 rounded-full overflow-hidden bg-surface-2 gap-0.5">
-            <div className="bg-blue-600" style={{ width: share(monthlyFuel) }} />
+            <div className="bg-accent" style={{ width: share(monthlyFuel) }} />
             <div className="bg-[var(--color-text-1)]" style={{ width: share(monthlyService) }} />
             <div className="bg-accent" style={{ width: share(monthlyAccessory) }} />
           </div>
@@ -177,11 +177,11 @@ export const BillingView: React.FC<BillingViewProps> = ({ logs, services, access
         <div className="mt-4">
           <div className="flex items-center justify-between gap-3 text-sm text-ink-2">
             <label htmlFor="budget">Monthly budget</label>
-            <input id="budget" type="number" inputMode="numeric" placeholder="₹ amount" value={budget} onChange={(e) => saveBudget(e.target.value)} className="w-28 h-8 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-slate-500" />
+            <input id="budget" type="number" inputMode="numeric" placeholder="₹ amount" value={budget} onChange={(e) => saveBudget(e.target.value)} className="w-28 h-8 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-accent" />
           </div>
           {Number(budget) > 0 && (
             <div className="mt-2">
-              <div className="h-1.5 rounded-full bg-surface-2 overflow-hidden"><div className={`h-full rounded-full ${monthlyTotal > Number(budget) ? 'bg-accent' : 'bg-[var(--color-data)]'}`} style={{ width: `${Math.min(100, (monthlyTotal / Number(budget)) * 100)}%` }} /></div>
+              <div className="h-1.5 rounded-full bg-surface-2 overflow-hidden"><div className={`h-full rounded-full ${monthlyTotal > Number(budget) ? 'bg-danger' : 'bg-[var(--color-data)]'}`} style={{ width: `${Math.min(100, (monthlyTotal / Number(budget)) * 100)}%` }} /></div>
               <p className={`mt-1 text-xs tabular ${monthlyTotal > Number(budget) ? 'text-accent font-medium' : 'text-ink-2'}`}>{monthlyTotal > Number(budget) ? `${inr(monthlyTotal - Number(budget))} over budget` : `${inr(Number(budget) - monthlyTotal)} left of ${inr(Number(budget))}`}</p>
             </div>
           )}
@@ -189,7 +189,7 @@ export const BillingView: React.FC<BillingViewProps> = ({ logs, services, access
 
         <dl className="mt-4 grid grid-cols-3 gap-3 tabular">
           {[
-            { label: 'Fuel', value: monthlyFuel, dot: 'bg-blue-600' },
+            { label: 'Fuel', value: monthlyFuel, dot: 'bg-accent' },
             { label: 'Service', value: monthlyService, dot: 'bg-[var(--color-text-1)]' },
             { label: 'Gear', value: monthlyAccessory, dot: 'bg-accent' },
           ].map((c) => (

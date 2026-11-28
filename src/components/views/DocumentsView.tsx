@@ -141,7 +141,7 @@ export const DocumentsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner }) 
       />
 
       {error && (
-        <div role="alert" className="card px-4 py-3 text-sm text-accent">
+        <div role="alert" className="card px-4 py-3 text-sm text-danger-fg">
           {error}
         </div>
       )}
@@ -190,7 +190,7 @@ export const DocumentsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner }) 
                   {exp && (
                     <p
                       className={`text-sm mt-1 font-medium ${
-                        exp.tone === 'bad' ? 'text-accent' : exp.tone === 'warn' ? 'text-amber-500' : 'text-ink-2'
+                        exp.tone === 'bad' ? 'text-danger-fg' : exp.tone === 'warn' ? 'text-warn-fg' : 'text-ink-2'
                       }`}
                     >
                       {exp.text}
@@ -210,7 +210,7 @@ export const DocumentsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner }) 
                       disabled={busy}
                       onClick={() => remove(d)}
                       aria-label={`Delete ${d.title}`}
-                      className="ml-auto w-8 h-8 rounded-lg flex items-center justify-center text-ink-3 hover:text-accent hover:bg-surface-2 transition-colors"
+                      className="ml-auto w-8 h-8 rounded-lg flex items-center justify-center text-ink-3 hover:text-danger-fg hover:bg-surface-2 transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -307,7 +307,7 @@ const AddDocumentSheet: React.FC<{ open: boolean; onClose: () => void; onSaved: 
         </SheetField>
 
         {err && (
-          <p role="alert" className="text-sm text-accent">
+          <p role="alert" className="text-sm text-danger-fg">
             {err}
           </p>
         )}

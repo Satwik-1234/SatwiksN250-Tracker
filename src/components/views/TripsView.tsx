@@ -206,11 +206,11 @@ export const TripsView: React.FC<TripsViewProps> = ({
 
       {/* New Trip Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-sm overflow-y-auto animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/40 backdrop-blur-sm overflow-y-auto animate-fade-in">
           <div className="bg-surface border border-[var(--color-border)] rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden my-auto animate-fade-up">
-            <div className="flex items-center justify-between p-5 border-b border-[var(--color-border)] bg-slate-50/50">
+            <div className="flex items-center justify-between p-5 border-b border-[var(--color-border)] bg-surface-2/50">
               <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-accent-bg border border-accent/30 text-accent-fg flex items-center justify-center">
                   <Compass className="h-4 w-4" />
                 </div>
                 <h3 className="text-base font-bold text-ink-1">
@@ -234,7 +234,7 @@ export const TripsView: React.FC<TripsViewProps> = ({
                 <select
                   value={tripType}
                   onChange={(e) => setTripType(e.target.value as TripType)}
-                  className="w-full px-3.5 py-2.5 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-xs font-medium outline-none focus:bg-surface focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all"
+                  className="w-full px-3.5 py-2.5 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-xs font-medium outline-none focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all"
                 >
                   <option value="Highway">Highway Tour</option>
                   <option value="Tour">Long Distance Ride</option>
@@ -247,84 +247,84 @@ export const TripsView: React.FC<TripsViewProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-ink-2 mb-1.5 flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-blue-600" /> From Origin
+                    <MapPin className="w-3.5 h-3.5 text-accent-fg" /> From Origin
                   </label>
                   <input
                     type="text"
                     required
                     value={fromLocation}
                     onChange={(e) => setFromLocation(e.target.value)}
-                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-xs outline-none focus:bg-surface focus:border-blue-500 transition-all placeholder-[var(--color-text-3)]"
+                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-xs outline-none focus:bg-surface focus:border-accent transition-all placeholder-[var(--color-text-3)]"
                     placeholder="Starting city"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-ink-2 mb-1.5 flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-blue-600" /> Destination
+                    <MapPin className="w-3.5 h-3.5 text-accent-fg" /> Destination
                   </label>
                   <input
                     type="text"
                     required
                     value={toLocation}
                     onChange={(e) => setToLocation(e.target.value)}
-                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-xs outline-none focus:bg-surface focus:border-blue-500 transition-all placeholder-[var(--color-text-3)]"
+                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-xs outline-none focus:bg-surface focus:border-accent transition-all placeholder-[var(--color-text-3)]"
                     placeholder="Destination city"
                   />
                 </div>
               </div>
 
               {/* Departure Date & Time */}
-              <div className="grid grid-cols-2 gap-3 bg-slate-50/70 p-3 rounded-2xl border border-slate-200/80">
+              <div className="grid grid-cols-2 gap-3 bg-surface-2/70 p-3 rounded-2xl border border-[var(--color-border)]/80">
                 <div>
                   <label className="block text-xs font-semibold text-ink-2 mb-1 flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-blue-600" /> Departure Date
+                    <Calendar className="w-3 h-3 text-accent-fg" /> Departure Date
                   </label>
                   <input
                     type="date"
                     required
                     value={departureDate}
                     onChange={(e) => setDepartureDate(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-surface border border-[var(--color-border)] rounded-lg text-ink-1 text-xs outline-none focus:border-blue-500"
+                    className="w-full px-2.5 py-1.5 bg-surface border border-[var(--color-border)] rounded-lg text-ink-1 text-xs outline-none focus:border-accent"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-ink-2 mb-1 flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-blue-600" /> Departure Time
+                    <Clock className="w-3 h-3 text-accent-fg" /> Departure Time
                   </label>
                   <input
                     type="time"
                     value={departureTime}
                     onChange={(e) => setDepartureTime(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-surface border border-[var(--color-border)] rounded-lg text-ink-1 text-xs outline-none focus:border-blue-500"
+                    className="w-full px-2.5 py-1.5 bg-surface border border-[var(--color-border)] rounded-lg text-ink-1 text-xs outline-none focus:border-accent"
                   />
                 </div>
               </div>
 
               {/* Arrival Date & Time */}
-              <div className="grid grid-cols-2 gap-3 bg-slate-50/70 p-3 rounded-2xl border border-slate-200/80">
+              <div className="grid grid-cols-2 gap-3 bg-surface-2/70 p-3 rounded-2xl border border-[var(--color-border)]/80">
                 <div>
                   <label className="block text-xs font-semibold text-ink-2 mb-1 flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-blue-600" /> Arrival Date
+                    <Calendar className="w-3 h-3 text-accent-fg" /> Arrival Date
                   </label>
                   <input
                     type="date"
                     value={arrivalDate}
                     onChange={(e) => setArrivalDate(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-surface border border-[var(--color-border)] rounded-lg text-ink-1 text-xs outline-none focus:border-blue-500"
+                    className="w-full px-2.5 py-1.5 bg-surface border border-[var(--color-border)] rounded-lg text-ink-1 text-xs outline-none focus:border-accent"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-ink-2 mb-1 flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-blue-600" /> Arrival Time
+                    <Clock className="w-3 h-3 text-accent-fg" /> Arrival Time
                   </label>
                   <input
                     type="time"
                     value={arrivalTime}
                     onChange={(e) => setArrivalTime(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-surface border border-[var(--color-border)] rounded-lg text-ink-1 text-xs outline-none focus:border-blue-500"
+                    className="w-full px-2.5 py-1.5 bg-surface border border-[var(--color-border)] rounded-lg text-ink-1 text-xs outline-none focus:border-accent"
                   />
                 </div>
               </div>
@@ -341,7 +341,7 @@ export const TripsView: React.FC<TripsViewProps> = ({
                     onChange={(e) =>
                       setStartOdometer(e.target.value ? Number(e.target.value) : '')
                     }
-                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-sm outline-none focus:bg-surface focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-sm outline-none focus:bg-surface focus:border-accent"
                   />
                 </div>
 
@@ -355,15 +355,15 @@ export const TripsView: React.FC<TripsViewProps> = ({
                     onChange={(e) =>
                       setEndOdometer(e.target.value ? Number(e.target.value) : '')
                     }
-                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-sm outline-none focus:bg-surface focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-sm outline-none focus:bg-surface focus:border-accent"
                   />
                 </div>
               </div>
 
               {/* Live Distance Preview */}
-              <div className="bg-blue-50/60 px-4 py-2.5 rounded-xl border border-blue-100 flex items-center justify-between text-xs">
-                <span className="text-blue-700 font-medium">Calculated Trip Distance:</span>
-                <span className="font-bold text-blue-900 text-sm">{liveDist} km</span>
+              <div className="bg-accent-bg/60 px-4 py-2.5 rounded-xl border border-accent/30 flex items-center justify-between text-xs">
+                <span className="text-accent-fg font-medium">Calculated Trip Distance:</span>
+                <span className="font-bold text-accent-fg text-sm">{liveDist} km</span>
               </div>
 
               {/* Fuel Cost & Volume */}
@@ -378,7 +378,7 @@ export const TripsView: React.FC<TripsViewProps> = ({
                     onChange={(e) =>
                       setTotalFuelCost(e.target.value ? Number(e.target.value) : '')
                     }
-                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-sm outline-none focus:bg-surface focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-sm outline-none focus:bg-surface focus:border-accent"
                   />
                 </div>
 
@@ -393,15 +393,15 @@ export const TripsView: React.FC<TripsViewProps> = ({
                     onChange={(e) =>
                       setTotalFuelLitres(e.target.value ? Number(e.target.value) : '')
                     }
-                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-sm outline-none focus:bg-surface focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-sm outline-none focus:bg-surface focus:border-accent"
                   />
                 </div>
               </div>
 
               {/* Fuel Economy Comparison (MID vs Actual) */}
-              <div className="p-4 bg-surface-2 border border-slate-200/80 rounded-2xl space-y-2.5">
+              <div className="p-4 bg-surface-2 border border-[var(--color-border)]/80 rounded-2xl space-y-2.5">
                 <label className="block text-xs font-bold text-ink-2 flex items-center gap-1.5">
-                  <Gauge className="w-3.5 h-3.5 text-blue-600" />
+                  <Gauge className="w-3.5 h-3.5 text-accent-fg" />
                   Instrument Cluster (MID) Economy (km/L)
                 </label>
                 <input
@@ -411,13 +411,13 @@ export const TripsView: React.FC<TripsViewProps> = ({
                   onChange={(e) =>
                     setAvgFuelEconomy(e.target.value ? Number(e.target.value) : '')
                   }
-                  className="w-full px-3 py-2 bg-surface border border-[var(--color-border)] rounded-xl text-ink-1 text-sm outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-surface border border-[var(--color-border)] rounded-xl text-ink-1 text-sm outline-none focus:border-accent"
                   placeholder="e.g. 48.5"
                 />
 
-                <div className="flex items-center justify-between text-xs pt-1.5 border-t border-slate-200/70">
+                <div className="flex items-center justify-between text-xs pt-1.5 border-t border-[var(--color-border)]/70">
                   <span className="text-ink-2">Calculated Tank Economy:</span>
-                  <span className="font-bold text-blue-600 text-sm">
+                  <span className="font-bold text-accent-fg text-sm">
                     {liveCalculatedEconomy > 0 ? `${liveCalculatedEconomy} km/L` : '—'}
                   </span>
                 </div>
@@ -432,14 +432,14 @@ export const TripsView: React.FC<TripsViewProps> = ({
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-xs outline-none focus:bg-surface focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-surface-2 border border-[var(--color-border)] rounded-xl text-ink-1 text-xs outline-none focus:bg-surface focus:border-accent"
                   placeholder="Route conditions, highway speed, weather notes..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all active:scale-[0.99] cursor-pointer"
+                className="w-full py-3 rounded-xl bg-accent hover:bg-accent text-white font-bold text-sm shadow-md transition-all active:scale-[0.99] cursor-pointer"
               >
                 Save Digital Trip Entry
               </button>

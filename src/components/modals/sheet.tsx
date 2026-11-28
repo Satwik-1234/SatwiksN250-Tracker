@@ -29,7 +29,7 @@ export const ModalSheet: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in"
       onClick={onClose}
     >
       <div role="dialog" aria-modal="true"
@@ -60,7 +60,7 @@ export const ModalSheet: React.FC<{
 };
 
 export const sheetInput =
-  'w-full h-11 px-3 border border-[var(--color-border)] rounded-[10px] text-base text-ink-1 bg-surface outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-900/10 transition placeholder-ink-3';
+  'w-full h-11 px-3 border border-[var(--color-border)] rounded-[10px] text-base text-ink-1 bg-surface outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition placeholder-ink-3';
 
 export const SheetField: React.FC<{ label: string; hint?: string; children: React.ReactNode }> = ({ label, hint, children }) => (
   <div>
@@ -85,7 +85,7 @@ export const ChipSelect: React.FC<{
         type="button"
         onClick={() => onChange(o.value)}
         className={`h-9 px-3 rounded-full text-sm font-medium transition-colors ${
-          value === o.value ? 'bg-slate-900 text-white' : 'bg-surface border border-[var(--color-border)] text-ink-2 hover:bg-surface-2'
+          value === o.value ? 'bg-inverse text-inverse-fg' : 'bg-surface border border-[var(--color-border)] text-ink-2 hover:bg-surface-2'
         }`}
       >
         {o.label}

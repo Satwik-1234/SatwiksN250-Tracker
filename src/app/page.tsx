@@ -932,7 +932,7 @@ export default function Home() {
       {toastMessage && (
         <div
           role="status"
-          className="fixed bottom-above-tabbar inset-x-4 md:inset-x-auto md:right-6 z-[60] md:max-w-sm bg-[var(--color-text-1)] text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl animate-fade-up text-center md:text-left"
+          className="fixed bottom-above-tabbar inset-x-4 md:inset-x-auto md:right-6 z-[60] md:max-w-sm bg-inverse text-inverse-fg text-sm font-medium px-4 py-3 rounded-xl shadow-xl animate-fade-up text-center md:text-left"
         >
           {toastMessage}
         </div>

@@ -63,12 +63,12 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
-      <div className="bg-[var(--color-text-1)] border border-slate-800 rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+      <div className="bg-[var(--color-text-1)] border border-white/10 rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-800 bg-slate-950/60">
+        <div className="flex items-center justify-between p-5 border-b border-white/10 bg-black/60">
           <div className="flex items-center space-x-3">
-            <div className="h-10 w-10 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div className="h-10 w-10 rounded-xl bg-accent/20 border border-accent/30 flex items-center justify-center text-[var(--lamp-info)]">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
@@ -76,7 +76,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
               <p className="text-xs text-ink-3">Full two-way backup: Fuel, Trips, Services, Accessories & Chain Care tabs</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 text-ink-3 hover:text-white rounded-xl hover:bg-slate-800">
+          <button onClick={onClose} className="p-2 text-ink-3 hover:text-white rounded-xl hover:bg-white/5">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -85,7 +85,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
         <div className="p-6 space-y-6 overflow-y-auto">
 
           {/* Sync status & manual trigger */}
-          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2.5">
+          <div className="rounded-xl border border-white/10 bg-black/60 p-4 space-y-2.5">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <span className="text-xs font-bold text-white block">Sync Status</span>
@@ -99,14 +99,14 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
                 type="button"
                 onClick={onSyncNow}
                 disabled={!config.webAppUrl || !onSyncNow}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition shrink-0"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-accent hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition shrink-0"
               >
                 <CloudUpload className="h-3.5 w-3.5" />
                 Sync now
               </button>
             </div>
             {syncStatus && (
-              <p className={`text-xs ${syncStatus.ok ? 'text-blue-400' : 'text-red-400'}`}>
+              <p className={`text-xs ${syncStatus.ok ? 'text-[var(--lamp-info)]' : 'text-danger-fg'}`}>
                 {syncStatus.ok ? '✓' : '✗'} {syncStatus.message}
                 {syncStatus.counts
                   ? ` · ${syncStatus.counts.fuelLogs} fuels, ${syncStatus.counts.trips} trips, ${syncStatus.counts.services} services, ${syncStatus.counts.accessories} accessories`
@@ -120,41 +120,41 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
 
           {/* Local exports (works offline, no server needed) */}
           {exportEntities && (
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2.5">
+            <div className="rounded-xl border border-white/10 bg-black/60 p-4 space-y-2.5">
               <span className="text-xs font-bold text-white block">Local Export</span>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => downloadFuelCsv(exportEntities.logs)}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-slate-700 text-ink-3 hover:text-white hover:bg-slate-800 text-xs font-semibold transition"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
                 >
                   <Download className="h-3.5 w-3.5" /> Fuel CSV
                 </button>
                 <button
                   type="button"
                   onClick={() => downloadTripsCsv(exportEntities.trips)}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-slate-700 text-ink-3 hover:text-white hover:bg-slate-800 text-xs font-semibold transition"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
                 >
                   <Download className="h-3.5 w-3.5" /> Trips CSV
                 </button>
                 <button
                   type="button"
                   onClick={() => downloadServicesCsv(exportEntities.services)}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-slate-700 text-ink-3 hover:text-white hover:bg-slate-800 text-xs font-semibold transition"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
                 >
                   <Download className="h-3.5 w-3.5" /> Services CSV
                 </button>
                 <button
                   type="button"
                   onClick={() => downloadAccessoriesCsv(exportEntities.accessories)}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-slate-700 text-ink-3 hover:text-white hover:bg-slate-800 text-xs font-semibold transition"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
                 >
                   <Download className="h-3.5 w-3.5" /> Accessories CSV
                 </button>
                 <button
                   type="button"
                   onClick={() => downloadFullBackup(exportEntities)}
-                  className="col-span-2 sm:col-span-3 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-blue-800 text-blue-300 hover:bg-slate-800 text-xs font-semibold transition"
+                  className="col-span-2 sm:col-span-3 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-accent text-[var(--lamp-info)] hover:bg-white/5 text-xs font-semibold transition"
                 >
                   <FileJson className="h-3.5 w-3.5" /> Full JSON Backup (all 5 entities)
                 </button>
@@ -165,7 +165,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
           {/* Step 1: Open Google Sheet & Apps Script */}
           <div className="space-y-2">
             <div className="flex items-center space-x-2 text-sm font-bold text-white">
-              <span className="h-6 w-6 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center text-xs">
+              <span className="h-6 w-6 rounded-full bg-accent/20 text-[var(--lamp-info)] flex items-center justify-center text-xs">
                 1
               </span>
               <span>Open Google Sheet & Apps Script</span>
@@ -176,7 +176,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
                 href="https://docs.google.com/spreadsheets/d/1jgRFISJ-K5YQ3ApcxKd0GFojMvRJdrncicYSNJAjrOs/edit"
                 target="_blank"
                 rel="noreferrer"
-                className="text-blue-400 underline inline-flex items-center space-x-1"
+                className="text-[var(--lamp-info)] underline inline-flex items-center space-x-1"
               >
                 <span>N 250 fuel Tracker</span>
                 <ExternalLink className="h-3 w-3" />
@@ -189,14 +189,14 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2 text-sm font-bold text-white">
-                <span className="h-6 w-6 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center text-xs">
+                <span className="h-6 w-6 rounded-full bg-accent/20 text-[var(--lamp-info)] flex items-center justify-center text-xs">
                   2
                 </span>
                 <span>Copy & Paste Free Apps Script Code</span>
               </div>
               <button
                 onClick={handleCopy}
-                className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-blue-950 text-blue-400 border border-blue-800 hover:bg-blue-900 text-xs font-semibold"
+                className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-accent/15 text-[var(--lamp-info)] border border-accent hover:bg-accent/15 text-xs font-semibold"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>{copied ? 'Copied Code!' : 'Copy Script Code'}</span>
@@ -204,10 +204,10 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
             </div>
 
             <div className="pl-8">
-              <pre className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-blue-300 max-h-40 overflow-y-auto no-scrollbar">
+              <pre className="bg-[#0c0e12] border border-white/10 rounded-xl p-3.5 text-xs text-[var(--lamp-info)] max-h-40 overflow-y-auto no-scrollbar">
                 {scriptCode}
               </pre>
-              <p className="text-xs text-red-400/90 mt-2 flex items-start gap-1.5">
+              <p className="text-xs text-danger-fg/90 mt-2 flex items-start gap-1.5">
                 <RefreshCw className="h-3 w-3 mt-0.5 shrink-0" />
                 <span>
                   v2 script rewrites <strong>5 tabs</strong> (Fuel Logs, Trips, Service Logs, Accessories, Chain Care).
@@ -220,7 +220,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
           {/* Step 3: Deploy as Web App */}
           <div className="space-y-2">
             <div className="flex items-center space-x-2 text-sm font-bold text-white">
-              <span className="h-6 w-6 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center text-xs">
+              <span className="h-6 w-6 rounded-full bg-accent/20 text-[var(--lamp-info)] flex items-center justify-center text-xs">
                 3
               </span>
               <span>Deploy as Web App & Get Web App URL</span>
@@ -246,7 +246,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://script.google.com/macros/s/.../exec"
-                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs focus:border-blue-500 outline-none"
+                className="w-full px-3.5 py-2.5 bg-[#0c0e12] border border-white/10 rounded-xl text-white text-xs focus:border-accent outline-none"
               />
             </div>
 
@@ -255,14 +255,14 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
                 type="checkbox"
                 checked={config.autoSync}
                 onChange={(e) => onSaveConfig({ ...config, autoSync: e.target.checked })}
-                className="w-4 h-4 rounded text-blue-500 focus:ring-blue-500 border-slate-600 bg-[var(--color-text-1)]"
+                className="w-4 h-4 rounded text-[var(--lamp-info)] focus:ring-accent border-white/10 bg-[var(--color-text-1)]"
               />
               <span>Auto-rewrite sheet on every change</span>
             </label>
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-500/20 transition active:scale-95 border border-blue-300/30"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-accent to-accent hover:from-accent hover:to-accent text-white font-bold text-sm shadow-lg shadow-accent/20 transition active:scale-95 border border-accent/30"
             >
               Save & Activate Google Sheet Sync
             </button>

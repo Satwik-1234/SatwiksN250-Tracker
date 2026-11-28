@@ -67,7 +67,7 @@ export const FuelRangeCard: React.FC<{ logs: FuelLog[]; avgMileage: number }> = 
         <div className="min-w-0">
           <h2 className="text-base font-semibold text-ink-1">Fuel left</h2>
           {hasReading ? (
-            <p className={`text-sm mt-0.5 tabular ${low ? 'text-accent font-medium' : 'text-ink-2'}`}>
+            <p className={`text-sm mt-0.5 tabular ${low ? 'text-danger-fg font-medium' : 'text-ink-2'}`}>
               About {left.toFixed(1)} L (±{(sigma * 1.6).toFixed(1)}), roughly {rangeLeft} km to empty. Refill within {refillBy} km{low ? ', soon.' : '.'}
             </p>
           ) : (
@@ -82,16 +82,16 @@ export const FuelRangeCard: React.FC<{ logs: FuelLog[]; avgMileage: number }> = 
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Odometer now"
             aria-label="Odometer now"
-            className="w-36 h-9 px-3 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-slate-500"
+            className="w-36 h-9 px-3 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-accent"
           />
-          <input type="number" inputMode="numeric" min={1} max={8} value={barsNow} onChange={(e) => setBarsNow(e.target.value)} placeholder="Bars" aria-label="Fuel bars now" className="w-16 h-9 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-slate-500" />
-          <input type="number" inputMode="numeric" value={dteNow} onChange={(e) => setDteNow(e.target.value)} placeholder="DTE km" aria-label="Distance to empty shown on the bike" className="w-20 h-9 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-slate-500" />
+          <input type="number" inputMode="numeric" min={1} max={8} value={barsNow} onChange={(e) => setBarsNow(e.target.value)} placeholder="Bars" aria-label="Fuel bars now" className="w-16 h-9 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-accent" />
+          <input type="number" inputMode="numeric" value={dteNow} onChange={(e) => setDteNow(e.target.value)} placeholder="DTE km" aria-label="Distance to empty shown on the bike" className="w-20 h-9 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-accent" />
           <button type="button" onClick={save} className="btn btn-secondary btn-sm">Update</button>
         </div>
       </div>
       {hasReading && (
         <div className="mt-3 h-1.5 rounded-full bg-surface-2 overflow-hidden" aria-hidden="true">
-          <div className={`h-full rounded-full ${low ? 'bg-accent' : 'bg-[var(--color-data)]'}`} style={{ width: `${pct}%` }} />
+          <div className={`h-full rounded-full ${low ? 'bg-danger' : 'bg-[var(--color-data)]'}`} style={{ width: `${pct}%` }} />
         </div>
       )}
       <p className="mt-2 text-xs text-ink-3 tabular">

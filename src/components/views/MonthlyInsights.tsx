@@ -23,8 +23,8 @@ interface Props {
 
 const GRID = 'rgba(128,128,140,0.18)';
 const AXIS = '#8b93a1';
-const BLUE = '#1f4fd8';
-const RED = '#e2231a';
+const BLUE = '#1f56d6';
+const RED = '#7d8594'; // second series (gear): silver-graphite
 
 const inr = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 
@@ -67,7 +67,7 @@ const Delta = ({ value, unit, goodWhenUp }: { value: number | null; unit: string
   const up = value > 0;
   const good = up === goodWhenUp;
   return (
-    <span className={`inline-flex items-center gap-0.5 text-xs font-medium tabular ${good ? 'text-emerald-600' : 'text-accent'}`}>
+    <span className={`inline-flex items-center gap-0.5 text-xs font-medium tabular ${good ? 'text-ok-fg' : 'text-accent'}`}>
       {up ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
       {Math.abs(value).toLocaleString('en-IN', { maximumFractionDigits: unit === '₹' ? 0 : 1 })}
       {unit !== '₹' && unit}

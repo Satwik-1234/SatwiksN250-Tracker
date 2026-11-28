@@ -98,19 +98,19 @@ export const WarrantyGuardianCard: React.FC<WarrantyGuardianProps> = ({
     (nextServiceKmTarget > 750 && latestOdometer >= nextServiceKmTarget - 550 && latestOdometer <= nextServiceKmTarget + 500);
 
   return (
-    <div className="bg-surface border border-slate-200/85 rounded-3xl p-6 sm:p-7 shadow-[0_2px_8px_rgba(0,0,0,0.02)] relative overflow-hidden">
+    <div className="bg-surface border border-[var(--color-border)]/85 rounded-3xl p-6 sm:p-7 shadow-[0_2px_8px_rgba(0,0,0,0.02)] relative overflow-hidden">
       {/* Background Accent */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-blue-50/50 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-80 h-80 bg-accent-bg/50 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none" />
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 relative z-10">
         <div className="flex items-center gap-3">
           <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${
             isAtRisk 
-              ? 'bg-red-50 text-red-600 border border-red-200' 
+              ? 'bg-danger-bg text-danger-fg border border-danger/30' 
               : isDueSoon 
-              ? 'bg-red-50 text-red-600 border border-red-200'
-              : 'bg-blue-50 text-blue-600 border border-blue-200'
+              ? 'bg-danger-bg text-danger-fg border border-danger/30'
+              : 'bg-accent-bg text-accent-fg border border-accent/30'
           }`}>
             {isAtRisk ? <ShieldAlert className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
           </div>
@@ -121,10 +121,10 @@ export const WarrantyGuardianCard: React.FC<WarrantyGuardianProps> = ({
               </h3>
               <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
                 isAtRisk 
-                  ? 'bg-red-100 text-red-700' 
+                  ? 'bg-danger-bg text-danger-fg' 
                   : isDueSoon
-                  ? 'bg-red-100 text-red-800'
-                  : 'bg-blue-100 text-blue-800'
+                  ? 'bg-danger-bg text-danger-fg'
+                  : 'bg-accent-bg text-accent-fg'
               }`}>
                 {isAtRisk ? 'Warranty At Risk' : isDueSoon ? 'Service Due Soon' : 'Warranty Protected'}
               </span>
@@ -138,7 +138,7 @@ export const WarrantyGuardianCard: React.FC<WarrantyGuardianProps> = ({
         {onViewSchedule && (
           <button
             onClick={onViewSchedule}
-            className="self-start sm:self-auto text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+            className="self-start sm:self-auto text-xs font-semibold text-accent-fg hover:text-accent-fg bg-accent-bg/80 hover:bg-accent-bg/80 px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
           >
             View 16-Service Matrix →
           </button>
@@ -148,12 +148,12 @@ export const WarrantyGuardianCard: React.FC<WarrantyGuardianProps> = ({
       {/* Dual Countdown: Km & Days */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 relative z-10">
         {/* Next Service Target Card */}
-        <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50/40 border border-[var(--color-border)]">
+        <div className="p-4 rounded-2xl bg-gradient-to-br from-surface-2 to-accent/40 border border-[var(--color-border)]">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-ink-2">
               Next Scheduled Milestone
             </span>
-            <span className="text-xs px-2 py-0.5 rounded bg-blue-100/70 text-blue-700 font-bold">
+            <span className="text-xs px-2 py-0.5 rounded bg-accent-bg/70 text-accent-fg font-bold">
               {isFreeService ? `${nextServiceNumber}${nextServiceNumber === 1 ? 'st' : nextServiceNumber === 2 ? 'nd' : 'rd'} Free Service` : `#${nextServiceNumber} Paid Service`}
             </span>
           </div>
@@ -166,7 +166,7 @@ export const WarrantyGuardianCard: React.FC<WarrantyGuardianProps> = ({
           </div>
 
           <div className="flex items-center gap-2 mt-2 text-xs text-ink-2">
-            <Clock className="w-3.5 h-3.5 text-blue-600" />
+            <Clock className="w-3.5 h-3.5 text-accent-fg" />
             <span>
               or <strong>{daysLeftForService} days</strong> left
               <span className="text-ink-3"> (120-day rule)</span>
@@ -174,20 +174,20 @@ export const WarrantyGuardianCard: React.FC<WarrantyGuardianProps> = ({
           </div>
 
           {isWrenchActive && (
-            <div className="mt-3 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-red-100/80 border border-red-300/60 text-red-900 text-xs">
-              <Wrench className="w-3.5 h-3.5 text-red-700 animate-spin" />
+            <div className="mt-3 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-danger-bg/80 border border-danger/60 text-danger-fg text-xs">
+              <Wrench className="w-3.5 h-3.5 text-danger-fg animate-spin" />
               <span>Service due — wrench indicator active on console</span>
             </div>
           )}
         </div>
 
         {/* 5-Year Warranty Lifecycle Card */}
-        <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50/40 border border-[var(--color-border)]">
+        <div className="p-4 rounded-2xl bg-gradient-to-br from-surface-2 to-accent/40 border border-[var(--color-border)]">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-ink-2">
               5-Year Factory Warranty Cap
             </span>
-            <span className="text-xs px-2 py-0.5 rounded bg-blue-100/70 text-blue-700 font-bold">
+            <span className="text-xs px-2 py-0.5 rounded bg-accent-bg/70 text-accent-fg font-bold">
               Expires {warrantyEndDate.getFullYear()}
             </span>
           </div>
@@ -200,16 +200,16 @@ export const WarrantyGuardianCard: React.FC<WarrantyGuardianProps> = ({
           </div>
 
           <div className="flex items-center gap-2 mt-2 text-xs text-ink-2">
-            <Calendar className="w-3.5 h-3.5 text-blue-600" />
+            <Calendar className="w-3.5 h-3.5 text-accent-fg" />
             <span>
               <strong>{Math.round(daysRemaining / 30)} months</strong> ({daysRemaining} days) active
             </span>
           </div>
 
           {/* Warranty Progress Bar */}
-          <div className="mt-3 w-full bg-slate-200/70 rounded-full h-2 overflow-hidden">
+          <div className="mt-3 w-full bg-[var(--color-border)]/70 rounded-full h-2 overflow-hidden">
             <div
-              className="bg-blue-500 h-full rounded-full transition-all duration-500"
+              className="bg-accent h-full rounded-full transition-all duration-500"
               style={{ width: `${Math.min(100, Math.round((latestOdometer / WARRANTY_KM) * 100))}%` }}
             />
           </div>
@@ -219,15 +219,15 @@ export const WarrantyGuardianCard: React.FC<WarrantyGuardianProps> = ({
       {/* Manual Clauses Checklist for Warranty Retention */}
       <div className="border-t border-[var(--color-border)] pt-4 text-xs text-ink-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-accent-fg shrink-0" />
           <span>Oil: <strong>Bajaj DTS-i 20W50 BS6</strong> only</span>
         </div>
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-accent-fg shrink-0" />
           <span>Interval: <strong>≤ 5,000 km / 120 days</strong></span>
         </div>
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-accent-fg shrink-0" />
           <span>Authorized <strong>Bajaj Dealer</strong> stamped</span>
         </div>
       </div>

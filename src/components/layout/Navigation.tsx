@@ -210,7 +210,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             className="w-full flex items-center gap-3 h-9 px-3 rounded-lg text-sm font-medium text-white/60 hover:bg-white/5 hover:text-white transition-colors"
           >
             {isOwnerMode ? (
-              <ShieldCheck className="h-4 w-4 text-blue-400" />
+              <ShieldCheck className="h-4 w-4 text-accent-fg" />
             ) : (
               <Lock className="h-4 w-4 text-white/40" />
             )}
@@ -259,7 +259,7 @@ export const Navigation: React.FC<NavigationProps> = ({
       {isMobileOpen && (
         <div className="md:hidden fixed inset-0 z-50 flex items-end" role="dialog" aria-modal="true" aria-label="More">
           <div
-            className="absolute inset-0 bg-slate-900/40 animate-fade-in"
+            className="absolute inset-0 bg-black/40 animate-fade-in"
             onClick={() => setIsMobileOpen?.(false)}
           />
           <div className="relative w-full bg-[var(--color-surface)] rounded-t-3xl shadow-2xl animate-sheet-up pb-safe">

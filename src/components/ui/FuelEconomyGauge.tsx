@@ -44,10 +44,10 @@ export const FuelEconomyGauge: React.FC<FuelEconomyGaugeProps> = ({
 
   // Color zones (shared thresholds with dashboard/log tables)
   const rating = economyRating(value);
-  let statusColor = '#ef4444';
+  let statusColor = '#ff3b30';
   if (rating === 'Excellent') statusColor = '#22c55e';
-  else if (rating === 'Good') statusColor = '#f59e0b';
-  else if (rating === 'Average') statusColor = '#eab308';
+  else if (rating === 'Good') statusColor = '#ffb020';
+  else if (rating === 'Average') statusColor = '#ffb020';
 
   // SVG arc helpers
   const cx = 100, cy = 100, r = 80;
@@ -69,7 +69,7 @@ export const FuelEconomyGauge: React.FC<FuelEconomyGaugeProps> = ({
     <div className="flex flex-col items-center">
       <svg width="200" height="120" viewBox="0 0 200 130">
         {/* Background arc */}
-        <path d={describeArc(180, 360)} fill="none" stroke="#e2e8f0" strokeWidth="14" strokeLinecap="round" />
+        <path d={describeArc(180, 360)} fill="none" stroke="#dfe3ea" strokeWidth="14" strokeLinecap="round" />
         
         {/* Color zones: Red → Yellow → Green */}
         <path d={describeArc(180, 240)} fill="none" stroke="#fecaca" strokeWidth="14" strokeLinecap="round" />
@@ -96,8 +96,8 @@ export const FuelEconomyGauge: React.FC<FuelEconomyGaugeProps> = ({
           const labelPos = polarToCartesian(cx, cy, r + 16, angle);
           return (
             <g key={t}>
-              <line x1={inner.x} y1={inner.y} x2={outer.x} y2={outer.y} stroke="#94a3b8" strokeWidth="1.5" />
-              <text x={labelPos.x} y={labelPos.y} textAnchor="middle" dominantBaseline="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">{t}</text>
+              <line x1={inner.x} y1={inner.y} x2={outer.x} y2={outer.y} stroke="#8b93a1" strokeWidth="1.5" />
+              <text x={labelPos.x} y={labelPos.y} textAnchor="middle" dominantBaseline="middle" fill="#8b93a1" fontSize="8" fontFamily="monospace">{t}</text>
             </g>
           );
         })}
@@ -108,8 +108,8 @@ export const FuelEconomyGauge: React.FC<FuelEconomyGaugeProps> = ({
           const tip = polarToCartesian(cx, cy, r - 18, needleAngle);
           return (
             <>
-              <line x1={cx} y1={cy} x2={tip.x} y2={tip.y} stroke="#0f172a" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx={cx} cy={cy} r="6" fill="#0f172a" />
+              <line x1={cx} y1={cy} x2={tip.x} y2={tip.y} stroke="#15171c" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx={cx} cy={cy} r="6" fill="#15171c" />
               <circle cx={cx} cy={cy} r="3" fill="white" />
             </>
           );

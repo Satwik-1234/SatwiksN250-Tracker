@@ -325,7 +325,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
   };
 
   const seg = (active: boolean) =>
-    `h-8 px-3.5 rounded-lg text-sm font-medium transition-colors ${active ? 'bg-white text-slate-900' : 'text-white/60 hover:text-white'}`;
+    `h-8 px-3.5 rounded-lg text-sm font-medium transition-colors ${active ? 'bg-white text-ink-1' : 'text-white/60 hover:text-white'}`;
 
   return (
     <div className="stagger space-y-5 md:space-y-6">
@@ -384,7 +384,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
             <p className="text-sm text-white/75 max-w-xl">
               {proposals.length} lamps are still on starting values, not your real service history.
             </p>
-            <button type="button" onClick={() => setReviewing(true)} className="btn btn-sm bg-white text-slate-900 hover:bg-white/90">
+            <button type="button" onClick={() => setReviewing(true)} className="btn btn-sm bg-white text-ink-1 hover:bg-white/90">
               Update from service history
             </button>
           </div>
@@ -436,7 +436,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
               </div>
 
               <div className="mt-3.5 flex flex-wrap items-end gap-2.5">
-                <button type="button" onClick={() => reset(selected)} className="btn btn-sm bg-white text-slate-900 hover:bg-white/90">
+                <button type="button" onClick={() => reset(selected)} className="btn btn-sm bg-white text-ink-1 hover:bg-white/90">
                   {selected.severity === 'good' ? <RotateCcw className="w-4 h-4" /> : <Check className="w-4 h-4" />}
                   {selected.kind === 'service' ? 'Log service done' : 'Mark done'}
                 </button>
@@ -562,11 +562,11 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
 
       {/* Undo bar */}
       {undo && (
-        <div role="status" className="fixed inset-x-4 md:inset-x-auto md:right-6 bottom-above-tabbar z-[60] md:max-w-sm bg-slate-900 text-white rounded-xl shadow-xl px-4 py-3 flex items-center justify-between gap-4 animate-fade-up">
+        <div role="status" className="fixed inset-x-4 md:inset-x-auto md:right-6 bottom-above-tabbar z-[60] md:max-w-sm bg-inverse text-inverse-fg rounded-xl shadow-xl px-4 py-3 flex items-center justify-between gap-4 animate-fade-up">
           <span className="text-sm">{undo.label} reset</span>
           <button
             type="button"
-            className="text-sm font-semibold text-white underline underline-offset-2"
+            className="text-sm font-semibold underline underline-offset-2"
             onClick={() => {
               persist(undo.prev);
               setUndo(null);

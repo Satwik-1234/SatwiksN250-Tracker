@@ -106,7 +106,7 @@ export const TicketCard: React.FC<TicketCardProps> = ({ trip, onDeleteTrip, isOw
             title="Copy trip summary"
             className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-ink-2 hover:bg-surface-2 transition-colors"
           >
-            {copied ? <Check className="h-4 w-4 text-blue-600" /> : <Copy className="h-4 w-4" />}
+            {copied ? <Check className="h-4 w-4 text-accent-fg" /> : <Copy className="h-4 w-4" />}
           </button>
 
           {isOwnerMode && onDeleteTrip && (
@@ -119,7 +119,7 @@ export const TicketCard: React.FC<TicketCardProps> = ({ trip, onDeleteTrip, isOw
               }}
               aria-label="Delete trip"
               title="Delete trip"
-              className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-red-600 hover:bg-red-50 transition-colors"
+              className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-danger-fg hover:bg-danger-bg transition-colors"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -159,7 +159,7 @@ export const TicketCard: React.FC<TicketCardProps> = ({ trip, onDeleteTrip, isOw
           {displayError !== null && (
             <span
               className={`font-medium whitespace-nowrap ${
-                Math.abs(displayError) <= 2 ? 'text-blue-600' : 'text-red-600'
+                Math.abs(displayError) <= 2 ? 'text-accent-fg' : 'text-danger-fg'
               }`}
             >
               {displayError === 0

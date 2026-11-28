@@ -127,7 +127,7 @@ export const NotesView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
       />
 
       {error && (
-        <div role="alert" className="card px-4 py-3 text-sm text-accent">
+        <div role="alert" className="card px-4 py-3 text-sm text-danger-fg">
           {error}
         </div>
       )}
@@ -183,7 +183,7 @@ export const NotesView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
                   <button type="button" onClick={() => setEditing(n)} aria-label="Edit note" className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-ink-1 hover:bg-surface-2">
                     <Pencil className="w-4 h-4" />
                   </button>
-                  <button type="button" onClick={() => remove(n)} aria-label="Delete note" className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-accent hover:bg-surface-2">
+                  <button type="button" onClick={() => remove(n)} aria-label="Delete note" className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-danger-fg hover:bg-surface-2">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
@@ -302,7 +302,7 @@ const NoteSheet: React.FC<{ note: BikeNote | 'new' | null; latestOdometer: numbe
                 aria-pressed={rating !== null && n <= rating}
                 aria-label={`${n} out of 5`}
                 className={`w-10 h-10 rounded-lg border text-[18px] transition-colors ${
-                  rating !== null && n <= rating ? 'bg-slate-900 text-white border-slate-900' : 'bg-surface border-[var(--color-border)] text-ink-3'
+                  rating !== null && n <= rating ? 'bg-inverse text-inverse-fg border-ink-1' : 'bg-surface border-[var(--color-border)] text-ink-3'
                 }`}
               >
                 ★
@@ -316,7 +316,7 @@ const NoteSheet: React.FC<{ note: BikeNote | 'new' | null; latestOdometer: numbe
             <input type="number" inputMode="numeric" value={cost} onChange={(e) => setCost(e.target.value)} className={`${sheetInput} pl-7 tabular`} />
           </div>
         </SheetField>
-        {err && <p role="alert" className="text-sm text-accent">{err}</p>}
+        {err && <p role="alert" className="text-sm text-danger-fg">{err}</p>}
         <button type="submit" disabled={saving} className="btn btn-accent w-full !h-12 text-base disabled:opacity-60">
           {saving ? 'Saving…' : 'Save note'}
         </button>

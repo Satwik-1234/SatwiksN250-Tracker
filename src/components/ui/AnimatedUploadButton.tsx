@@ -103,7 +103,7 @@ export const AnimatedUploadButton: React.FC<UploadProps> = ({
             type="button"
             onClick={clear}
             aria-label="Remove file"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-ink-3 hover:text-accent hover:bg-surface-2 transition-colors shrink-0"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-ink-3 hover:text-danger-fg hover:bg-surface-2 transition-colors shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -143,7 +143,7 @@ export const AnimatedUploadButton: React.FC<UploadProps> = ({
         </span>
       </button>
       {error && (
-        <p role="alert" className="mt-1.5 text-xs text-accent">
+        <p role="alert" className="mt-1.5 text-xs text-danger-fg">
           {error}
         </p>
       )}

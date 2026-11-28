@@ -216,7 +216,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {insight && (
         <section className="card px-5 py-4 flex items-start gap-3.5">
           <span
-            className={`mt-1.5 w-2.5 h-2.5 rounded-full shrink-0 ${insight.tone === 'warn' ? 'bg-accent' : 'bg-[var(--color-data)]'}`}
+            className={`mt-1.5 w-2.5 h-2.5 rounded-full shrink-0 ${insight.tone === 'warn' ? 'bg-[var(--lamp-soon)]' : 'bg-[var(--color-data)]'}`}
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
@@ -253,7 +253,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     {Math.abs(delta) >= 0.1 && (
                       <span
                         className={`inline-flex items-center font-medium tabular ${
-                          delta > 0 ? 'text-blue-400' : 'text-red-400'
+                          delta > 0 ? 'text-accent-fg' : 'text-danger-fg'
                         }`}
                       >
                         {delta > 0 ? (
@@ -306,7 +306,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       strokeWidth={2}
                       fill="url(#mileageFill)"
                       dot={{ r: 2.5, fill: '#ffffff', strokeWidth: 0 }}
-                      activeDot={{ r: 4, fill: '#e2231a', stroke: '#fff', strokeWidth: 1.5 }}
+                      activeDot={{ r: 4, fill: '#1f56d6', stroke: '#fff', strokeWidth: 1.5 }}
                       animationDuration={1200}
                       animationBegin={500}
                     />

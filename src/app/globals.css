@@ -277,6 +277,9 @@ button:disabled { cursor: not-allowed; }
 .btn-accent { background: var(--color-accent); color: #fff; }
 .btn-accent:hover { background: var(--color-accent-strong); }
 
+.btn-danger { background: var(--color-danger); color: #fff; }
+.btn-danger:hover { opacity: 0.9; }
+
 .btn-secondary {
   background: var(--color-surface);
   color: var(--color-text-1);

@@ -58,7 +58,7 @@ export const VehicleReadinessCard: React.FC<VehicleReadinessCardProps> = ({
             </span>
             <span
               className={`text-xs font-medium px-2 h-6 inline-flex items-center rounded-full ${
-                isFreeService ? 'bg-blue-50 text-blue-700' : 'bg-surface-2 text-ink-2'
+                isFreeService ? 'bg-accent-bg text-accent-fg' : 'bg-surface-2 text-ink-2'
               }`}
             >
               {isFreeService ? 'Free' : 'Paid'}
@@ -79,7 +79,7 @@ export const VehicleReadinessCard: React.FC<VehicleReadinessCardProps> = ({
               {kmToService > 0 ? (
                 <span className="text-[var(--color-text-2)]">{kmToService.toLocaleString('en-IN')} km to go{st.daysLeft !== null ? ` · ${st.daysLeft} days left` : ''}</span>
               ) : (
-                <span className="text-accent">Service due</span>
+                <span className="text-danger-fg">Service due</span>
               )}
             </div>
           </div>
@@ -94,7 +94,7 @@ export const VehicleReadinessCard: React.FC<VehicleReadinessCardProps> = ({
             </span>
             <span
               className={`text-xs font-medium px-2 h-6 inline-flex items-center rounded-full ${
-                warranty.isActive ? 'bg-blue-50 text-blue-700' : 'bg-surface-2 text-ink-2'
+                warranty.isActive ? 'bg-accent-bg text-accent-fg' : 'bg-surface-2 text-ink-2'
               }`}
             >
               {warranty.isActive ? 'Active' : 'Expired'}

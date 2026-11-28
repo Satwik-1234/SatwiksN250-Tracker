@@ -25,7 +25,7 @@ const Field = ({ label, hint, children }: { label: string; hint?: string; childr
 );
 
 const inputCls =
-  'w-full h-11 px-3 border border-[var(--color-border)] rounded-[10px] text-base text-ink-1 tabular bg-surface outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-900/10 transition placeholder-ink-3';
+  'w-full h-11 px-3 border border-[var(--color-border)] rounded-[10px] text-base text-ink-1 tabular bg-surface outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition placeholder-ink-3';
 
 const BRAND_LIST = ['IOCL', 'Jio-BP', 'HPCL', 'BPCL', 'Nayara', 'Shell', 'Other'];
 const TRIP_TYPES: TripType[] = ['Commute', 'Highway', 'City', 'Tour'];
@@ -165,10 +165,10 @@ export const QuickLogModal: React.FC<QuickLogModalProps> = ({
   };
 
   const ratingTone =
-    previewRating === 'Excellent' || previewRating === 'Good' ? 'text-emerald-500' : previewRating === 'Average' ? 'text-amber-500' : 'text-accent';
+    previewRating === 'Excellent' || previewRating === 'Good' ? 'text-ok-fg' : previewRating === 'Average' ? 'text-warn-fg' : 'text-danger-fg';
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-sm animate-fade-in" onClick={onClose}>
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in" onClick={onClose}>
       <div
         className="bg-[var(--color-bg)] w-full sm:max-w-md sm:rounded-2xl rounded-t-3xl shadow-2xl overflow-hidden border border-[var(--color-border)] animate-sheet-up sm:animate-fade-up max-h-[94vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
@@ -270,12 +270,12 @@ export const QuickLogModal: React.FC<QuickLogModalProps> = ({
                 inputMode="decimal"
                 value={odometer}
                 onChange={(e) => setOdometer(e.target.value ? Number(e.target.value) : '')}
-                className={`${inputCls} pl-10 ${odoTooLow ? '!border-accent focus:!ring-accent/15' : ''}`}
+                className={`${inputCls} pl-10 ${odoTooLow ? '!border-danger focus:!ring-danger/15' : ''}`}
                 placeholder="e.g. 5120.4"
               />
             </div>
             {odoTooLow && (
-              <p className="text-xs text-accent mt-1">Lower than your last reading ({latestOdometer.toLocaleString('en-IN')} km).</p>
+              <p className="text-xs text-danger-fg mt-1">Lower than your last reading ({latestOdometer.toLocaleString('en-IN')} km).</p>
             )}
           </Field>
 
@@ -392,7 +392,7 @@ export const QuickLogModal: React.FC<QuickLogModalProps> = ({
                   type="button"
                   onClick={() => setBrand(b)}
                   className={`h-9 px-3 rounded-full text-sm font-medium transition-colors ${
-                    brand === b ? 'bg-slate-900 text-white' : 'bg-surface border border-[var(--color-border)] text-ink-2 hover:bg-surface-2'
+                    brand === b ? 'bg-inverse text-inverse-fg' : 'bg-surface border border-[var(--color-border)] text-ink-2 hover:bg-surface-2'
                   }`}
                 >
                   {b}
@@ -410,7 +410,7 @@ export const QuickLogModal: React.FC<QuickLogModalProps> = ({
                   type="button"
                   onClick={() => setTripType(t)}
                   className={`h-9 rounded-[10px] text-sm font-medium transition-colors ${
-                    tripType === t ? 'bg-slate-900 text-white' : 'bg-surface border border-[var(--color-border)] text-ink-2 hover:bg-surface-2'
+                    tripType === t ? 'bg-inverse text-inverse-fg' : 'bg-surface border border-[var(--color-border)] text-ink-2 hover:bg-surface-2'
                   }`}
                 >
                   {t}

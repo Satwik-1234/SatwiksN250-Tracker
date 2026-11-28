@@ -150,7 +150,7 @@ export const AccessoriesView: React.FC<AccessoriesViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setViewingDoc({ title: item.itemName, url: item.photoUrl! })}
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-fg hover:text-accent-fg"
                         >
                           <FileText className="w-4 h-4" />
                           View bill
@@ -179,7 +179,7 @@ export const AccessoriesView: React.FC<AccessoriesViewProps> = ({
                             }}
                             aria-label="Delete item"
                             title="Delete item"
-                            className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-red-600 hover:bg-red-50 transition-colors"
+                            className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-danger-fg hover:bg-danger-bg transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>

@@ -55,7 +55,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="w-11 h-11 rounded-full flex items-center justify-center active:bg-surface-2"
           >
             {isOwnerMode ? (
-              <ShieldCheck className="h-5 w-5 text-blue-600" />
+              <ShieldCheck className="h-5 w-5 text-accent-fg" />
             ) : (
               <Lock className="h-5 w-5 text-ink-2" />
             )}
