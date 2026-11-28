@@ -322,12 +322,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         {/* Telltale warning lights — glow when upkeep is due, dark when okay */}
-        <div className="px-5 sm:px-8 pb-5 flex items-center justify-between gap-4">
-          <ClusterTelltales items={telltales} />
+        <div className="px-5 sm:px-8 pb-5 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div className="min-w-0 overflow-x-auto no-scrollbar">
+            <ClusterTelltales items={telltales} />
+          </div>
           <button
             type="button"
             onClick={() => onNavigateTab('console')}
-            className="text-xs text-white/60 hover:text-white flex items-center gap-1 shrink-0"
+            className="self-end sm:self-auto text-xs text-white/60 hover:text-white flex items-center gap-1 shrink-0"
           >
             Open console <ArrowRight className="h-3 w-3" />
           </button>

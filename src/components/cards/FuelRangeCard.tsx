@@ -74,18 +74,18 @@ export const FuelRangeCard: React.FC<{ logs: FuelLog[]; avgMileage: number }> = 
             <p className="text-sm text-ink-2 mt-0.5">Type today&apos;s odometer to see how far you can go.</p>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)_3.5rem_4.5rem_auto] gap-2 sm:flex sm:w-auto sm:items-center">
           <input
             type="number"
             inputMode="numeric"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            placeholder="Odometer now"
+            placeholder="Odo km"
             aria-label="Odometer now"
-            className="w-36 h-9 px-3 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-accent"
+            className="w-full min-w-0 sm:w-36 h-9 px-3 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-accent"
           />
-          <input type="number" inputMode="numeric" min={1} max={8} value={barsNow} onChange={(e) => setBarsNow(e.target.value)} placeholder="Bars" aria-label="Fuel bars now" className="w-16 h-9 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-accent" />
-          <input type="number" inputMode="numeric" value={dteNow} onChange={(e) => setDteNow(e.target.value)} placeholder="DTE km" aria-label="Distance to empty shown on the bike" className="w-20 h-9 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-accent" />
+          <input type="number" inputMode="numeric" min={1} max={8} value={barsNow} onChange={(e) => setBarsNow(e.target.value)} placeholder="Bars" aria-label="Fuel bars now" className="w-full min-w-0 sm:w-16 h-9 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-accent" />
+          <input type="number" inputMode="numeric" value={dteNow} onChange={(e) => setDteNow(e.target.value)} placeholder="DTE km" aria-label="Distance to empty shown on the bike" className="w-full min-w-0 sm:w-20 h-9 px-2 rounded-lg border border-[var(--color-border)] bg-surface text-sm text-ink-1 tabular outline-none focus:border-accent" />
           <button type="button" onClick={save} className="btn btn-secondary btn-sm">Update</button>
         </div>
       </div>
