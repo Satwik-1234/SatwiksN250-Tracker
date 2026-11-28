@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeOutbox, bestKnownOdometer, EMPTY_OUTBOX } from './careOutbox.ts';
+import { mergeOutbox, bestKnownOdometer, EMPTY_OUTBOX, pickChanged } from './careOutbox.ts';
 
 test('mergeOutbox keeps the latest state and every distinct event', () => {
   const a = mergeOutbox(EMPTY_OUTBOX, { wash: { lastDoneDate: '2026-11-25' } }, [{ taskId: 'wash', date: '2026-11-25', odometer: 6100 }]);
@@ -31,4 +31,17 @@ test('bestKnownOdometer prefers a newer typed reading, ignores nonsense', () => 
   assert.equal(bestKnownOdometer(5768, 99999), 5768); // a typo 94k km ahead is ignored
   assert.equal(bestKnownOdometer(0, 120), 120);
   assert.equal(bestKnownOdometer(5768, NaN), 5768);
+});
+
+test('mergeOutbox keeps changes per task, so one save never overwrites another task', () => {
+  const a = mergeOutbox(EMPTY_OUTBOX, { wash: { lastDoneDate: '2026-11-25' } }, []);
+  const b = mergeOutbox(a, { 'chain-lube': { lastDoneDate: '2026-11-26' } }, []);
+  assert.deepEqual(b.state, { wash: { lastDoneDate: '2026-11-25' }, 'chain-lube': { lastDoneDate: '2026-11-26' } });
+});
+
+test('pickChanged sends only the tasks a save touched', () => {
+  const full = { wash: { lastDoneDate: '2026-11-25' }, 'spark-plug': { lastDoneDate: '2026-11-12' }, 'chain-lube': { lastDoneDate: '2026-11-26' } };
+  assert.deepEqual(pickChanged(full, ['chain-lube']), { 'chain-lube': { lastDoneDate: '2026-11-26' } });
+  assert.deepEqual(pickChanged(full, []), {});
+  assert.deepEqual(pickChanged(full, ['missing']), {});
 });

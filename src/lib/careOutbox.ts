@@ -21,7 +21,17 @@ export const EMPTY_OUTBOX: CareOutbox = { state: null, events: [] };
 
 const eventKey = (e: OutboxEvent) => `${e.taskId}|${e.date}|${e.odometer ?? ''}`;
 
-/** Adds a failed save to the outbox: newest state wins, events are kept once each. */
+/**
+ * Only the tasks a save actually touched. Sending the whole state let a phone with an
+ * old copy overwrite corrections made elsewhere; sending just the changed tasks cannot.
+ */
+export function pickChanged<T>(state: Record<string, T>, taskIds: string[]): Record<string, T> {
+  const out: Record<string, T> = {};
+  for (const id of taskIds) if (id in state) out[id] = state[id];
+  return out;
+}
+
+/** Adds a failed save to the outbox: per task the newest value wins, events are kept once each. */
 export function mergeOutbox(prev: CareOutbox, state: CareOutbox['state'], events: OutboxEvent[]): CareOutbox {
   const seen = new Set(prev.events.map(eventKey));
   const merged = [...prev.events];
@@ -32,7 +42,8 @@ export function mergeOutbox(prev: CareOutbox, state: CareOutbox['state'], events
       merged.push(e);
     }
   }
-  return { state: state ?? prev.state, events: merged };
+  const mergedState = state || prev.state ? { ...(prev.state || {}), ...(state || {}) } : null;
+  return { state: mergedState, events: merged };
 }
 
 /**

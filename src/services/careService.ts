@@ -1,7 +1,7 @@
 import { CareState } from '@/lib/care';
 import { getOwnerToken, ensureOwnerToken } from '@/services/backendService';
 import { fetchCareStateFromSupabase, saveCareStateToSupabase } from '@/services/supabaseService';
-import { CareOutbox, EMPTY_OUTBOX, mergeOutbox, OutboxEvent } from '@/lib/careOutbox';
+import { CareOutbox, EMPTY_OUTBOX, mergeOutbox, OutboxEvent, pickChanged } from '@/lib/careOutbox';
 
 export interface CareHistoryRow {
   taskId: string;
@@ -52,9 +52,15 @@ function announce(ok: boolean, reason?: 'locked' | 'offline') {
  * Saves the care state (and any "done" events) to the database. Nothing is dropped:
  * a failed save waits in the outbox and goes out with the next successful one.
  */
-export async function saveCareToCloud(state: CareState | null, event?: OutboxEvent | OutboxEvent[]): Promise<boolean> {
+export async function saveCareToCloud(
+  state: CareState | null,
+  event?: OutboxEvent | OutboxEvent[],
+  opts: { touched?: string[]; whole?: boolean } = {}
+): Promise<boolean> {
   const events = Array.isArray(event) ? event : event ? [event] : [];
-  const outbox = mergeOutbox(readOutbox(), state, events);
+  // Only the tasks this save changed go up, so an old copy on a phone can never overwrite others.
+  const changed = state && !opts.whole ? pickChanged(state, [...events.map((e) => e.taskId), ...(opts.touched || [])]) : state;
+  const outbox = mergeOutbox(readOutbox(), changed && Object.keys(changed).length ? changed : null, events);
   if (!outbox.state && outbox.events.length === 0) return true;
   await ensureOwnerToken();
   try {
@@ -76,7 +82,8 @@ export async function saveCareToCloud(state: CareState | null, event?: OutboxEve
     writeOutbox(outbox);
     announce(false, 'offline');
   }
-  if (outbox.state) await saveCareStateToSupabase(outbox.state).catch(() => {});
+  const fallbackState = state ?? outbox.state; // the settings row keeps a whole copy
+  if (fallbackState) await saveCareStateToSupabase(fallbackState).catch(() => {});
   return false;
 }
 
@@ -99,7 +106,7 @@ export async function syncCareFromCloud(local: CareState): Promise<{ state: Care
       const data = (await res.json()) as { state: CareState; history: CareHistoryRow[] };
       const remote = data.state || {};
       if (Object.keys(remote).length === 0) {
-        if (getOwnerToken()) void saveCareToCloud(local);
+        if (getOwnerToken()) void saveCareToCloud(local, undefined, { whole: true });
         return { state: local, history: [], cloud: true };
       }
       const pending = readOutbox().state || {};

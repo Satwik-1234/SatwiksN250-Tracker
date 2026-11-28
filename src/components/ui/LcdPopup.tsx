@@ -21,12 +21,15 @@ export function LcdPopup({
   onDone,
   onLater,
   onEdit,
+  onStock,
 }: {
   entry: ConsoleEntry | null;
   onDone: (e: ConsoleEntry) => void;
   onLater: () => void;
-  /** Owner-only: opens the "set last done" editor. */
+  /** Opens the "set last done" editor (saving it needs the owner). */
   onEdit?: (e: ConsoleEntry) => void;
+  /** Marks the part as never replaced: its clock runs from delivery. */
+  onStock?: (e: ConsoleEntry) => void;
 }) {
   const doneRef = React.useRef<HTMLButtonElement>(null);
 
@@ -95,10 +98,19 @@ export function LcdPopup({
               Later
             </button>
           </div>
-          {onEdit && !isService && (
-            <button type="button" onClick={() => onEdit(entry)} className="mt-2.5 w-full text-xs font-medium text-white/50 underline underline-offset-2">
-              Edit last done
-            </button>
+          {!isService && (onEdit || onStock) && (
+            <div className="mt-2.5 flex items-center justify-center gap-5">
+              {onEdit && (
+                <button type="button" onClick={() => onEdit(entry)} className="text-xs font-medium text-white/50 underline underline-offset-2">
+                  Edit last done
+                </button>
+              )}
+              {onStock && (
+                <button type="button" onClick={() => onStock(entry)} className="text-xs font-medium text-white/50 underline underline-offset-2">
+                  Still stock (never replaced)
+                </button>
+              )}
+            </div>
           )}
         </div>
       </div>

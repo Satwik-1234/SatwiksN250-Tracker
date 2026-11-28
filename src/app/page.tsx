@@ -937,18 +937,15 @@ export default function Home() {
     showToast(`${unique.size} console ${unique.size === 1 ? 'lamp' : 'lamps'} restarted from this service`);
   };
 
-  // Marks the periodic service done from a warning lamp; the bill can be added later in Service.
-  const quickService = async (odometer: number) => {
-    const today = new Date().toISOString().split('T')[0];
-    await handleSaveService({
-      date: today,
-      odometer,
-      serviceType: 'Periodic service',
-      serviceCenter: 'Logged from the console',
-      totalCost: 0,
-      notes: 'Marked done from the service lamp. Add the bill in Service when handy.',
-    });
-    showToast('Service marked done');
+  // The service lamp opens the Add Service form. Nothing is recorded until the owner saves it:
+  // a one-tap "service done" once created a fake ₹0 service and marked parts done that never were.
+  const quickService = () => {
+    if (!isOwnerMode) {
+      setIsAuthModalOpen(true);
+      return;
+    }
+    setEditingService(null);
+    setIsServiceModalOpen(true);
   };
 
   return (

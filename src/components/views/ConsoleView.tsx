@@ -35,7 +35,7 @@ interface Props {
 }
 
 // Items the owner has said were never touched, so they are still as delivered.
-const STOCK_DEFAULT = ['fork-oil', 'brake-fluid', 'brake-front', 'brake-rear', 'throttle-body', 'air-filter', 'spark-plug'];
+const STOCK_DEFAULT = ['fork-oil', 'brake-fluid', 'brake-front', 'brake-rear', 'throttle-body', 'air-filter', 'spark-plug', 'tyre-balance'];
 
 const fullDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -43,7 +43,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
   const [care, setCare] = React.useState<CareState>(() => StorageService.getCareState());
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
   const [editingId, setEditingId] = React.useState<string | null>(null);
-  const [undo, setUndo] = React.useState<{ label: string; prev: CareState } | null>(null);
+  const [undo, setUndo] = React.useState<{ id: string; label: string; prev: CareState } | null>(null);
   const undoTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const [editDate, setEditDate] = React.useState('');
   const [editOdo, setEditOdo] = React.useState('');
@@ -82,10 +82,10 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
   }, [latestOdometer]);
 
   type CareEv = { taskId: string; date: string; odometer?: number | null };
-  const persist = (next: CareState, event?: CareEv | CareEv[]) => {
+  const persist = (next: CareState, event?: CareEv | CareEv[], touched?: string[]) => {
     setCare(next);
     StorageService.saveCareState(next);
-    void saveCareToCloud(next, event);
+    void saveCareToCloud(next, event, { touched });
     const evs = Array.isArray(event) ? event : event ? [event] : [];
     if (evs.length) setHistory((h) => [...evs.map((e) => ({ taskId: e.taskId, date: e.date, odometer: e.odometer ?? null })), ...h]);
     onChanged?.();
@@ -131,7 +131,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
     }
     const prev = care;
     persist(markCareDone(care, entry.id, latestOdometer), { taskId: entry.id, date: new Date().toISOString().split('T')[0], odometer: latestOdometer || null });
-    setUndo({ label: entry.label, prev });
+    setUndo({ id: entry.id, label: `${entry.label} marked done`, prev });
     if (undoTimer.current) clearTimeout(undoTimer.current);
     undoTimer.current = setTimeout(() => setUndo(null), 7000);
   };
@@ -149,6 +149,17 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
     }
     reset(e);
     setSelectedId(null);
+  };
+
+  // Never replaced: the part's clock runs from delivery. No "done" entry is added to the history.
+  const markStock = (e: ConsoleEntry) => {
+    setSelectedId(null);
+    if (!isOwnerMode) return onRequireOwner?.();
+    const prev = care;
+    persist(setCareLastDone(care, e.id, BIKE_PURCHASE_DATE, 0), undefined, [e.id]);
+    setUndo({ id: e.id, label: `${e.label} set to stock`, prev });
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+    undoTimer.current = setTimeout(() => setUndo(null), 7000);
   };
 
   const openEdit = (e: ConsoleEntry) => {
@@ -217,7 +228,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
         <LcdList entries={entries} onPick={(e) => setSelectedId(e.id)} />
       </section>
 
-      <LcdPopup entry={selected} onDone={done} onLater={closePopup} onEdit={openEdit} />
+      <LcdPopup entry={selected} onDone={done} onLater={closePopup} onEdit={openEdit} onStock={markStock} />
 
       {/* Set when an item was last done (for jobs done before the app tracked them) */}
       <ModalSheet open={!!editing} onClose={() => setEditingId(null)} title={editing ? `${editing.label}: last done` : ''} subtitle={editing?.detail}>
@@ -310,12 +321,12 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
       {/* Undo bar */}
       {undo && (
         <div role="status" className="fixed inset-x-4 md:inset-x-auto md:right-6 bottom-above-tabbar z-[60] md:max-w-sm bg-inverse text-inverse-fg rounded-xl shadow-xl px-4 py-3 flex items-center justify-between gap-4 animate-fade-up">
-          <span className="text-sm">{undo.label} reset</span>
+          <span className="text-sm">{undo.label}</span>
           <button
             type="button"
             className="text-sm font-semibold underline underline-offset-2"
             onClick={() => {
-              persist(undo.prev);
+              persist(undo.prev, undefined, [undo.id]);
               setUndo(null);
             }}
           >
