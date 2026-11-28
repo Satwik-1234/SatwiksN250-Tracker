@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-28T11:36:21.091Z",
+  "generatedAt": "2026-11-28T11:36:46.440Z",
   "source": "postgres",
   "dbConnected": true,
   "counts": {
-    "fuelLogs": 24,
+    "fuelLogs": 23,
     "trips": 7,
     "services": 9,
     "accessories": 9,
