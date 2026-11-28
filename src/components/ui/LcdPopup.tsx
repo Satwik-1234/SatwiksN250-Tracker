@@ -50,7 +50,7 @@ export function LcdPopup({
   const isService = entry.kind === 'service';
   const status = isService
     ? entry.detail
-    : `Har ${entry.interval.toLocaleString('en-IN')} ${entry.unit === 'km' ? 'km' : 'din'}${entry.lastDoneDate ? ` · last ${shortDate(entry.lastDoneDate)}` : ''}`;
+    : `Every ${entry.interval.toLocaleString('en-IN')} ${entry.unit === 'km' ? 'km' : 'days'}${entry.lastDoneDate ? ` · last done ${shortDate(entry.lastDoneDate)}` : ''}`;
   const tip = isService ? entry.remainingLabel : entry.detail;
 
   return createPortal(
@@ -89,10 +89,10 @@ export function LcdPopup({
               onClick={() => onDone(entry)}
               className="flex-1 h-12 rounded-xl bg-[#1f56d6] text-sm font-bold text-white active:scale-[0.98] transition-transform"
             >
-              {isService ? 'Service log karo' : 'Done ✓'}
+              {isService ? 'Log service' : 'Done ✓'}
             </button>
             <button type="button" onClick={onLater} className="flex-1 h-12 rounded-xl bg-white/10 text-sm font-bold text-white">
-              Baad mein
+              Later
             </button>
           </div>
           {onEdit && !isService && (

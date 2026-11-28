@@ -17,6 +17,7 @@ import {
 import { lampTone, TONE_COLOR } from '@/lib/lcd';
 import { calendarEvent } from '@/lib/googleLinks';
 import { LcdList } from '@/components/ui/LcdList';
+import { TelltaleGrid } from '@/components/ui/TelltaleGrid';
 import { LcdPopup } from '@/components/ui/LcdPopup';
 import { PageHeader } from '@/components/ui/Page';
 import { PushToggle } from '@/components/ui/PushToggle';
@@ -211,6 +212,8 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
           </div>
         )}
 
+        <TelltaleGrid entries={entries} onPick={(e) => setSelectedId(e.id)} />
+        <h2 className="mt-5 mb-2.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-white/45">Service life</h2>
         <LcdList entries={entries} onPick={(e) => setSelectedId(e.id)} />
       </section>
 

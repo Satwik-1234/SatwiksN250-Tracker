@@ -337,7 +337,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
           <div className="mt-1.5 flex items-center justify-between gap-3">
-            <span className="text-xs text-white/35">Light pe tap karo</span>
+            <span className="text-xs text-white/35">Tap a light for details</span>
             <button
               type="button"
               onClick={() => onNavigateTab('console')}

@@ -37,6 +37,15 @@ Success: the app looks like the owner's bike, a ride takes one photo to log, and
 
 ## Constraints
 
+- **All in-app copy is English** (owner's rule, 2026-11-28). Hinglish phrases quoted later in this doc came from the design conversation; translate them when building. For example:
+  - "Ride log karo" → "Log a ride"
+  - "Jaldi karna hai" → "Due soon"
+  - "km confirm karo" → "Confirm km"
+  - "andaaza" → "estimate"
+  - "MID abhi calibrate ho raha hai" → "Calibrating MID"
+  - "asli" → "real"
+  - "Shubh savaari" → "Ride safe"
+  - "full tha?" → "Was this a full tank?"
 - Stack: Next.js 16, React 19, Tailwind v4, Postgres (`pg`), Supabase, web-push, recharts. Fonts: Barlow, Barlow Condensed, JetBrains Mono (keep them).
 - The photo scan already exists: `src/app/api/receipt/route.ts` uses Gemini (`GEMINI_API_KEY`) with `pump` and `odometer` prompts. `src/services/receiptService.ts` compresses images to 1600px before upload.
 - Care definitions and intervals live in `src/lib/care.ts`. Push alerts run via the daily cron at `src/app/api/notify/route.ts`, built from `src/lib/alerts.ts`, and need VAPID keys.
