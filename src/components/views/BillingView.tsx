@@ -170,7 +170,7 @@ export const BillingView: React.FC<BillingViewProps> = ({ logs, services, access
           <div className="mt-4 flex h-2 rounded-full overflow-hidden bg-surface-2 gap-0.5">
             <div className="bg-accent" style={{ width: share(monthlyFuel) }} />
             <div className="bg-[var(--color-text-1)]" style={{ width: share(monthlyService) }} />
-            <div className="bg-accent" style={{ width: share(monthlyAccessory) }} />
+            <div className="bg-[#7d8594]" style={{ width: share(monthlyAccessory) }} />
           </div>
         )}
 
@@ -182,7 +182,7 @@ export const BillingView: React.FC<BillingViewProps> = ({ logs, services, access
           {Number(budget) > 0 && (
             <div className="mt-2">
               <div className="h-1.5 rounded-full bg-surface-2 overflow-hidden"><div className={`h-full rounded-full ${monthlyTotal > Number(budget) ? 'bg-danger' : 'bg-[var(--color-data)]'}`} style={{ width: `${Math.min(100, (monthlyTotal / Number(budget)) * 100)}%` }} /></div>
-              <p className={`mt-1 text-xs tabular ${monthlyTotal > Number(budget) ? 'text-accent font-medium' : 'text-ink-2'}`}>{monthlyTotal > Number(budget) ? `${inr(monthlyTotal - Number(budget))} over budget` : `${inr(Number(budget) - monthlyTotal)} left of ${inr(Number(budget))}`}</p>
+              <p className={`mt-1 text-xs tabular ${monthlyTotal > Number(budget) ? 'text-danger-fg font-medium' : 'text-ink-2'}`}>{monthlyTotal > Number(budget) ? `${inr(monthlyTotal - Number(budget))} over budget` : `${inr(Number(budget) - monthlyTotal)} left of ${inr(Number(budget))}`}</p>
             </div>
           )}
         </div>
@@ -191,7 +191,7 @@ export const BillingView: React.FC<BillingViewProps> = ({ logs, services, access
           {[
             { label: 'Fuel', value: monthlyFuel, dot: 'bg-accent' },
             { label: 'Service', value: monthlyService, dot: 'bg-[var(--color-text-1)]' },
-            { label: 'Gear', value: monthlyAccessory, dot: 'bg-accent' },
+            { label: 'Gear', value: monthlyAccessory, dot: 'bg-[#7d8594]' },
           ].map((c) => (
             <div key={c.label}>
               <dt className="flex items-center gap-1.5 text-sm text-ink-2">

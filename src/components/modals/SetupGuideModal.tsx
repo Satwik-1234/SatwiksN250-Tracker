@@ -106,7 +106,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
               </button>
             </div>
             {syncStatus && (
-              <p className={`text-xs ${syncStatus.ok ? 'text-[var(--lamp-info)]' : 'text-danger-fg'}`}>
+              <p className={`text-xs ${syncStatus.ok ? 'text-[var(--lamp-info)]' : 'text-[#ff6a60]'}`}>
                 {syncStatus.ok ? '✓' : '✗'} {syncStatus.message}
                 {syncStatus.counts
                   ? ` · ${syncStatus.counts.fuelLogs} fuels, ${syncStatus.counts.trips} trips, ${syncStatus.counts.services} services, ${syncStatus.counts.accessories} accessories`
@@ -207,7 +207,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
               <pre className="bg-[#0c0e12] border border-white/10 rounded-xl p-3.5 text-xs text-[var(--lamp-info)] max-h-40 overflow-y-auto no-scrollbar">
                 {scriptCode}
               </pre>
-              <p className="text-xs text-danger-fg/90 mt-2 flex items-start gap-1.5">
+              <p className="text-xs text-[#ff6a60]/90 mt-2 flex items-start gap-1.5">
                 <RefreshCw className="h-3 w-3 mt-0.5 shrink-0" />
                 <span>
                   v2 script rewrites <strong>5 tabs</strong> (Fuel Logs, Trips, Service Logs, Accessories, Chain Care).

@@ -145,7 +145,7 @@ export const PartsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
             {active.map((p) => {
               const used = Math.max(0, latestOdometer - (p.installedOdometer ?? 0));
               const pct = p.lifeKm ? Math.min(100, Math.round((used / p.lifeKm) * 100)) : null;
-              const bar = pct === null ? '' : pct >= 85 ? 'bg-accent' : pct >= 60 ? 'bg-[var(--color-text-1)]' : 'bg-[var(--color-data)]';
+              const bar = pct === null ? '' : pct >= 85 ? 'bg-danger' : pct >= 60 ? 'bg-[var(--color-text-1)]' : 'bg-[var(--color-data)]';
               return (
                 <li key={p.id} className="card p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
@@ -168,7 +168,7 @@ export const PartsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
                     {pct !== null && <div className="mt-1.5 h-1.5 rounded-full bg-surface-2 overflow-hidden"><div className={`h-full rounded-full bar-grow ${bar}`} style={{ width: `${pct}%` }} /></div>}
                     <div className="mt-2 flex items-center justify-between text-sm text-ink-2 tabular">
                       <span>{p.cost && used > 0 ? `₹${(p.cost / used).toFixed(2)} per km so far` : p.cost ? inr(p.cost) : ''}</span>
-                      {pct !== null && <span className={pct >= 85 ? 'text-accent font-medium' : ''}>{pct >= 100 ? 'Past its life' : `${Math.max(0, (p.lifeKm ?? 0) - used).toLocaleString('en-IN')} km left`}</span>}
+                      {pct !== null && <span className={pct >= 85 ? 'text-danger-fg font-medium' : ''}>{pct >= 100 ? 'Past its life' : `${Math.max(0, (p.lifeKm ?? 0) - used).toLocaleString('en-IN')} km left`}</span>}
                     </div>
                   </div>
                   <button type="button" onClick={() => setDraft({ replacing: p, name: p.name, brand: p.brand ?? '', date: new Date().toISOString().split('T')[0], odo: latestOdometer ? String(latestOdometer) : '', life: String(p.lifeKm ?? ''), cost: '', notes: '' })} className="btn btn-secondary btn-sm mt-3.5">

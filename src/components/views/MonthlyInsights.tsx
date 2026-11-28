@@ -67,7 +67,7 @@ const Delta = ({ value, unit, goodWhenUp }: { value: number | null; unit: string
   const up = value > 0;
   const good = up === goodWhenUp;
   return (
-    <span className={`inline-flex items-center gap-0.5 text-xs font-medium tabular ${good ? 'text-ok-fg' : 'text-accent'}`}>
+    <span className={`inline-flex items-center gap-0.5 text-xs font-medium tabular ${good ? 'text-ok-fg' : 'text-danger-fg'}`}>
       {up ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
       {Math.abs(value).toLocaleString('en-IN', { maximumFractionDigits: unit === '₹' ? 0 : 1 })}
       {unit !== '₹' && unit}

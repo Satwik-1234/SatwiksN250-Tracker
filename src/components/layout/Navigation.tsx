@@ -210,7 +210,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             className="w-full flex items-center gap-3 h-9 px-3 rounded-lg text-sm font-medium text-white/60 hover:bg-white/5 hover:text-white transition-colors"
           >
             {isOwnerMode ? (
-              <ShieldCheck className="h-4 w-4 text-accent-fg" />
+              <ShieldCheck className="h-4 w-4 text-[#8db2ff]" />
             ) : (
               <Lock className="h-4 w-4 text-white/40" />
             )}

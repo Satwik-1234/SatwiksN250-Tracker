@@ -71,7 +71,7 @@ export const VehicleReadinessCard: React.FC<VehicleReadinessCardProps> = ({
           <div className="mt-3">
             <div className="w-full h-1.5 rounded-full bg-surface-2 overflow-hidden">
               <div
-                className={`h-full rounded-full bar-grow ${kmToService <= 500 ? 'bg-accent' : 'bg-[var(--color-data)]'}`}
+                className={`h-full rounded-full bar-grow ${kmToService <= 500 ? 'bg-[var(--lamp-soon)]' : 'bg-[var(--color-data)]'}`}
                 style={{ width: `${progress}%` }}
               />
             </div>

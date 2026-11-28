@@ -32,7 +32,7 @@ export const NextFillCard: React.FC<{ logs: FuelLog[] }> = ({ logs }) => {
         </span>
       </div>
       <div className="mt-3 h-2 rounded-full bg-surface-2 overflow-hidden">
-        <div className={`h-full rounded-full ${pct >= 100 ? 'bg-accent' : 'bg-[var(--color-data)]'}`} style={{ width: `${pct}%` }} />
+        <div className={`h-full rounded-full ${pct >= 100 ? 'bg-[var(--lamp-soon)]' : 'bg-[var(--color-data)]'}`} style={{ width: `${pct}%` }} />
       </div>
       <p className="mt-2 text-sm text-ink-2 tabular">
         {left > 0 ? `Next fill likely around ${next} (in about ${left} days).` : `Due about now. Your usual gap is ${avgGap.toFixed(0)} days.`}

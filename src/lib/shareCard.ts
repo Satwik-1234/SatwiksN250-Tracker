@@ -19,7 +19,7 @@ export async function shareRideCard(s: ShareStats): Promise<void> {
   x.fillStyle = '#15171c';
   x.fillRect(0, 0, W, H);
   // Red speed stripes down the left edge
-  x.fillStyle = '#1f56d6';
+  x.fillStyle = '#3d7dff';
   for (let i = 0; i < 6; i++) {
     x.beginPath();
     x.moveTo(60 + i * 34, 0);
@@ -31,7 +31,7 @@ export async function shareRideCard(s: ShareStats): Promise<void> {
   }
 
   const disp = '"Barlow Condensed", "Arial Narrow", sans-serif';
-  x.fillStyle = '#1f56d6';
+  x.fillStyle = '#3d7dff';
   x.font = `italic 700 38px ${disp}`;
   x.fillText('BAJAJ PULSAR N250', 80, 330);
   x.fillStyle = '#ffffff';
@@ -51,7 +51,7 @@ export async function shareRideCard(s: ShareStats): Promise<void> {
     x.fillStyle = '#ffffff';
     x.font = `italic 700 120px ${disp}`;
     x.fillText(v, cx, cy);
-    x.fillStyle = '#1f56d6';
+    x.fillStyle = '#3d7dff';
     x.font = `600 30px ${disp}`;
     x.fillText(l, cx, cy + 48);
   });

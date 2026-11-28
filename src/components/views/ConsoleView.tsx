@@ -325,7 +325,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
   };
 
   const seg = (active: boolean) =>
-    `h-8 px-3.5 rounded-lg text-sm font-medium transition-colors ${active ? 'bg-white text-ink-1' : 'text-white/60 hover:text-white'}`;
+    `h-8 px-3.5 rounded-lg text-sm font-medium transition-colors ${active ? 'bg-white text-[#15171c]' : 'text-white/60 hover:text-white'}`;
 
   return (
     <div className="stagger space-y-5 md:space-y-6">
@@ -384,7 +384,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
             <p className="text-sm text-white/75 max-w-xl">
               {proposals.length} lamps are still on starting values, not your real service history.
             </p>
-            <button type="button" onClick={() => setReviewing(true)} className="btn btn-sm bg-white text-ink-1 hover:bg-white/90">
+            <button type="button" onClick={() => setReviewing(true)} className="btn btn-sm bg-white text-[#15171c] hover:bg-white/90">
               Update from service history
             </button>
           </div>
@@ -436,7 +436,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
               </div>
 
               <div className="mt-3.5 flex flex-wrap items-end gap-2.5">
-                <button type="button" onClick={() => reset(selected)} className="btn btn-sm bg-white text-ink-1 hover:bg-white/90">
+                <button type="button" onClick={() => reset(selected)} className="btn btn-sm bg-white text-[#15171c] hover:bg-white/90">
                   {selected.severity === 'good' ? <RotateCcw className="w-4 h-4" /> : <Check className="w-4 h-4" />}
                   {selected.kind === 'service' ? 'Log service done' : 'Mark done'}
                 </button>

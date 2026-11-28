@@ -253,7 +253,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     {Math.abs(delta) >= 0.1 && (
                       <span
                         className={`inline-flex items-center font-medium tabular ${
-                          delta > 0 ? 'text-accent-fg' : 'text-danger-fg'
+                          delta > 0 ? 'text-[#8db2ff]' : 'text-[#ff6a60]'
                         }`}
                       >
                         {delta > 0 ? (
