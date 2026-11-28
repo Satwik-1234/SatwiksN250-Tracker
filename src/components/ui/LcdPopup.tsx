@@ -3,7 +3,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import type { ConsoleEntry } from '@/lib/care';
-import { lampTone, TONE_COLOR, segmentsLit, lcdValue } from '@/lib/lcd';
+import { lampTone, TONE_COLOR, segmentsLit, lcdValue, isLate } from '@/lib/lcd';
 import { SegmentBar } from '@/components/ui/SegmentBar';
 
 const shortDate = (iso?: string) => {
@@ -46,7 +46,7 @@ export function LcdPopup({
   const tone = lampTone(entry.severity, entry.kind);
   const color = TONE_COLOR[tone];
   const Icon = entry.icon;
-  const { value, caption } = lcdValue(entry.remaining, entry.unit, overdue);
+  const { value, caption } = lcdValue(entry.remaining, entry.unit, isLate(entry.remaining, entry.severity));
   const isService = entry.kind === 'service';
   const status = isService
     ? entry.detail

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lampTone, segmentsLit, lcdValue, sortForLcd } from './lcd.ts';
+import { lampTone, segmentsLit, lcdValue, sortForLcd, isLate } from './lcd.ts';
 
 test('lampTone maps cluster semantics', () => {
   assert.equal(lampTone('overdue', 'care'), 'overdue');
@@ -45,4 +45,13 @@ test('sortForLcd: overdue, then soon, then the rest; ties by progress', () => {
   const s = sortForLcd(input);
   assert.deepEqual(s.map((x) => x.id), ['b', 'e', 'c', 'd', 'a']);
   assert.equal(input[0].id, 'a'); // input not mutated
+});
+
+test('isLate follows what is actually left, not the colour', () => {
+  assert.equal(isLate(40, 'overdue'), false); // rounded progress hit 100 but 40 km remain
+  assert.equal(isLate(3000, 'overdue'), false); // service overdue on days, km still left
+  assert.equal(isLate(-120, 'overdue'), true);
+  assert.equal(isLate(0, 'overdue'), true);
+  assert.equal(isLate(0, 'warn'), false);
+  assert.equal(isLate(NaN, 'overdue'), false);
 });

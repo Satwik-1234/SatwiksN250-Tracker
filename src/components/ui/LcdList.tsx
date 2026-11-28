@@ -2,7 +2,7 @@
 
 import React from 'react';
 import type { ConsoleEntry } from '@/lib/care';
-import { lampTone, TONE_COLOR, segmentsLit, lcdValue, sortForLcd } from '@/lib/lcd';
+import { lampTone, TONE_COLOR, segmentsLit, lcdValue, sortForLcd, isLate } from '@/lib/lcd';
 import { SegmentBar } from '@/components/ui/SegmentBar';
 
 const LCD_WHITE = '#e9eef7';
@@ -17,7 +17,7 @@ export function LcdList({ entries, onPick }: { entries: ConsoleEntry[]; onPick: 
         const tone = lampTone(e.severity, e.kind);
         const color = tone === 'ok' ? LCD_WHITE : TONE_COLOR[tone];
         const Icon = e.icon;
-        const { value, caption } = lcdValue(e.remaining, e.unit, overdue);
+        const { value, caption } = lcdValue(e.remaining, e.unit, isLate(e.remaining, e.severity));
         return (
           <button
             key={e.id}

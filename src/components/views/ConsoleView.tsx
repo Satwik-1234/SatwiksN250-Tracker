@@ -159,7 +159,10 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
 
   const saveEdit = () => {
     if (!editing) return;
-    if (!isOwnerMode) return onRequireOwner?.();
+    if (!isOwnerMode) {
+      setEditingId(null);
+      return onRequireOwner?.();
+    }
     if (!editDate) return;
     persist(setCareLastDone(care, editing.id, editDate, editOdo ? Number(editOdo) : undefined), {
       taskId: editing.id,
@@ -211,7 +214,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
         <LcdList entries={entries} onPick={(e) => setSelectedId(e.id)} />
       </section>
 
-      <LcdPopup entry={selected} onDone={done} onLater={closePopup} onEdit={isOwnerMode ? openEdit : undefined} />
+      <LcdPopup entry={selected} onDone={done} onLater={closePopup} onEdit={openEdit} />
 
       {/* Set when an item was last done (for jobs done before the app tracked them) */}
       <ModalSheet open={!!editing} onClose={() => setEditingId(null)} title={editing ? `${editing.label}: last done` : ''} subtitle={editing?.detail}>

@@ -42,6 +42,16 @@ export function lcdValue(remaining: number, unit: 'km' | 'days', overdue: boolea
   return { value: `${Math.round(n)}d`, caption: overdue ? 'LATE' : 'LEFT' };
 }
 
+/**
+ * Whether the LCD should say LATE: only when nothing is actually left. Severity can read
+ * "overdue" a little early (rounded progress, or a service due on days with km to spare),
+ * and that only changes the colour, never the words.
+ */
+export function isLate(remaining: number, severity: Severity): boolean {
+  if (!Number.isFinite(remaining)) return false;
+  return remaining < 0 || (remaining === 0 && severity === 'overdue');
+}
+
 /** Overdue first, then due soon, then the rest; within a group, the furthest-through first. */
 export function sortForLcd<T extends { severity: Severity; progress: number }>(items: T[]): T[] {
   return [...items].sort((a, b) => RANK[b.severity] - RANK[a.severity] || (b.progress || 0) - (a.progress || 0));
