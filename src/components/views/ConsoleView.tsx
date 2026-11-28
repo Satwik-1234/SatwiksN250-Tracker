@@ -16,6 +16,7 @@ import {
 } from '@/lib/care';
 import { calendarEvent } from '@/lib/googleLinks';
 import { PreRideCheck } from '@/components/cards/PreRideCheck';
+import { LcdPopup } from '@/components/ui/LcdPopup';
 import { PageHeader } from '@/components/ui/Page';
 import { PushToggle } from '@/components/ui/PushToggle';
 import { ModalSheet } from '@/components/modals/sheet';
@@ -264,6 +265,8 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
   };
 
   const entries = React.useMemo(() => consoleEntries(care, latestOdometer, services), [care, latestOdometer, services]);
+  const [lcdTest, setLcdTest] = React.useState<typeof entries[number] | null>(null);
+  React.useEffect(() => { if (window.location.search.includes('lcdtest')) setLcdTest([...entries].sort((a, b) => b.progress - a.progress)[0] ?? null); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const groups = React.useMemo(() => {
     const map = new Map<string, ConsoleEntry[]>();
     entries.forEach((e) => map.set(e.group, [...(map.get(e.group) || []), e]));
@@ -332,6 +335,10 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
       <PageHeader title="Console" subtitle="Hold a lamp for half a second, or double-click it, after you have done the job." />
 
       <PreRideCheck />
+      {/* TEMP lcdtest (Task 3) */}
+      {typeof window !== 'undefined' && window.location.search.includes('lcdtest') && lcdTest && (
+        <LcdPopup entry={lcdTest} onDone={() => setLcdTest(null)} onLater={() => setLcdTest(null)} onEdit={() => {}} />
+      )}
 
       <section className="console-panel p-4 sm:p-6">
         {/* Master caution + display options */}

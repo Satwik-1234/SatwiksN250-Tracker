@@ -421,6 +421,20 @@ button:disabled { cursor: not-allowed; }
 }
 .odo > span:last-child { background: var(--color-accent); color: #fff; }
 
+/* Reverse LCD: the cluster's black screen, and its skewed segments */
+.lcd-panel {
+  background: #07080a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  box-shadow: inset 0 0 30px rgba(61, 125, 255, 0.06);
+}
+.lcd-seg {
+  flex: 1;
+  height: 8px;
+  border-radius: 1px;
+  transform: skewX(-20deg);
+}
+
 /* Telltale lamp: a slow warning-light pulse when a fault is overdue */
 @keyframes telltale-pulse {
   0%, 100% { opacity: 1; }
