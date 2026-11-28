@@ -10,7 +10,11 @@ import { ClusterGauge } from '@/components/ui/ClusterGauge';
 import { ClusterTelltales, TelltaleItem } from '@/components/ui/ClusterTelltales';
 import { CountUp, Reveal } from '@/components/ui/Motion';
 import { computeFullTankSegments, sortLogsByDate, economyRating, estimateTank } from '@/lib/metrics';
-import { CareState, markCareDone, consoleEntries, ensureBaselines, severityRank } from '@/lib/care';
+import { CareState, ConsoleEntry, markCareDone, consoleEntries, ensureBaselines } from '@/lib/care';
+import { sortForLcd } from '@/lib/lcd';
+import { LcdPopup } from '@/components/ui/LcdPopup';
+import { bestKnownOdometer } from '@/lib/careOutbox';
+import { useLiveOdometer } from '@/components/ui/useLiveOdometer';
 import { mileageInsight } from '@/lib/insights';
 import { StorageService } from '@/services/googleSheetsService';
 import { saveCareToCloud, syncCareFromCloud } from '@/services/careService';
@@ -115,7 +119,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 }) => {
   const logs = React.useMemo(() => sortLogsByDate(recentLogs || []), [recentLogs]);
 
-  const latestOdo = logs.length > 0 ? Math.max(...logs.map((l) => Number(l.odometer) || 0)) : 0;
+  const liveOdo = useLiveOdometer();
+  const latestOdo = bestKnownOdometer(logs.length > 0 ? Math.max(...logs.map((l) => Number(l.odometer) || 0)) : 0, liveOdo);
   const lastLog = logs.length > 0 ? logs[logs.length - 1] : undefined;
 
   // Care state is owned here so the telltale lamps and the Routine-care card
@@ -162,17 +167,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     [careState, latestOdo, services]
   );
   const insight = React.useMemo(() => mileageInsight(logs, lampEntries), [logs, lampEntries]);
-  const telltales: TelltaleItem[] = [...lampEntries]
-    .sort((x, y) => severityRank(y.severity) - severityRank(x.severity) || y.progress - x.progress)
-    .slice(0, 6)
-    .map((e) => ({
-      id: e.id,
-      label: e.label,
-      icon: e.icon,
-      severity: e.severity,
-      onAck: () =>
-        isOwnerMode ? (e.kind === 'service' ? onQuickService?.(latestOdo) : markDone(e.id)) : onRequireOwner?.(),
-    }));
+  // The 7 most urgent lamps; tapping one opens its LCD popup.
+  const telltales: TelltaleItem[] = sortForLcd(lampEntries)
+    .slice(0, 7)
+    .map((e) => ({ id: e.id, label: e.label, icon: e.icon, severity: e.severity, kind: e.kind }));
+  const [lampId, setLampId] = React.useState<string | null>(null);
+  const lampSelected = lampEntries.find((e) => e.id === lampId) || null;
+  const closeLamp = React.useCallback(() => setLampId(null), []);
+  // Same rule as the Console: view-only asks for the owner; the service lamp opens the service log.
+  const lampDone = (e: ConsoleEntry) => {
+    setLampId(null);
+    if (!isOwnerMode) return onRequireOwner?.();
+    if (e.kind === 'service') return onQuickService?.(latestOdo);
+    markDone(e.id);
+  };
 
   // Tank-to-tank mileage history drives the trend line and the "last tank" delta.
   const trend = React.useMemo(
@@ -322,18 +330,24 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         {/* Telltale warning lights — glow when upkeep is due, dark when okay */}
-        <div className="px-5 sm:px-8 pb-5 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-          <div className="min-w-0 overflow-x-auto no-scrollbar">
-            <ClusterTelltales items={telltales} />
+        <div className="px-5 sm:px-8 pb-5">
+          <div className="min-w-0 overflow-x-auto no-scrollbar border-t border-white/[0.08] pt-3">
+            <div className="flex justify-between sm:justify-start sm:gap-2">
+              <ClusterTelltales items={telltales} onPick={setLampId} />
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigateTab('console')}
-            className="self-end sm:self-auto text-xs text-white/60 hover:text-white flex items-center gap-1 shrink-0"
-          >
-            Open console <ArrowRight className="h-3 w-3" />
-          </button>
+          <div className="mt-1.5 flex items-center justify-between gap-3">
+            <span className="text-xs text-white/35">Tap a light for details</span>
+            <button
+              type="button"
+              onClick={() => onNavigateTab('console')}
+              className="text-xs text-white/60 hover:text-white flex items-center gap-1 shrink-0"
+            >
+              Open console <ArrowRight className="h-3 w-3" />
+            </button>
+          </div>
         </div>
+        <LcdPopup entry={lampSelected} onDone={lampDone} onLater={closeLamp} />
 
         <div className="cluster-road" aria-hidden="true" />
 

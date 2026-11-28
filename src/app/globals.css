@@ -421,6 +421,20 @@ button:disabled { cursor: not-allowed; }
 }
 .odo > span:last-child { background: var(--color-accent); color: #fff; }
 
+/* Reverse LCD: the cluster's black screen, and its skewed segments */
+.lcd-panel {
+  background: #07080a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  box-shadow: inset 0 0 30px rgba(61, 125, 255, 0.06);
+}
+.lcd-seg {
+  flex: 1;
+  height: 8px;
+  border-radius: 1px;
+  transform: skewX(-20deg);
+}
+
 /* Telltale lamp: a slow warning-light pulse when a fault is overdue */
 @keyframes telltale-pulse {
   0%, 100% { opacity: 1; }
@@ -439,57 +453,6 @@ button:disabled { cursor: not-allowed; }
   color: #fff;
 }
 
-/* A lamp takes its colour from --lamp, set by data-sev. Dark until lit. */
-.lamp {
-  --lamp: var(--lamp-ok);
-  position: relative;
-  overflow: hidden;
-  color: rgba(255, 255, 255, 0.3);
-  background: #14171d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: color 0.4s ease, background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
-  -webkit-user-select: none;
-  user-select: none;
-  touch-action: manipulation;
-}
-.lamp[data-sev="fair"]    { --lamp: var(--lamp-soon); }
-.lamp[data-sev="warn"]    { --lamp: var(--lamp-soon); }
-.lamp[data-sev="overdue"] { --lamp: var(--lamp-overdue); }
-.lamp.is-lit {
-  color: var(--lamp);
-  background: color-mix(in srgb, var(--lamp) 11%, #14171d);
-  border-color: color-mix(in srgb, var(--lamp) 50%, transparent);
-  box-shadow:
-    0 0 18px color-mix(in srgb, var(--lamp) 34%, transparent),
-    inset 0 0 14px color-mix(in srgb, var(--lamp) 12%, transparent);
-}
-.lamp.is-pulsing { animation: telltale-pulse 1.4s ease-in-out infinite; }
-.lamp.is-selected { outline: 2px solid rgba(255, 255, 255, 0.55); outline-offset: 2px; }
-
-/* Hold-to-reset: a bar fills along the bottom while the finger is down */
-.lamp-hold {
-  position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
-  background: var(--lamp); transform-origin: left center; transform: scaleX(0);
-}
-.lamp.is-holding .lamp-hold { animation: hold-fill 0.65s linear forwards; }
-@keyframes hold-fill { to { transform: scaleX(1); } }
-
-.lamp-legend {
-  font-family: var(--font-disp);
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.gauge-dial { --lamp: var(--lamp-ok); cursor: pointer; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
-.gauge-dial[data-sev="fair"]    { --lamp: var(--lamp-soon); }
-.gauge-dial[data-sev="warn"]    { --lamp: var(--lamp-soon); }
-.gauge-dial[data-sev="overdue"] { --lamp: var(--lamp-overdue); }
-.gauge-dial svg { overflow: visible; }
-.gauge-dial .gauge-fill { stroke: var(--lamp); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--lamp) 70%, transparent)); transition: stroke-dasharray 0.6s ease, stroke 0.4s ease; }
-.gauge-dial.is-dim .gauge-fill { filter: none; opacity: 0.35; }
-.gauge-dial.is-holding .gauge-ring { animation: hold-ring 0.65s linear forwards; }
-@keyframes hold-ring { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 100 100; } }
 
 /* Cluster style: bold glowing pictograms, no boxes, like a real instrument cluster */
 .glyph-tile { --lamp: var(--lamp-ok); -webkit-user-select: none; user-select: none; touch-action: manipulation; transition: background 0.2s ease; }
@@ -505,11 +468,6 @@ button:disabled { cursor: not-allowed; }
     drop-shadow(0 0 13px color-mix(in srgb, var(--lamp) 50%, transparent));
 }
 .glyph.is-pulsing { animation: telltale-pulse 1.4s ease-in-out infinite; }
-.glyph.is-holding { animation: hold-glow 0.65s linear forwards; }
-@keyframes hold-glow {
-  from { filter: drop-shadow(0 0 2px #fff); transform: scale(1); }
-  to   { filter: drop-shadow(0 0 16px #fff) drop-shadow(0 0 30px #fff); transform: scale(1.18); }
-}
 
 /* Bike touches */
 /* Speed stripes before every page title, like the slashes on the N250 tank */

@@ -37,6 +37,15 @@ Success: the app looks like the owner's bike, a ride takes one photo to log, and
 
 ## Constraints
 
+- **All in-app copy is English** (owner's rule, 2026-11-28). Hinglish phrases quoted later in this doc came from the design conversation; translate them when building. For example:
+  - "Ride log karo" → "Log a ride"
+  - "Jaldi karna hai" → "Due soon"
+  - "km confirm karo" → "Confirm km"
+  - "andaaza" → "estimate"
+  - "MID abhi calibrate ho raha hai" → "Calibrating MID"
+  - "asli" → "real"
+  - "Shubh savaari" → "Ride safe"
+  - "full tha?" → "Was this a full tank?"
 - Stack: Next.js 16, React 19, Tailwind v4, Postgres (`pg`), Supabase, web-push, recharts. Fonts: Barlow, Barlow Condensed, JetBrains Mono (keep them).
 - The photo scan already exists: `src/app/api/receipt/route.ts` uses Gemini (`GEMINI_API_KEY`) with `pump` and `odometer` prompts. `src/services/receiptService.ts` compresses images to 1600px before upload.
 - Care definitions and intervals live in `src/lib/care.ts`. Push alerts run via the daily cron at `src/app/api/notify/route.ts`, built from `src/lib/alerts.ts`, and need VAPID keys.
@@ -131,6 +140,7 @@ Tokens in `src/app/globals.css` (values from the approved mockup):
 - Rows are sorted overdue → soon → ok, and coloured with lamp colours (overdue red with a pulsing glyph, soon amber, ok white-on-black).
 - Tapping a row opens the same LCD popup as Home.
 - The existing hold-to-reset gesture can go. Reset now happens through the popup's **Done** button.
+- **Remove the "Pre-ride · 30-second walk-around" card** (`PreRideCheck`) from Console. Owner's call (2026-11-28): it isn't logged anywhere and adds nothing at a glance.
 
 ### 4. Home (approved mockup "3 · Naya Home")
 
@@ -183,6 +193,41 @@ The **+** FAB opens a sheet with: Log refill, Log ride (photo), Update odometer.
 - **Push:** the daily notify cron uses the same estimate, so tyre-pressure and chain-lube alerts fire even if the app isn't opened. Verify that VAPID keys are configured in production. If they aren't, tell the owner what to set.
 - **Monsoon mode:** during June–September, chain-lube's interval halves automatically. It is mentioned in the popup tip.
 
+### 7. Real mileage (added 2026-11-28)
+
+**Why:** the owner doesn't trust the bike's MID. It shows 61 km/L over a 21 km stretch and 49–52 on 70 km highway runs. Meanwhile the app shows absurd per-tank numbers (106, 93, 78 km/L) for emergency top-ups. Pooled full-to-full gives 32–38 km/L.
+
+**Approach chosen:** A, "truth first, MID calibrated".
+- Rejected B (trust MID): it is optimistic by design.
+- Rejected C (a cluster photo before every refill): it adds a photo to every fill. It can be added later as an optional extra.
+
+**Facts from the owner and the records:**
+- Fuel bars (from a reel, matching the code's assumption): 8 bars, **1 bar = 1.75 L**, 14 L tank.
+  - Low-fuel warning at about **3.06 L**.
+  - Last-bar blink at about **2.3–2.5 L**.
+- The owner checks bars on the **main stand** (bike upright), so readings are trustworthy to the bar's ±0.9 L.
+- **Owner's rule:** any fill **above 8 L is a full tank**. 4–5 L fills were emergency top-ups. The records agree: every fill above 8 L except the opening fill is already marked full.
+- Full fills of 13.86 / 13.87 / 13.15 L suggest the brim capacity is a little above 14 L.
+
+**Behaviour:**
+1. **Full-tank rule.** A fill is full when marked full.
+   - Marked full but under 8 L, or 8 L or more and not marked full: the app asks "full tha?".
+   - The opening fill stays excluded.
+2. **Headline mileage.** Pooled full-to-full km/L, as today. This is "asli mileage".
+3. **Emergency top-ups.** Estimate the tank-before-fill as `bars_after × 1.75 − litres_added`, with a ±0.9 L band.
+   - Tank by tank then shows, e.g., 2 Nov ≈ 45 km/L and 12 Nov ≈ 46 km/L, with a range.
+   - A top-up with no bars reading shows as "unknown". Never an absurd number.
+4. **MID calibration.** Each ride photo stores the MID average and trip km.
+   - For each full-to-full window: `factor = real km/L ÷ distance-weighted MID average` over the rides in that window.
+   - Ride cards then show "MID 52 → asli ~44 km/L".
+   - With fewer than 2 calibrated windows, the card says "MID abhi calibrate ho raha hai".
+5. **Reserve state.** Fuel-left shows "reserve" at or below about 3 L (the low-fuel warning) and "last bar" at about 2.5 L, using the bar table.
+6. **Learned brim capacity.** If full fills repeatedly exceed 14 L, the estimator uses the learned capacity (the median of the implied brim) instead of the fixed 14 L in `bikeConstants.ts`.
+
+**Ships with:**
+- Points 1, 2, 3, 5 and 6 come with the Home rebuild (Tank by tank, piece 3).
+- Point 4 comes after the photo ride log (piece 4), because it needs ride photos.
+
 ## Left to the builder
 
 - Exact component split (e.g. a shared `LcdPopup`, `TelltaleGlyph`, `SegmentBar`) and the file moves.
@@ -195,7 +240,7 @@ The **+** FAB opens a sheet with: Log refill, Log ride (photo), Update odometer.
 ## Suggested order (independent pieces)
 
 1. Visual system + layout fixes (tokens, type, hard-coded colours, clipping)
-2. Telltale glyphs + Console Reverse LCD + LCD popup
-3. Home rebuild
-4. Photo ride log
+2. Telltale glyphs + Console Reverse LCD + LCD popup + remove Pre-ride card
+3. Home rebuild + real mileage (points 1, 2, 3, 5, 6)
+4. Photo ride log + MID calibration (real mileage point 4)
 5. Smart reminders

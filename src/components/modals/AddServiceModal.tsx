@@ -66,7 +66,7 @@ export const AddServiceModal: React.FC<AddServiceModalProps> = ({ isOpen, onClos
   const items = serviceNo ? checklistFor(serviceNo) : [];
   const trackable = items.filter((i) => i.tasks.length > 0);
   const others = items.filter((i) => i.tasks.length === 0);
-  const isChecked = (i: (typeof items)[number]) => overrides[i.rowId] ?? i.renews;
+  const isChecked = (i: (typeof items)[number]) => overrides[i.rowId] ?? false; // nothing is assumed done: tick only what the workshop did
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -149,7 +149,7 @@ export const AddServiceModal: React.FC<AddServiceModalProps> = ({ isOpen, onClos
         </div>
 
         {serviceNo && trackable.length > 0 && (
-          <SheetField label={`From the manual: ${N250_MAINTENANCE_SCHEDULE.find((i) => i.id === serviceNo)?.name}`} hint="tick what was done">
+          <SheetField label={`From the manual: ${N250_MAINTENANCE_SCHEDULE.find((i) => i.id === serviceNo)?.name}`} hint="tick only what was actually done">
             <div className="rounded-xl border border-[var(--color-border)] bg-surface divide-y divide-[var(--color-border)]">
               {trackable.map((i) => (
                 <label key={i.rowId} className="flex items-start gap-3 px-3.5 py-2.5 cursor-pointer">

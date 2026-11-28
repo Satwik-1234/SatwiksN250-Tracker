@@ -9,6 +9,24 @@ import {
   accessoriesToCsv,
 } from '@/utils/exportUtils';
 import { FuelLog, Trip, ServiceLog, AccessoryGear, ChainLubeRecord } from '@/types/fuel';
+import { CARE_TASKS } from '@/lib/care';
+import { careHistoryToCsv, CareHistoryEntry } from '@/lib/careExport';
+import { ensureExtraTables } from '@/lib/dbSchema';
+
+/** The bike-care log (what was done, when, at what km) straight from the database. */
+async function readCareFromDb(): Promise<{ state: Record<string, { lastDoneDate: string; lastDoneOdometer: number | null }>; history: CareHistoryEntry[] } | null> {
+  if (!(await isDbConnected())) return null;
+  await ensureExtraTables();
+  const [st, hi] = await Promise.all([
+    query(`SELECT task_id, to_char(last_done_date, 'YYYY-MM-DD') AS d, last_done_odometer AS odo FROM care_state ORDER BY task_id`),
+    query(`SELECT task_id, to_char(done_date, 'YYYY-MM-DD') AS d, odometer AS odo FROM care_history ORDER BY done_date DESC, id DESC`),
+  ]);
+  const num = (v: unknown) => (v === null || v === undefined ? null : Number(v));
+  return {
+    state: Object.fromEntries(st.rows.map((r) => [r.task_id as string, { lastDoneDate: r.d as string, lastDoneOdometer: num(r.odo) }])),
+    history: hi.rows.map((r) => ({ taskId: r.task_id as string, date: r.d as string, odometer: num(r.odo) })),
+  };
+}
 
 export const dynamic = 'force-dynamic';
 
@@ -185,12 +203,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    let care: Awaited<ReturnType<typeof readCareFromDb>> = null;
+    try {
+      care = await readCareFromDb();
+    } catch (err) {
+      console.warn('[github-sync] care read failed:', err);
+    }
+    const careLabels = Object.fromEntries([...CARE_TASKS.map((t) => [t.id, t.label]), ['service', 'Periodic service']]);
+
     const counts = {
       fuelLogs: fuelLogs.length,
       trips: trips.length,
       services: services.length,
       accessories: accessories.length,
       chainLube: chainLube ? 1 : 0,
+      careItems: care ? Object.keys(care.state).length : 0,
+      careHistory: care ? care.history.length : 0,
     };
 
     const generatedAt = new Date().toISOString();
@@ -204,6 +232,13 @@ export async function POST(req: NextRequest) {
       { path: 'exports/trips.csv', content: tripsToCsv(trips) },
       { path: 'exports/service-logs.csv', content: serviceLogsToCsv(services) },
       { path: 'exports/accessories.csv', content: accessoriesToCsv(accessories) },
+      ...(care
+        ? [
+            { path: 'data/care-state.json', content: pretty(care.state) },
+            { path: 'data/care-history.json', content: pretty(care.history) },
+            { path: 'exports/care-history.csv', content: careHistoryToCsv(care.history, careLabels) },
+          ]
+        : []),
       {
         path: 'data/sync-manifest.json',
         content: pretty({
@@ -216,7 +251,7 @@ export async function POST(req: NextRequest) {
       },
     ];
 
-    const message = `data: sync tracker logs (${counts.fuelLogs} fuels, ${counts.trips} trips, ${counts.services} services, ${counts.accessories} accessories) [skip ci]`;
+    const message = `data: sync tracker logs (${counts.fuelLogs} fuels, ${counts.trips} trips, ${counts.services} services, ${counts.accessories} accessories, ${counts.careHistory} care entries) [skip ci]`;
     const result = await commitFilesToGitHub(files, message);
 
     if (!result.ok) {
