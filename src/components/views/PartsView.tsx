@@ -128,7 +128,7 @@ export const PartsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
         subtitle="How long tyres, chain and pads last, and what each km cost."
         action={<button type="button" className="btn btn-primary" onClick={() => setDraft(blank())}><Plus className="h-4 w-4" /> Add part</button>}
       />
-      {error && <div role="alert" className="card px-4 py-3 text-[14px] text-accent">{error}</div>}
+      {error && <div role="alert" className="card px-4 py-3 text-sm text-danger-fg">{error}</div>}
 
       {loading ? (
         <div className="space-y-3" role="status" aria-label="Loading"><div className="card p-5 space-y-3"><div className="skeleton h-4 w-1/3" /><div className="skeleton h-3 w-full" /><div className="skeleton h-3 w-2/3" /></div><div className="card p-5 space-y-3"><div className="skeleton h-4 w-1/4" /><div className="skeleton h-3 w-5/6" /></div></div>
@@ -145,30 +145,30 @@ export const PartsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
             {active.map((p) => {
               const used = Math.max(0, latestOdometer - (p.installedOdometer ?? 0));
               const pct = p.lifeKm ? Math.min(100, Math.round((used / p.lifeKm) * 100)) : null;
-              const bar = pct === null ? '' : pct >= 85 ? 'bg-accent' : pct >= 60 ? 'bg-[var(--color-text-1)]' : 'bg-[var(--color-data)]';
+              const bar = pct === null ? '' : pct >= 85 ? 'bg-danger' : pct >= 60 ? 'bg-[var(--color-text-1)]' : 'bg-[var(--color-data)]';
               return (
                 <li key={p.id} className="card p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h2 className="text-[16px] font-semibold text-ink-1">{p.name}</h2>
-                      <p className="text-[13px] text-ink-2 mt-0.5 tabular">
+                      <h2 className="text-base font-semibold text-ink-1">{p.name}</h2>
+                      <p className="text-sm text-ink-2 mt-0.5 tabular">
                         {[p.brand, p.installedDate && `fitted ${fmt(p.installedDate)}`, `at ${(p.installedOdometer ?? 0).toLocaleString('en-IN')} km`].filter(Boolean).join(' · ')}
                       </p>
                     </div>
                     <div className="flex items-center -mr-2 -mt-1 shrink-0">
                       <button type="button" aria-label="Edit part" onClick={() => setDraft({ id: p.id, name: p.name, brand: p.brand ?? '', date: p.installedDate ?? '', odo: String(p.installedOdometer ?? ''), life: String(p.lifeKm ?? ''), cost: String(p.cost ?? ''), notes: p.notes ?? '' })} className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-ink-1 hover:bg-surface-2"><Pencil className="w-4 h-4" /></button>
-                      <button type="button" aria-label="Delete part" onClick={() => confirm(`Delete "${p.name}"?`) && run(() => deletePart(p.id))} className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-accent hover:bg-surface-2"><Trash2 className="w-4 h-4" /></button>
+                      <button type="button" aria-label="Delete part" onClick={() => confirm(`Delete "${p.name}"?`) && run(() => deletePart(p.id))} className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-danger-fg hover:bg-surface-2"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   </div>
                   <div className="mt-3">
-                    <div className="flex items-baseline justify-between text-[13px] tabular">
+                    <div className="flex items-baseline justify-between text-sm tabular">
                       <span className="text-ink-1 font-medium">{used.toLocaleString('en-IN')} km</span>
                       <span className="text-ink-2">{p.lifeKm ? `of about ${p.lifeKm.toLocaleString('en-IN')} km` : 'no life set'}</span>
                     </div>
                     {pct !== null && <div className="mt-1.5 h-1.5 rounded-full bg-surface-2 overflow-hidden"><div className={`h-full rounded-full bar-grow ${bar}`} style={{ width: `${pct}%` }} /></div>}
-                    <div className="mt-2 flex items-center justify-between text-[13px] text-ink-2 tabular">
+                    <div className="mt-2 flex items-center justify-between text-sm text-ink-2 tabular">
                       <span>{p.cost && used > 0 ? `₹${(p.cost / used).toFixed(2)} per km so far` : p.cost ? inr(p.cost) : ''}</span>
-                      {pct !== null && <span className={pct >= 85 ? 'text-accent font-medium' : ''}>{pct >= 100 ? 'Past its life' : `${Math.max(0, (p.lifeKm ?? 0) - used).toLocaleString('en-IN')} km left`}</span>}
+                      {pct !== null && <span className={pct >= 85 ? 'text-danger-fg font-medium' : ''}>{pct >= 100 ? 'Past its life' : `${Math.max(0, (p.lifeKm ?? 0) - used).toLocaleString('en-IN')} km left`}</span>}
                     </div>
                   </div>
                   <button type="button" onClick={() => setDraft({ replacing: p, name: p.name, brand: p.brand ?? '', date: new Date().toISOString().split('T')[0], odo: latestOdometer ? String(latestOdometer) : '', life: String(p.lifeKm ?? ''), cost: '', notes: '' })} className="btn btn-secondary btn-sm mt-3.5">
@@ -181,7 +181,7 @@ export const PartsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
 
           {retired.length > 0 && (
             <section className="card overflow-hidden">
-              <h2 className="px-5 pt-5 pb-3 text-[15px] font-semibold text-ink-1">Past parts</h2>
+              <h2 className="px-5 pt-5 pb-3 text-base font-semibold text-ink-1">Past parts</h2>
               <ul className="divide-y divide-[var(--color-border)] border-t border-[var(--color-border)]">
                 {retired.map((p) => {
                   const km = (p.removedOdometer ?? 0) - (p.installedOdometer ?? 0);
@@ -189,9 +189,9 @@ export const PartsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
                     <li key={p.id} className="px-5 py-3 flex items-center justify-between gap-4 tabular">
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-ink-1">{p.name}{p.brand ? ` · ${p.brand}` : ''}</p>
-                        <p className="text-[13px] text-ink-2">{p.installedDate && fmt(p.installedDate)}{p.removedDate && ` to ${fmt(p.removedDate)}`}</p>
+                        <p className="text-sm text-ink-2">{p.installedDate && fmt(p.installedDate)}{p.removedDate && ` to ${fmt(p.removedDate)}`}</p>
                       </div>
-                      <div className="text-right shrink-0 text-[13px]">
+                      <div className="text-right shrink-0 text-sm">
                         <p className="font-semibold text-ink-1">{km > 0 ? `${km.toLocaleString('en-IN')} km` : '—'}</p>
                         <p className="text-ink-2">{p.cost && km > 0 ? `₹${(p.cost / km).toFixed(2)}/km` : p.cost ? inr(p.cost) : ''}</p>
                       </div>
@@ -217,7 +217,7 @@ export const PartsView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
             <SheetField label="Cost" hint="₹"><input type="number" inputMode="numeric" className={`${sheetInput} tabular`} {...field('cost')} /></SheetField>
           </div>
           <SheetField label="Notes" hint="optional"><textarea className={`${sheetInput} h-20 py-2.5 resize-none`} {...field('notes')} /></SheetField>
-          <button type="submit" disabled={busy} className="btn btn-accent w-full !h-12 text-[15px] disabled:opacity-60">{busy ? 'Saving…' : 'Save'}</button>
+          <button type="submit" disabled={busy} className="btn btn-accent w-full !h-12 text-base disabled:opacity-60">{busy ? 'Saving…' : 'Save'}</button>
         </form>
       </ModalSheet>
     </div>

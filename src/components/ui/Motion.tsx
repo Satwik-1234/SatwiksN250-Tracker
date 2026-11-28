@@ -1,5 +1,6 @@
 'use client';
 
+import { Wordmark } from '@/components/ui/Wordmark';
 import React, { useEffect, useRef, useState } from 'react';
 
 const prefersReducedMotion = () =>
@@ -121,14 +122,14 @@ export const Tachometer = () => (
       const red = i >= 8;
       return (
         <g key={i}>
-          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={red ? '#e2231a' : '#fff'} strokeWidth="2.5" />
-          <text x={tx} y={ty + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill={red ? '#e2231a' : 'rgba(255,255,255,0.8)'}>{i}</text>
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={red ? '#ff3b30' : '#fff'} strokeWidth="2.5" />
+          <text x={tx} y={ty + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill={red ? '#ff3b30' : 'rgba(255,255,255,0.8)'}>{i}</text>
         </g>
       );
     })}
     <text x="110" y="150" textAnchor="middle" fontSize="9" letterSpacing="2" fill="rgba(255,255,255,0.5)">x1000 RPM</text>
-    <g className="needle"><line x1="110" y1="110" x2="110" y2="38" stroke="#e2231a" strokeWidth="3.5" strokeLinecap="round" /></g>
-    <circle cx="110" cy="110" r="8" fill="#15171c" stroke="#e2231a" strokeWidth="3" />
+    <g className="needle"><line x1="110" y1="110" x2="110" y2="38" stroke="#3d7dff" strokeWidth="3.5" strokeLinecap="round" /></g>
+    <circle cx="110" cy="110" r="8" fill="#15171c" stroke="#3d7dff" strokeWidth="3" />
   </svg>
 );
 
@@ -167,12 +168,11 @@ export const LaunchSplash = () => {
       <SideTail />
       <Tachometer />
       <div className="lamp-row">
-        {['#e2231a', '#f5a524', '#e2231a', '#3b82f6', '#2fbf71', '#f5a524'].map((c, i) => (
+        {['#ff3b30', '#ffb020', '#ff3b30', '#3d7dff', '#34d27b', '#ffb020'].map((c, i) => (
           <span key={i} style={{ background: c, color: c, animationDelay: `${0.25 + i * 0.05}s` }} />
         ))}
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element -- local static asset */}
-      <img className="brand h-9 w-auto" src="/n250-logo.png" alt="" />
+      <span className="brand"><Wordmark size="lg" tone="white" /></span>
     </div>
   );
 };

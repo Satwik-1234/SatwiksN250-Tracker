@@ -93,10 +93,10 @@ export const ClusterGauge = ({
 
       {/* Digital readout */}
       <div className="absolute inset-x-0 top-[36%] flex flex-col items-center pointer-events-none">
-        <span className="font-display text-[64px] font-semibold italic leading-none tabular">
+        <span className="font-display text-[64px] font-semibold leading-none tabular">
           {value > 0 ? shown.toFixed(1) : '—'}
         </span>
-        <span className="mt-1.5 text-[13px] text-white/60">{unit}</span>
+        <span className="mt-1.5 text-sm text-white/60">{unit}</span>
         {caption && <span className="mt-0.5 text-xs text-white/40">{caption}</span>}
       </div>
     </div>

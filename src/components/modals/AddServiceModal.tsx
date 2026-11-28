@@ -132,7 +132,7 @@ export const AddServiceModal: React.FC<AddServiceModalProps> = ({ isOpen, onClos
           </SheetField>
           <SheetField label="Cost">
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[15px] text-ink-3">₹</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base text-ink-3">₹</span>
               <input
                 type="number"
                 required
@@ -160,15 +160,15 @@ export const AddServiceModal: React.FC<AddServiceModalProps> = ({ isOpen, onClos
                     className="mt-1 w-4 h-4 accent-[var(--color-accent)]"
                   />
                   <span className="min-w-0">
-                    <span className="block text-[14px] font-medium text-ink-1">{i.name}</span>
-                    <span className="block text-[12px] text-ink-2 first-letter:uppercase">{i.action}</span>
+                    <span className="block text-sm font-medium text-ink-1">{i.name}</span>
+                    <span className="block text-xs text-ink-2 first-letter:uppercase">{i.action}</span>
                   </span>
                 </label>
               ))}
             </div>
-            <p className="text-[12px] text-ink-3 mt-1.5">Ticked items restart their lamp in the Console.</p>
+            <p className="text-xs text-ink-3 mt-1.5">Ticked items restart their lamp in the Console.</p>
             {others.length > 0 && (
-              <details className="mt-2 text-[13px] text-ink-2">
+              <details className="mt-2 text-sm text-ink-2">
                 <summary className="cursor-pointer select-none">Also in the manual for this service ({others.length})</summary>
                 <ul className="mt-1.5 space-y-0.5">
                   {others.map((i) => (
@@ -199,7 +199,7 @@ export const AddServiceModal: React.FC<AddServiceModalProps> = ({ isOpen, onClos
           />
         </SheetField>
 
-        <button type="submit" className="btn btn-accent w-full !h-12 text-[15px]">
+        <button type="submit" className="btn btn-accent w-full !h-12 text-base">
           {editData ? 'Save changes' : 'Save service'}
         </button>
       </form>

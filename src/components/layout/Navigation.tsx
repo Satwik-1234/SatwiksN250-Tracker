@@ -1,5 +1,6 @@
 'use client';
 
+import { Wordmark } from '@/components/ui/Wordmark';
 import React from 'react';
 import {
   LayoutDashboard,
@@ -154,12 +155,11 @@ export const Navigation: React.FC<NavigationProps> = ({
   return (
     <>
       {/* ── DESKTOP SIDEBAR ── */}
-      <aside className="hidden md:flex flex-col w-60 shrink-0 sticky top-0 h-screen bg-[#15171c] text-white">
+      <aside className="hidden md:flex flex-col w-60 shrink-0 sticky top-0 h-screen bg-[var(--color-rail)] text-white">
         {/* Brand */}
         <div className="px-3 pt-4 pb-4 shrink-0">
-          <div className="h-12 px-3 rounded-xl bg-white flex items-center">
-            {/* eslint-disable-next-line @next/next/no-img-element -- intentional raw <img>: images.unoptimized, CSS-sized local asset */}
-            <img src="/n250-logo.png" alt="Bajaj Pulsar N250" className="h-6 w-auto object-contain" />
+          <div className="h-12 px-3 flex items-center">
+            <Wordmark tone="white" />
           </div>
         </div>
 
@@ -210,7 +210,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             className="w-full flex items-center gap-3 h-9 px-3 rounded-lg text-sm font-medium text-white/60 hover:bg-white/5 hover:text-white transition-colors"
           >
             {isOwnerMode ? (
-              <ShieldCheck className="h-4 w-4 text-blue-400" />
+              <ShieldCheck className="h-4 w-4 text-[#8db2ff]" />
             ) : (
               <Lock className="h-4 w-4 text-white/40" />
             )}
@@ -259,7 +259,7 @@ export const Navigation: React.FC<NavigationProps> = ({
       {isMobileOpen && (
         <div className="md:hidden fixed inset-0 z-50 flex items-end" role="dialog" aria-modal="true" aria-label="More">
           <div
-            className="absolute inset-0 bg-slate-900/40 animate-fade-in"
+            className="absolute inset-0 bg-black/40 animate-fade-in"
             onClick={() => setIsMobileOpen?.(false)}
           />
           <div className="relative w-full bg-[var(--color-surface)] rounded-t-3xl shadow-2xl animate-sheet-up pb-safe">
@@ -294,8 +294,8 @@ export const Navigation: React.FC<NavigationProps> = ({
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="flex-1 min-w-0">
-                      <span className="block text-[15px] font-medium text-[var(--color-text-1)]">{label}</span>
-                      <span className="block text-[13px] text-[var(--color-text-2)] truncate">{description}</span>
+                      <span className="block text-base font-medium text-[var(--color-text-1)]">{label}</span>
+                      <span className="block text-sm text-[var(--color-text-2)] truncate">{description}</span>
                     </span>
                     <ChevronRight className="h-4 w-4 text-[var(--color-text-3)]" />
                   </button>

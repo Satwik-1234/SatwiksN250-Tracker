@@ -34,15 +34,15 @@ export const VehicleReadinessCard: React.FC<VehicleReadinessCardProps> = ({
     <section className="card p-5 sm:p-6">
       <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--color-border)]">
         <div>
-          <h2 className="text-[15px] font-semibold text-[var(--color-text-1)]">Bike health</h2>
-          <p className="text-[13px] text-[var(--color-text-2)] mt-0.5">
+          <h2 className="text-base font-semibold text-[var(--color-text-1)]">Bike health</h2>
+          <p className="text-sm text-[var(--color-text-2)] mt-0.5">
             Odometer {latestOdometer.toLocaleString('en-IN')} km
           </p>
         </div>
         <button
           type="button"
           onClick={() => onNavigateTab('services')}
-          className="text-[13px] font-medium text-[var(--color-text-1)] hover:text-[var(--color-accent)] flex items-center gap-1"
+          className="text-sm font-medium text-[var(--color-text-1)] hover:text-[var(--color-accent)] flex items-center gap-1"
         >
           All service <ArrowRight className="w-3.5 h-3.5" />
         </button>
@@ -52,34 +52,34 @@ export const VehicleReadinessCard: React.FC<VehicleReadinessCardProps> = ({
         {/* Next service */}
         <div className="rounded-xl border border-[var(--color-border)] p-4">
           <div className="flex items-center justify-between mb-2.5">
-            <span className="text-[13px] font-medium text-[var(--color-text-2)] flex items-center gap-1.5">
+            <span className="text-sm font-medium text-[var(--color-text-2)] flex items-center gap-1.5">
               <Wrench className="w-3.5 h-3.5 text-[var(--color-data)]" />
               Next service
             </span>
             <span
-              className={`text-[12px] font-medium px-2 h-6 inline-flex items-center rounded-full ${
-                isFreeService ? 'bg-blue-50 text-blue-700' : 'bg-surface-2 text-ink-2'
+              className={`text-xs font-medium px-2 h-6 inline-flex items-center rounded-full ${
+                isFreeService ? 'bg-accent-bg text-accent-fg' : 'bg-surface-2 text-ink-2'
               }`}
             >
               {isFreeService ? 'Free' : 'Paid'}
             </span>
           </div>
 
-          <div className="text-[17px] font-semibold text-[var(--color-text-1)]">{st.headline}</div>
-          <div className="text-[13px] text-[var(--color-text-2)] mt-0.5">{st.detail}</div>
+          <div className="text-base font-semibold text-[var(--color-text-1)]">{st.headline}</div>
+          <div className="text-sm text-[var(--color-text-2)] mt-0.5">{st.detail}</div>
 
           <div className="mt-3">
             <div className="w-full h-1.5 rounded-full bg-surface-2 overflow-hidden">
               <div
-                className={`h-full rounded-full bar-grow ${kmToService <= 500 ? 'bg-accent' : 'bg-[var(--color-data)]'}`}
+                className={`h-full rounded-full bar-grow ${kmToService <= 500 ? 'bg-[var(--lamp-soon)]' : 'bg-[var(--color-data)]'}`}
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <div className="mt-2 text-[13px] font-medium">
+            <div className="mt-2 text-sm font-medium">
               {kmToService > 0 ? (
                 <span className="text-[var(--color-text-2)]">{kmToService.toLocaleString('en-IN')} km to go{st.daysLeft !== null ? ` · ${st.daysLeft} days left` : ''}</span>
               ) : (
-                <span className="text-accent">Service due</span>
+                <span className="text-danger-fg">Service due</span>
               )}
             </div>
           </div>
@@ -88,23 +88,23 @@ export const VehicleReadinessCard: React.FC<VehicleReadinessCardProps> = ({
         {/* Warranty */}
         <div className="rounded-xl border border-[var(--color-border)] p-4">
           <div className="flex items-center justify-between mb-2.5">
-            <span className="text-[13px] font-medium text-[var(--color-text-2)] flex items-center gap-1.5">
+            <span className="text-sm font-medium text-[var(--color-text-2)] flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-data)]" />
               Warranty
             </span>
             <span
-              className={`text-[12px] font-medium px-2 h-6 inline-flex items-center rounded-full ${
-                warranty.isActive ? 'bg-blue-50 text-blue-700' : 'bg-surface-2 text-ink-2'
+              className={`text-xs font-medium px-2 h-6 inline-flex items-center rounded-full ${
+                warranty.isActive ? 'bg-accent-bg text-accent-fg' : 'bg-surface-2 text-ink-2'
               }`}
             >
               {warranty.isActive ? 'Active' : 'Expired'}
             </span>
           </div>
 
-          <div className="text-[17px] font-semibold text-[var(--color-text-1)]">5 yrs · 75,000 km</div>
-          <div className="text-[13px] text-[var(--color-text-2)] mt-0.5">Valid till {warranty.validUntil}</div>
+          <div className="text-base font-semibold text-[var(--color-text-1)]">5 yrs · 75,000 km</div>
+          <div className="text-sm text-[var(--color-text-2)] mt-0.5">Valid till {warranty.validUntil}</div>
 
-          <dl className="mt-3 space-y-1 text-[13px]">
+          <dl className="mt-3 space-y-1 text-sm">
             <div className="flex items-center justify-between">
               <dt className="text-[var(--color-text-2)]">Free services left</dt>
               <dd className="font-medium text-[var(--color-text-1)] tabular">{warranty.freeServicesRemaining}</dd>

@@ -22,19 +22,19 @@ export const NextFillCard: React.FC<{ logs: FuelLog[] }> = ({ logs }) => {
 
   return (
     <section className="card p-5">
-      <p className="font-display italic font-bold text-[13px] tracking-[0.2em] text-accent">FILL RHYTHM</p>
+      <p className="font-display italic font-bold text-sm tracking-[0.2em] text-accent">FILL RHYTHM</p>
       <div className="mt-1 flex items-end justify-between gap-4">
         <h2 className="font-display italic font-bold text-[28px] text-ink-1 leading-tight">{since} days since last fill</h2>
-        <span className="text-[13px] text-ink-2 tabular text-right shrink-0">
+        <span className="text-sm text-ink-2 tabular text-right shrink-0">
           you fill every
           <br />
           <b className="text-ink-1">{avgGap.toFixed(1)} days</b>
         </span>
       </div>
       <div className="mt-3 h-2 rounded-full bg-surface-2 overflow-hidden">
-        <div className={`h-full rounded-full ${pct >= 100 ? 'bg-accent' : 'bg-[var(--color-data)]'}`} style={{ width: `${pct}%` }} />
+        <div className={`h-full rounded-full ${pct >= 100 ? 'bg-[var(--lamp-soon)]' : 'bg-[var(--color-data)]'}`} style={{ width: `${pct}%` }} />
       </div>
-      <p className="mt-2 text-[13px] text-ink-2 tabular">
+      <p className="mt-2 text-sm text-ink-2 tabular">
         {left > 0 ? `Next fill likely around ${next} (in about ${left} days).` : `Due about now. Your usual gap is ${avgGap.toFixed(0)} days.`}
       </p>
     </section>

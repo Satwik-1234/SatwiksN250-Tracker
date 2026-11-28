@@ -131,17 +131,17 @@ export const AccessoriesView: React.FC<AccessoriesViewProps> = ({
 
                 <div className="p-5 flex flex-col flex-1">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-[15px] font-semibold text-ink-1 leading-snug">{item.itemName}</h3>
-                    <span className="text-[15px] font-semibold text-ink-1 tabular shrink-0">
+                    <h3 className="text-base font-semibold text-ink-1 leading-snug">{item.itemName}</h3>
+                    <span className="text-base font-semibold text-ink-1 tabular shrink-0">
                       ₹{(item.cost || 0).toLocaleString('en-IN')}
                     </span>
                   </div>
-                  <p className="text-[13px] text-ink-2 mt-0.5">
+                  <p className="text-sm text-ink-2 mt-0.5">
                     {[titleCase(item.category || ''), item.brand, purchased].filter(Boolean).join(' · ')}
                   </p>
 
                   {item.notes && (
-                    <p className="text-[13px] text-ink-2 leading-relaxed mt-2.5 line-clamp-3">{item.notes}</p>
+                    <p className="text-sm text-ink-2 leading-relaxed mt-2.5 line-clamp-3">{item.notes}</p>
                   )}
 
                   {(hasBill || isOwnerMode) && (
@@ -150,7 +150,7 @@ export const AccessoriesView: React.FC<AccessoriesViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setViewingDoc({ title: item.itemName, url: item.photoUrl! })}
-                          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-blue-600 hover:text-blue-700"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-fg hover:text-accent-fg"
                         >
                           <FileText className="w-4 h-4" />
                           View bill
@@ -179,7 +179,7 @@ export const AccessoriesView: React.FC<AccessoriesViewProps> = ({
                             }}
                             aria-label="Delete item"
                             title="Delete item"
-                            className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-red-600 hover:bg-red-50 transition-colors"
+                            className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-danger-fg hover:bg-danger-bg transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>

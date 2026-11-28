@@ -7,15 +7,10 @@ type Mode = 'light' | 'dark';
 
 const STORAGE_KEY = 'n250_theme';
 
-const systemPrefersDark = () =>
-  typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-
-/** Reads the theme that is actually showing right now. */
+/** Reads the theme that is showing. Pearl Day (light) unless the owner chose dark. */
 const effectiveMode = (): Mode => {
   if (typeof document === 'undefined') return 'light';
-  const forced = document.documentElement.dataset.theme as Mode | undefined;
-  if (forced === 'light' || forced === 'dark') return forced;
-  return systemPrefersDark() ? 'dark' : 'light';
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 };
 
 const apply = (mode: Mode) => {

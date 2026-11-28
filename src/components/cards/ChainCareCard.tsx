@@ -59,16 +59,16 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
 
   return (
     <>
-      <div className="bg-surface border border-slate-200/85 rounded-3xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.02)] relative overflow-hidden">
+      <div className="bg-surface border border-[var(--color-border)]/85 rounded-3xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.02)] relative overflow-hidden">
         {/* Top Header */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
             <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
               isOverdue
-                ? 'bg-red-50 text-red-600 border border-red-200'
+                ? 'bg-danger-bg text-danger-fg border border-danger/30'
                 : isDueSoon
-                ? 'bg-red-50 text-red-600 border border-red-200'
-                : 'bg-blue-50 text-blue-600 border border-blue-200'
+                ? 'bg-danger-bg text-danger-fg border border-danger/30'
+                : 'bg-accent-bg text-accent-fg border border-accent/30'
             }`}>
               <Droplet className="w-5 h-5" />
             </div>
@@ -89,7 +89,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-semibold rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 bg-accent hover:bg-accent active:scale-95 text-white text-xs font-semibold rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Log Lube</span>
@@ -102,7 +102,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
             <span className="text-ink-2">
               Interval: <strong className="text-ink-1">{kmSinceLube} km</strong> / 500 km
             </span>
-            <span className={`font-bold ${isOverdue ? 'text-red-600' : isDueSoon ? 'text-red-600' : 'text-blue-600'}`}>
+            <span className={`font-bold ${isOverdue ? 'text-danger-fg' : isDueSoon ? 'text-warn-fg' : 'text-accent-fg'}`}>
               {isOverdue
                 ? `Overdue by ${kmSinceLube - 500} km`
                 : `${remainingKm} km remaining`}
@@ -114,10 +114,10 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
             <div
               className={`h-full rounded-full transition-all duration-700 ${
                 isOverdue
-                  ? 'bg-red-500'
+                  ? 'bg-danger'
                   : isDueSoon
-                  ? 'bg-red-500'
-                  : 'bg-blue-500'
+                  ? 'bg-danger'
+                  : 'bg-accent'
               }`}
               style={{ width: `${progressPercent}%` }}
             />
@@ -126,7 +126,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
 
         {/* Specifications & Log Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[var(--color-border)] text-xs">
-          <div className="bg-slate-50/80 rounded-xl p-3 border border-[var(--color-border)]">
+          <div className="bg-surface-2/80 rounded-xl p-3 border border-[var(--color-border)]">
             <span className="text-xs text-ink-2 block font-medium">Last Lubed At</span>
             <div className="flex items-baseline gap-1 mt-0.5">
               <span className="text-sm font-bold text-ink-1">{record.lastLubeOdometer.toLocaleString('en-IN')}</span>
@@ -137,7 +137,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
             </span>
           </div>
 
-          <div className="bg-slate-50/80 rounded-xl p-3 border border-[var(--color-border)]">
+          <div className="bg-surface-2/80 rounded-xl p-3 border border-[var(--color-border)]">
             <span className="text-xs text-ink-2 block font-medium">Lubricant Used</span>
             <span className="text-sm font-bold text-ink-1 block mt-0.5 truncate">{record.lubeBrand || 'Motul/OKS Spray'}</span>
             <span className="text-xs text-ink-3 block mt-0.5">
@@ -145,9 +145,9 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
             </span>
           </div>
 
-          <div className="bg-slate-50/80 rounded-xl p-3 border border-[var(--color-border)]">
+          <div className="bg-surface-2/80 rounded-xl p-3 border border-[var(--color-border)]">
             <span className="text-xs text-ink-2 block font-medium">Factory Guideline</span>
-            <span className="text-[11px] font-bold text-ink-2 block mt-0.5">Keep O-rings wet</span>
+            <span className="text-xs font-bold text-ink-2 block mt-0.5">Keep O-rings wet</span>
             <span className="text-xs text-ink-2 block mt-0.5 leading-tight">
               Wash with diesel/SAE 90 (50:50). Never use petrol.
             </span>
@@ -161,7 +161,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
           <div className="bg-surface rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-[var(--color-border)]">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-accent-bg text-accent-fg flex items-center justify-center">
                   <Droplet className="w-4 h-4" />
                 </div>
                 <h3 className="text-lg font-bold text-ink-1">Record Chain Lubrication</h3>
@@ -184,7 +184,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
                   required
                   value={formOdo}
                   onChange={(e) => setFormOdo(Number(e.target.value))}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--color-border)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--color-border)] text-sm focus:outline-none focus:ring-2 focus:ring-accent"
                   placeholder="e.g. 2640"
                 />
               </div>
@@ -198,7 +198,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
                   required
                   value={formDate}
                   onChange={(e) => setFormDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--color-border)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--color-border)] text-sm focus:outline-none focus:ring-2 focus:ring-accent"
                 />
               </div>
 
@@ -209,7 +209,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
                 <select
                   value={formBrand}
                   onChange={(e) => setFormBrand(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--color-border)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-surface"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--color-border)] text-sm focus:outline-none focus:ring-2 focus:ring-accent bg-surface"
                 >
                   <option value="Motul Chain Lube">Motul Chain Lube</option>
                   <option value="OKS Chain Lube Spray">OKS Chain Lube Spray (Bajaj Rec.)</option>
@@ -225,7 +225,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
                   id="slackCheck"
                   checked={formSlack}
                   onChange={(e) => setFormSlack(e.target.checked)}
-                  className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300"
+                  className="w-4 h-4 rounded text-accent-fg focus:ring-accent border-[var(--color-border)]"
                 />
                 <label htmlFor="slackCheck" className="text-xs text-ink-2">
                   Verified chain slackness is within <strong>20–30 mm</strong>
@@ -240,7 +240,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
                   type="text"
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--color-border)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--color-border)] text-sm focus:outline-none focus:ring-2 focus:ring-accent"
                   placeholder="e.g. Cleaned with brush before spray"
                 />
               </div>
@@ -255,7 +255,7 @@ export const ChainCareCard: React.FC<ChainCareCardProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition-colors shadow-xs cursor-pointer"
+                  className="px-5 py-2 bg-accent hover:bg-accent text-white text-xs font-semibold rounded-xl transition-colors shadow-xs cursor-pointer"
                 >
                   Save Lube Record
                 </button>

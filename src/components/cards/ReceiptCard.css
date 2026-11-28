@@ -1,6 +1,6 @@
 .wrapper {
-  --printer-color: #f1f5f9;
-  --printer-color-2: #e2e8f0;
+  --printer-color: #f3f5f8;
+  --printer-color-2: #dfe3ea;
   --receipt-color: #ffffff;
 
   font-size: 14px;
@@ -74,7 +74,7 @@
   width: 220px;
   height: 36px;
 
-  background-color: #0f172a;
+  background-color: #15171c;
   background-image: linear-gradient(transparent 0, rgba(255,255,255,0.05) 90%, transparent 100%);
   background-size: 100% 8px;
   background-repeat: no-repeat;
@@ -205,10 +205,10 @@
 .receipt-header {
   font-size: 1.1em;
   font-weight: 700;
-  color: #0f172a;
+  color: #15171c;
 }
 .receipt-subheader {
-  border-bottom: 1px dashed #cbd5e1;
+  border-bottom: 1px dashed #c9ced6;
 }
 .receipt-message {
   justify-content: center;
@@ -220,13 +220,13 @@
 
 
 .receipt-subtotal td {
-  border-top: 1px dashed #cbd5e1;
+  border-top: 1px dashed #c9ced6;
 }
 
 .receipt-total td {
-  border-top: 1px dashed #cbd5e1;
+  border-top: 1px dashed #c9ced6;
   font-weight: 700;
-  color: #0f172a;
+  color: #15171c;
 }
 
 .receipt-table {
@@ -244,7 +244,7 @@
 }
 
 .receipt-table th {
-  color: #64748b;
+  color: #5b6474;
   font-weight: 600;
   padding-bottom: 8px;
   text-transform: uppercase;

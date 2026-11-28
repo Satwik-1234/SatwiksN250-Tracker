@@ -15,7 +15,7 @@ interface OwnerAuthModalProps {
 }
 
 const inputCls =
-  'w-full px-3 py-2.5 border border-[var(--color-border)] rounded-lg text-sm text-ink-1 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none bg-surface transition placeholder-slate-300 font-mono';
+  'w-full px-3 py-2.5 border border-[var(--color-border)] rounded-lg text-sm text-ink-1 focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none bg-surface transition placeholder-[var(--color-text-3)] font-mono';
 
 export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
   isOpen,
@@ -124,7 +124,7 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30 backdrop-blur-sm animate-fade-in">
       <div className="bg-surface w-full max-w-sm rounded-2xl shadow-2xl border border-[var(--color-border)] overflow-hidden animate-fade-up">
 
         {/* Header */}
@@ -184,22 +184,22 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
                     autoFocus
                   />
                 </div>
-                <p className="text-[11px] text-ink-3 mt-1.5 text-center">
+                <p className="text-xs text-ink-3 mt-1.5 text-center">
                   Quick access for owner on mobile or desktop
                 </p>
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 p-3 bg-red-50 border border-red-100 rounded-xl">
-                  <ShieldAlert className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
-                  <p className="text-xs text-red-600 leading-relaxed">{error}</p>
+                <div className="flex items-start gap-2 p-3 bg-danger-bg border border-danger/30 rounded-xl">
+                  <ShieldAlert className="h-4 w-4 text-danger-fg mt-0.5 shrink-0" />
+                  <p className="text-xs text-danger-fg leading-relaxed">{error}</p>
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-colors active:scale-[0.98] disabled:opacity-50"
+                className="w-full py-2.5 bg-accent hover:bg-accent text-white text-sm font-semibold rounded-xl transition-colors active:scale-[0.98] disabled:opacity-50"
               >
                 {loading ? 'Verifying…' : 'Unlock Dashboard'}
               </button>
@@ -237,16 +237,16 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 p-3 bg-red-50 border border-red-100 rounded-xl">
-                  <ShieldAlert className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
-                  <p className="text-xs text-red-600 leading-relaxed">{error}</p>
+                <div className="flex items-start gap-2 p-3 bg-danger-bg border border-danger/30 rounded-xl">
+                  <ShieldAlert className="h-4 w-4 text-danger-fg mt-0.5 shrink-0" />
+                  <p className="text-xs text-danger-fg leading-relaxed">{error}</p>
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-colors active:scale-[0.98] disabled:opacity-50"
+                className="w-full py-2.5 bg-accent hover:bg-accent text-white text-sm font-semibold rounded-xl transition-colors active:scale-[0.98] disabled:opacity-50"
               >
                 {loading ? 'Authenticating…' : (isSignUp ? 'Create Account' : 'Sign In with Email')}
               </button>
@@ -255,7 +255,7 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
                  <button 
                    type="button"
                    onClick={() => { setIsSignUp(!isSignUp); setError(null); }}
-                   className="text-xs text-blue-600 hover:underline"
+                   className="text-xs text-accent-fg hover:underline"
                  >
                    {isSignUp ? 'Already have an account? Sign In' : 'Need an account? Sign Up'}
                  </button>
@@ -296,16 +296,16 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
               )}
 
               {error && (
-                <div className="flex items-start gap-2 p-3 bg-red-50 border border-red-100 rounded-xl">
-                  <ShieldAlert className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
-                  <p className="text-xs text-red-600 leading-relaxed">{error}</p>
+                <div className="flex items-start gap-2 p-3 bg-danger-bg border border-danger/30 rounded-xl">
+                  <ShieldAlert className="h-4 w-4 text-danger-fg mt-0.5 shrink-0" />
+                  <p className="text-xs text-danger-fg leading-relaxed">{error}</p>
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-colors active:scale-[0.98] disabled:opacity-50"
+                className="w-full py-2.5 bg-accent hover:bg-accent text-white text-sm font-semibold rounded-xl transition-colors active:scale-[0.98] disabled:opacity-50"
               >
                 {loading ? 'Authenticating…' : (otpSent ? 'Verify OTP' : 'Send OTP Code')}
               </button>
@@ -324,7 +324,7 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
           <button
             onClick={handleGoogleAuth}
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 py-2.5 bg-surface border border-slate-300 hover:bg-surface-2 text-ink-2 text-sm font-semibold rounded-xl transition-colors active:scale-[0.98] disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-2 py-2.5 bg-surface border border-[var(--color-border)] hover:bg-surface-2 text-ink-2 text-sm font-semibold rounded-xl transition-colors active:scale-[0.98] disabled:opacity-50"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -335,7 +335,7 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({
             Google
           </button>
 
-          <p className="text-center text-[11px] text-ink-3 pt-2">
+          <p className="text-center text-xs text-ink-3 pt-2">
             Only the registered owner can write data to Supabase.
           </p>
         </div>

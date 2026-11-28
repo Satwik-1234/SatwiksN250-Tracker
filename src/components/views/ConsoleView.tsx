@@ -101,8 +101,8 @@ const Lamp: React.FC<{ entry: ConsoleEntry; selected: boolean; healthy: Healthy;
     >
       <Icon className="w-5 h-5 shrink-0" strokeWidth={1.9} />
       <span className="min-w-0 flex-1">
-        <span className="lamp-legend block text-[13px] leading-tight truncate">{entry.label}</span>
-        <span className="block text-[11px] mt-0.5 opacity-75 tabular truncate">{entry.remainingLabel}</span>
+        <span className="lamp-legend block text-sm leading-tight truncate">{entry.label}</span>
+        <span className="block text-xs mt-0.5 opacity-75 tabular truncate">{entry.remainingLabel}</span>
       </span>
       <span className="lamp-hold" />
     </button>
@@ -325,7 +325,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
   };
 
   const seg = (active: boolean) =>
-    `h-8 px-3.5 rounded-lg text-[13px] font-medium transition-colors ${active ? 'bg-white text-slate-900' : 'text-white/60 hover:text-white'}`;
+    `h-8 px-3.5 rounded-lg text-sm font-medium transition-colors ${active ? 'bg-white text-[#15171c]' : 'text-white/60 hover:text-white'}`;
 
   return (
     <div className="stagger space-y-5 md:space-y-6">
@@ -345,10 +345,10 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
               <span className="w-3 h-3 rounded-full" style={{ background: 'var(--lamp)' }} />
             </span>
             <div>
-              <div className="text-[15px] font-semibold">
+              <div className="text-base font-semibold">
                 {overdue > 0 ? `${overdue} overdue` : soon > 0 ? `${soon} due soon` : 'All systems good'}
               </div>
-              <div className="text-[12px] text-white/50 tabular">
+              <div className="text-xs text-white/50 tabular">
                 {overdue > 0 && soon > 0 ? `${soon} more due soon · ` : ''}
                 {entries.length} items tracked
               </div>
@@ -381,10 +381,10 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
         {/* Lamps still on starting values */}
         {fromCloud && proposals.length > 0 && (
           <div className="mt-4 rounded-xl bg-white/[0.06] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[13px] text-white/75 max-w-xl">
+            <p className="text-sm text-white/75 max-w-xl">
               {proposals.length} lamps are still on starting values, not your real service history.
             </p>
-            <button type="button" onClick={() => setReviewing(true)} className="btn btn-sm bg-white text-slate-900 hover:bg-white/90">
+            <button type="button" onClick={() => setReviewing(true)} className="btn btn-sm bg-white text-[#15171c] hover:bg-white/90">
               Update from service history
             </button>
           </div>
@@ -401,7 +401,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
           <div className="mt-5 space-y-6">
             {groups.map(([group, items]) => (
               <div key={group}>
-                <h2 className="text-[13px] font-medium text-white/50 mb-2.5">{group}</h2>
+                <h2 className="text-sm font-medium text-white/50 mb-2.5">{group}</h2>
                 <div className={style === 'lamps' ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5' : 'grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-1'}>
                   {items.map((e) =>
                     style === 'lamps' ? (
@@ -422,45 +422,45 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
             <div className="animate-fade-in">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="text-[16px] font-semibold">{selected.label}</div>
-                  <div className="text-[13px] text-white/55 mt-0.5">{selected.detail}</div>
+                  <div className="text-base font-semibold">{selected.label}</div>
+                  <div className="text-sm text-white/55 mt-0.5">{selected.detail}</div>
                 </div>
                 <div className="text-right tabular">
-                  <div className="text-[13px] font-medium" style={{ color: selected.severity === 'overdue' ? '#ff6a60' : '#fff' }}>
+                  <div className="text-sm font-medium" style={{ color: selected.severity === 'overdue' ? '#ff6a60' : '#fff' }}>
                     {SEV_WORD[selected.severity]} · {selected.remainingLabel}
                   </div>
-                  <div className="text-[12px] text-white/45 mt-0.5">
+                  <div className="text-xs text-white/45 mt-0.5">
                     {selected.kind === 'service' ? 'Bajaj schedule' : `every ${selected.interval.toLocaleString('en-IN')} ${selected.unit}`}
                   </div>
                 </div>
               </div>
 
               <div className="mt-3.5 flex flex-wrap items-end gap-2.5">
-                <button type="button" onClick={() => reset(selected)} className="btn btn-sm bg-white text-slate-900 hover:bg-white/90">
+                <button type="button" onClick={() => reset(selected)} className="btn btn-sm bg-white text-[#15171c] hover:bg-white/90">
                   {selected.severity === 'good' ? <RotateCcw className="w-4 h-4" /> : <Check className="w-4 h-4" />}
                   {selected.kind === 'service' ? 'Log service done' : 'Mark done'}
                 </button>
 
                 {selected.kind === 'care' && (
                   <>
-                    <label className="text-[12px] text-white/50">
+                    <label className="text-xs text-white/50">
                       Last done
                       <input
                         type="date"
                         value={editDate}
                         onChange={(e) => setEditDate(e.target.value)}
-                        className="mt-1 block h-8 px-2 rounded-lg bg-white/10 text-[13px] text-white outline-none border border-white/10 focus:border-white/40"
+                        className="mt-1 block h-8 px-2 rounded-lg bg-white/10 text-sm text-white outline-none border border-white/10 focus:border-white/40"
                       />
                     </label>
                     {selected.unit === 'km' && (
-                      <label className="text-[12px] text-white/50">
+                      <label className="text-xs text-white/50">
                         At km
                         <input
                           type="number"
                           inputMode="numeric"
                           value={editOdo}
                           onChange={(e) => setEditOdo(e.target.value)}
-                          className="mt-1 block h-8 w-24 px-2 rounded-lg bg-white/10 text-[13px] text-white outline-none border border-white/10 focus:border-white/40 tabular"
+                          className="mt-1 block h-8 w-24 px-2 rounded-lg bg-white/10 text-sm text-white outline-none border border-white/10 focus:border-white/40 tabular"
                         />
                       </label>
                     )}
@@ -497,7 +497,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
               {selected.kind === 'care' && (() => {
                 const rows = history.filter((h) => h.taskId === selected.id).slice(0, 4);
                 return rows.length > 0 ? (
-                  <div className="mt-4 text-[12px] text-white/45">
+                  <div className="mt-4 text-xs text-white/45">
                     <div className="mb-1">Previous</div>
                     <ul className="space-y-0.5 tabular">
                       {rows.map((h, i) => (
@@ -512,7 +512,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
               })()}
             </div>
           ) : (
-            <p className="text-[13px] text-white/45">Tap any lamp to see when it was last done and how long is left.</p>
+            <p className="text-sm text-white/45">Tap any lamp to see when it was last done and how long is left.</p>
           )}
         </div>
       </section>
@@ -523,9 +523,9 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
             {proposals.map((p) => (
               <li key={p.taskId} className="px-3.5 py-2.5">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="text-[14px] font-medium text-ink-1">{p.label}</div>
+                  <div className="text-sm font-medium text-ink-1">{p.label}</div>
                   {p.taskId !== 'wash' && (
-                    <label className="flex items-center gap-1.5 text-[12px] text-ink-2 cursor-pointer shrink-0">
+                    <label className="flex items-center gap-1.5 text-xs text-ink-2 cursor-pointer shrink-0">
                       <input
                         type="checkbox"
                         checked={!!stock[p.taskId]}
@@ -536,7 +536,7 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
                     </label>
                   )}
                 </div>
-                <div className="text-[12px] text-ink-2 tabular">
+                <div className="text-xs text-ink-2 tabular">
                   {new Date(`${p.date}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                   {' · '}
                   {p.odometer.toLocaleString('en-IN')} km · {p.basis}
@@ -545,14 +545,14 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
             ))}
           </ul>
           {keptByOwner.length > 0 && (
-            <p className="text-[13px] text-ink-2">
+            <p className="text-sm text-ink-2">
               Kept as you set them: {keptByOwner.map((k) => k.label.toLowerCase()).join(', ')}. Change one with its own Last done form if it is wrong.
             </p>
           )}
-          <p className="text-[12px] text-ink-3">
+          <p className="text-xs text-ink-3">
             This assumes the workshop followed the manual&apos;s chart at each logged service. Fix any single item afterwards with Last done.
           </p>
-          <button type="button" onClick={applyProposals} className="btn btn-accent w-full !h-12 text-[15px]">
+          <button type="button" onClick={applyProposals} className="btn btn-accent w-full !h-12 text-base">
             Update {proposals.length} lamps
           </button>
         </div>
@@ -562,11 +562,11 @@ export const ConsoleView: React.FC<Props> = ({ latestOdometer, services, isOwner
 
       {/* Undo bar */}
       {undo && (
-        <div role="status" className="fixed inset-x-4 md:inset-x-auto md:right-6 bottom-above-tabbar z-[60] md:max-w-sm bg-slate-900 text-white rounded-xl shadow-xl px-4 py-3 flex items-center justify-between gap-4 animate-fade-up">
-          <span className="text-[14px]">{undo.label} reset</span>
+        <div role="status" className="fixed inset-x-4 md:inset-x-auto md:right-6 bottom-above-tabbar z-[60] md:max-w-sm bg-inverse text-inverse-fg rounded-xl shadow-xl px-4 py-3 flex items-center justify-between gap-4 animate-fade-up">
+          <span className="text-sm">{undo.label} reset</span>
           <button
             type="button"
-            className="text-[14px] font-semibold text-white underline underline-offset-2"
+            className="text-sm font-semibold underline underline-offset-2"
             onClick={() => {
               persist(undo.prev);
               setUndo(null);

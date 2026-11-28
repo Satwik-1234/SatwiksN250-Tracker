@@ -30,7 +30,7 @@ export const TrophyCard: React.FC<{ odometer: number; fills: number }> = ({ odom
     <section className="card p-5">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <p className="font-display italic font-bold text-[13px] tracking-[0.2em] text-accent">GARAGE TROPHIES</p>
+          <p className="font-display italic font-bold text-sm tracking-[0.2em] text-accent">GARAGE TROPHIES</p>
           <h2 className="font-display italic font-bold text-[26px] text-ink-1 leading-tight">{earned} of {trophies.length} unlocked</h2>
         </div>
       </div>
@@ -40,7 +40,7 @@ export const TrophyCard: React.FC<{ odometer: number; fills: number }> = ({ odom
             <div className={`mx-auto w-14 h-14 rounded-full flex items-center justify-center border-2 ${got ? 'border-accent bg-accent text-white shadow-md shadow-accent/30' : 'border-dashed border-[var(--color-border)] text-ink-3'}`}>
               <Icon className="w-6 h-6" strokeWidth={got ? 2.2 : 1.6} />
             </div>
-            <p className={`mt-1.5 text-[11px] leading-tight ${got ? 'text-ink-1 font-semibold' : 'text-ink-3'}`}>{title}</p>
+            <p className={`mt-1.5 text-xs leading-tight ${got ? 'text-ink-1 font-semibold' : 'text-ink-3'}`}>{title}</p>
             {!got && <p className="text-[10px] text-ink-3 leading-tight">{hint}</p>}
           </li>
         ))}

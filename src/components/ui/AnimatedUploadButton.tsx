@@ -94,8 +94,8 @@ export const AnimatedUploadButton: React.FC<UploadProps> = ({
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[14px] font-medium text-ink-1 truncate">{current.file.name}</p>
-            <p className="text-[12px] text-ink-3 mt-0.5 tabular">
+            <p className="text-sm font-medium text-ink-1 truncate">{current.file.name}</p>
+            <p className="text-xs text-ink-3 mt-0.5 tabular">
               {isPdf ? 'PDF' : current.previewUrl ? 'Photo' : 'File'} · {formatSize(current.file.size)}
             </p>
           </div>
@@ -103,7 +103,7 @@ export const AnimatedUploadButton: React.FC<UploadProps> = ({
             type="button"
             onClick={clear}
             aria-label="Remove file"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-ink-3 hover:text-accent hover:bg-surface-2 transition-colors shrink-0"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-ink-3 hover:text-danger-fg hover:bg-surface-2 transition-colors shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -138,12 +138,12 @@ export const AnimatedUploadButton: React.FC<UploadProps> = ({
           <Paperclip className="w-[18px] h-[18px] text-ink-2" />
         </span>
         <span className="min-w-0">
-          <span className="block text-[14px] font-medium text-ink-1">{dragging ? 'Drop to attach' : 'Attach a file'}</span>
-          <span className="block text-[12px] text-ink-3 mt-0.5">Tap to choose, or drop it here</span>
+          <span className="block text-sm font-medium text-ink-1">{dragging ? 'Drop to attach' : 'Attach a file'}</span>
+          <span className="block text-xs text-ink-3 mt-0.5">Tap to choose, or drop it here</span>
         </span>
       </button>
       {error && (
-        <p role="alert" className="mt-1.5 text-[12px] text-accent">
+        <p role="alert" className="mt-1.5 text-xs text-danger-fg">
           {error}
         </p>
       )}

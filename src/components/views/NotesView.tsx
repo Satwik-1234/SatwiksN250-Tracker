@@ -127,7 +127,7 @@ export const NotesView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
       />
 
       {error && (
-        <div role="alert" className="card px-4 py-3 text-[14px] text-accent">
+        <div role="alert" className="card px-4 py-3 text-sm text-danger-fg">
           {error}
         </div>
       )}
@@ -171,26 +171,26 @@ export const NotesView: React.FC<Props> = ({ isOwnerMode, onRequireOwner, latest
             <li key={n.id} className="card p-4 sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-[13px] text-ink-2">
+                  <div className="flex items-center gap-2 text-sm text-ink-2">
                     <span className={`w-2 h-2 rounded-full ${DOT[n.category]}`} aria-hidden="true" />
                     <span>{n.category}</span>
                     {n.noteDate && <span className="tabular">· {fmt(n.noteDate)}</span>}
                     {n.odometer ? <span className="tabular">· {n.odometer.toLocaleString('en-IN')} km</span> : null}
                   </div>
-                  <h2 className="text-[16px] font-semibold text-ink-1 mt-1">{n.title}</h2>
+                  <h2 className="text-base font-semibold text-ink-1 mt-1">{n.title}</h2>
                 </div>
                 <div className="flex items-center -mr-2 -mt-1 shrink-0">
                   <button type="button" onClick={() => setEditing(n)} aria-label="Edit note" className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-ink-1 hover:bg-surface-2">
                     <Pencil className="w-4 h-4" />
                   </button>
-                  <button type="button" onClick={() => remove(n)} aria-label="Delete note" className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-accent hover:bg-surface-2">
+                  <button type="button" onClick={() => remove(n)} aria-label="Delete note" className="w-9 h-9 rounded-lg flex items-center justify-center text-ink-3 hover:text-danger-fg hover:bg-surface-2">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
-              {n.body && <p className="mt-2 text-[14px] text-ink-1 leading-relaxed whitespace-pre-wrap">{n.body}</p>}
+              {n.body && <p className="mt-2 text-sm text-ink-1 leading-relaxed whitespace-pre-wrap">{n.body}</p>}
               {(n.rating || n.cost) && (
-                <div className="mt-3 flex items-center gap-4 text-[13px] text-ink-2 tabular">
+                <div className="mt-3 flex items-center gap-4 text-sm text-ink-2 tabular">
                   {n.rating ? <span aria-label={`${n.rating} out of 5`}>{'★'.repeat(n.rating)}{'☆'.repeat(5 - n.rating)}</span> : null}
                   {n.cost ? <span>₹{n.cost.toLocaleString('en-IN')}</span> : null}
                 </div>
@@ -302,7 +302,7 @@ const NoteSheet: React.FC<{ note: BikeNote | 'new' | null; latestOdometer: numbe
                 aria-pressed={rating !== null && n <= rating}
                 aria-label={`${n} out of 5`}
                 className={`w-10 h-10 rounded-lg border text-[18px] transition-colors ${
-                  rating !== null && n <= rating ? 'bg-slate-900 text-white border-slate-900' : 'bg-surface border-[var(--color-border)] text-ink-3'
+                  rating !== null && n <= rating ? 'bg-inverse text-inverse-fg border-ink-1' : 'bg-surface border-[var(--color-border)] text-ink-3'
                 }`}
               >
                 ★
@@ -312,12 +312,12 @@ const NoteSheet: React.FC<{ note: BikeNote | 'new' | null; latestOdometer: numbe
         </SheetField>
         <SheetField label="Cost" hint="optional">
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[15px] text-ink-3">₹</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base text-ink-3">₹</span>
             <input type="number" inputMode="numeric" value={cost} onChange={(e) => setCost(e.target.value)} className={`${sheetInput} pl-7 tabular`} />
           </div>
         </SheetField>
-        {err && <p role="alert" className="text-[13px] text-accent">{err}</p>}
-        <button type="submit" disabled={saving} className="btn btn-accent w-full !h-12 text-[15px] disabled:opacity-60">
+        {err && <p role="alert" className="text-sm text-danger-fg">{err}</p>}
+        <button type="submit" disabled={saving} className="btn btn-accent w-full !h-12 text-base disabled:opacity-60">
           {saving ? 'Saving…' : 'Save note'}
         </button>
       </form>

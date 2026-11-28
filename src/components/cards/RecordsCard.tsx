@@ -26,14 +26,14 @@ export const RecordsCard: React.FC<{ logs: FuelLog[] }> = ({ logs }) => {
   if (!items.length) return null;
   return (
     <section className="card p-5">
-      <p className="font-display italic font-bold text-[13px] tracking-[0.2em] text-accent">PERSONAL RECORDS</p>
+      <p className="font-display italic font-bold text-sm tracking-[0.2em] text-accent">PERSONAL RECORDS</p>
       <dl className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-px bg-[var(--color-border)] rounded-xl overflow-hidden tabular">
         {items.map(([k, v, u]) => (
           <div key={k} className="bg-surface px-3.5 py-3">
-            <dt className="text-[12px] text-ink-2">{k}</dt>
-            <dd className="font-display italic font-bold text-[24px] text-ink-1 leading-tight">
+            <dt className="text-xs text-ink-2">{k}</dt>
+            <dd className="readout text-[24px] text-ink-1 leading-tight">
               {v}
-              <span className="text-[13px] text-ink-2 font-medium not-italic ml-1">{u}</span>
+              <span className="text-sm text-ink-2 font-medium ml-1">{u}</span>
             </dd>
           </div>
         ))}
