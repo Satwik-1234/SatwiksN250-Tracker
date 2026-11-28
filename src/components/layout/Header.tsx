@@ -1,5 +1,6 @@
 'use client';
 
+import { Wordmark } from '@/components/ui/Wordmark';
 import React from 'react';
 import { Lock, RefreshCw, ShieldCheck } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
@@ -31,8 +32,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="md:hidden sticky top-0 z-30 bg-[var(--color-surface)] border-b border-[var(--color-border)]">
       <div className="h-14 pl-4 pr-2 flex items-center justify-between">
-        {/* eslint-disable-next-line @next/next/no-img-element -- intentional raw <img>: images.unoptimized, CSS-sized local asset */}
-        <img src="/n250-logo.png" alt="Bajaj Pulsar N250" className="h-6 w-auto object-contain" />
+        <Wordmark />
 
         <div className="flex items-center">
           <ThemeToggle variant="bar" />

@@ -1,5 +1,6 @@
 'use client';
 
+import { Wordmark } from '@/components/ui/Wordmark';
 import React, { useEffect, useRef, useState } from 'react';
 
 const prefersReducedMotion = () =>
@@ -171,8 +172,7 @@ export const LaunchSplash = () => {
           <span key={i} style={{ background: c, color: c, animationDelay: `${0.25 + i * 0.05}s` }} />
         ))}
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element -- local static asset */}
-      <img className="brand h-9 w-auto" src="/n250-logo.png" alt="" />
+      <span className="brand"><Wordmark size="lg" tone="white" /></span>
     </div>
   );
 };

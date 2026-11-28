@@ -1,5 +1,6 @@
 'use client';
 
+import { Wordmark } from '@/components/ui/Wordmark';
 import React from 'react';
 import {
   LayoutDashboard,
@@ -154,12 +155,11 @@ export const Navigation: React.FC<NavigationProps> = ({
   return (
     <>
       {/* ── DESKTOP SIDEBAR ── */}
-      <aside className="hidden md:flex flex-col w-60 shrink-0 sticky top-0 h-screen bg-[#15171c] text-white">
+      <aside className="hidden md:flex flex-col w-60 shrink-0 sticky top-0 h-screen bg-[var(--color-rail)] text-white">
         {/* Brand */}
         <div className="px-3 pt-4 pb-4 shrink-0">
-          <div className="h-12 px-3 rounded-xl bg-white flex items-center">
-            {/* eslint-disable-next-line @next/next/no-img-element -- intentional raw <img>: images.unoptimized, CSS-sized local asset */}
-            <img src="/n250-logo.png" alt="Bajaj Pulsar N250" className="h-6 w-auto object-contain" />
+          <div className="h-12 px-3 flex items-center">
+            <Wordmark tone="white" />
           </div>
         </div>
 
