@@ -1,0 +1,66 @@
+{
+  "air-filter": {
+    "lastDoneDate": "2026-05-24",
+    "lastDoneOdometer": 0
+  },
+  "battery": {
+    "lastDoneDate": "2026-10-05",
+    "lastDoneOdometer": 4747
+  },
+  "brake-fluid": {
+    "lastDoneDate": "2026-05-24",
+    "lastDoneOdometer": 0
+  },
+  "brake-front": {
+    "lastDoneDate": "2026-10-05",
+    "lastDoneOdometer": 4747
+  },
+  "brake-rear": {
+    "lastDoneDate": "2026-10-05",
+    "lastDoneOdometer": 4747
+  },
+  "chain-lube": {
+    "lastDoneDate": "2026-11-12",
+    "lastDoneOdometer": 5768
+  },
+  "chain-slack": {
+    "lastDoneDate": "2026-11-12",
+    "lastDoneOdometer": 5768
+  },
+  "clutch-freeplay": {
+    "lastDoneDate": "2026-10-05",
+    "lastDoneOdometer": 4747
+  },
+  "engine-oil": {
+    "lastDoneDate": "2026-10-05",
+    "lastDoneOdometer": 4747
+  },
+  "fork-oil": {
+    "lastDoneDate": "2026-05-24",
+    "lastDoneOdometer": 0
+  },
+  "routine-check": {
+    "lastDoneDate": "2026-10-05",
+    "lastDoneOdometer": 4747
+  },
+  "spark-plug": {
+    "lastDoneDate": "2026-05-24",
+    "lastDoneOdometer": 0
+  },
+  "throttle-body": {
+    "lastDoneDate": "2026-10-05",
+    "lastDoneOdometer": 4747
+  },
+  "tyre-balance": {
+    "lastDoneDate": "2026-05-24",
+    "lastDoneOdometer": 0
+  },
+  "tyre-pressure": {
+    "lastDoneDate": "2026-11-24",
+    "lastDoneOdometer": 5874
+  },
+  "wash": {
+    "lastDoneDate": "2026-11-15",
+    "lastDoneOdometer": 5021
+  }
+}

@@ -112,5 +112,24 @@
     "avgFuelEconomy": 45,
     "calculatedFuelEconomy": 47.06,
     "notes": "chain was lubed so I was fast and the IFE was also showing the over 47 KMPL"
+  },
+  {
+    "id": "d3816de3-c7f1-4baa-80da-cb8b9840d07f",
+    "name": "Karad kolhapur naka to Peth naka",
+    "tripType": "Highway",
+    "fromLocation": "Karad kolhapur naka",
+    "toLocation": "Peth naka",
+    "departureDate": "2026-11-25",
+    "departureTime": "08:55",
+    "arrivalDate": "2026-11-25",
+    "arrivalTime": "09:20",
+    "startOdometer": 6230,
+    "endOdometer": 6254.6,
+    "distanceCovered": 24.6,
+    "totalFuelCost": 117,
+    "totalFuelLitres": 0.4,
+    "avgFuelEconomy": 61,
+    "calculatedFuelEconomy": 61.5,
+    "notes": "The best probably I got on driving 64 kmph frist it was 63 but it dropped to 61kmpl"
   }
 ]
