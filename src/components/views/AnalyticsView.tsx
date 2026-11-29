@@ -111,16 +111,17 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, ser
         ))}
       </div>
 
-      {base === null || logs.length < 2 ? (
+      {tab === 'fueling' ? (
+        <FuelingTab logs={fuel} kmpl={kmpl} litresNow={litresNow} />
+      ) : (tab === 'mileage' || tab === 'brands') && (base === null || logs.length < 2) ? (
+        // Only the mileage-based tabs need a baseline (two full tanks).
         <div className="mt-2.5 rounded-[14px] border border-[var(--color-border)] bg-surface">
-          <Empty>Log two full tanks to unlock Analytics.</Empty>
+          <Empty>Log two full tanks to see mileage and brand comparisons.</Empty>
         </div>
       ) : tab === 'mileage' ? (
-        <MileageTab tanks={tanks} base={base} price={price} rides={rides} odoPoints={odoPoints} />
-      ) : tab === 'fueling' ? (
-        <FuelingTab logs={fuel} kmpl={kmpl} litresNow={litresNow} />
+        <MileageTab tanks={tanks} base={base!} price={price} rides={rides} odoPoints={odoPoints} />
       ) : tab === 'brands' ? (
-        <BrandsTab tanks={tanks} logs={fuel} base={base} />
+        <BrandsTab tanks={tanks} logs={fuel} base={base!} />
       ) : (
         <MaintenanceTab tanks={tanks} services={services} odometer={latestOdometer} />
       )}

@@ -19,7 +19,8 @@ test('a record already in the cloud is kept, not pushed again', () => {
 
 test('a cloud record deleted elsewhere is dropped locally, never resurrected', () => {
   // Has a database id, but the database no longer has it: it was deleted on purpose.
-  const p = planSync([{ id: 'c223ad4c-41f0', odometer: 5021, type: 'periodic service' }], [], key, 'srv-');
+  const live = [{ id: 'uuid-1', odometer: 4747, type: 'routine service' }];
+  const p = planSync([{ id: 'c223ad4c-41f0', odometer: 5021, type: 'periodic service' }], live, key, 'srv-');
   assert.equal(p.push.length, 0);
   assert.deepEqual(p.drop.map((x) => x.id), ['c223ad4c-41f0']);
 });
@@ -35,4 +36,12 @@ test('when the cloud fetch failed (null), nothing is dropped', () => {
   const p = planSync([{ id: 'uuid-1', odometer: 1, type: 'x' }], null, key, 'srv-');
   assert.equal(p.drop.length, 0);
   assert.deepEqual(p.keep.map((x) => x.id), ['uuid-1']);
+});
+
+test('an empty cloud list never drops cloud records (offline reads come back empty)', () => {
+  const local = [{ id: 'uuid-1', odometer: 750, type: 'routine service' }, { id: 'srv-2', odometer: 6400, type: 'wash' }];
+  const p = planSync(local, [], key, 'srv-');
+  assert.equal(p.drop.length, 0);
+  assert.deepEqual(p.keep.map((x) => x.id), ['uuid-1']);
+  assert.deepEqual(p.push.map((x) => x.id), ['srv-2']);
 });

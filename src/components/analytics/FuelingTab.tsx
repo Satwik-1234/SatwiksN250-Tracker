@@ -56,17 +56,19 @@ export function FuelingTab({ logs, kmpl, litresNow }: { logs: FuelIn[]; kmpl: nu
         ]}
       />
 
-      <Box title="Fuel strategy" note={`${TANK_L} L at ${kmpl.toFixed(1)} km/L`}>
-        <div className="px-3 py-2.5">
-          <RangeBar rangeKm={rangeKm} lowKm={lowKm} lastKm={lastKm} />
-          <div className="mt-1.5 flex flex-wrap gap-2.5 text-[10.5px] text-ink-2">
-            <span><StatusChip rag="G">{Math.round(rangeKm)} km full</StatusChip></span>
-            <span><StatusChip rag="Y">low lamp · {Math.round(lowKm)} km</StatusChip></span>
-            <span><StatusChip rag="R">last bar · {Math.round(lastKm)} km</StatusChip></span>
-            {nextRefill && <span className="font-mono">next fill ≈ {nextRefill}</span>}
+      {kmpl > 0 && (
+        <Box title="Fuel strategy" note={`${TANK_L} L at ${kmpl.toFixed(1)} km/L`}>
+          <div className="px-3 py-2.5">
+            <RangeBar rangeKm={rangeKm} lowKm={lowKm} lastKm={lastKm} />
+            <div className="mt-1.5 flex flex-wrap gap-2.5 text-[10.5px] text-ink-2">
+              <span><StatusChip rag="G">{Math.round(rangeKm)} km full</StatusChip></span>
+              <span><StatusChip rag="Y">low lamp · {Math.round(lowKm)} km</StatusChip></span>
+              <span><StatusChip rag="R">last bar · {Math.round(lastKm)} km</StatusChip></span>
+              {nextRefill && <span className="font-mono">next fill ≈ {nextRefill}</span>}
+            </div>
           </div>
-        </div>
-      </Box>
+        </Box>
+        )}
 
       <Box title="Fill-up log" note={`₹/L vs median ₹${f.medianPrice.toFixed(1)}`} footer="₹/L: green at or below the median, yellow up to +2%, red above. F = full tank, P = top-up.">
         <table className="w-full border-collapse">

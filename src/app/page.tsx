@@ -21,6 +21,7 @@ import { ConsoleView } from '@/components/views/ConsoleView';
 import { applyServiceTasks } from '@/lib/care';
 import { saveCareToCloud, flushCareOutbox } from '@/services/careService';
 import { bestKnownOdometer } from '@/lib/careOutbox';
+import { isLocalId } from '@/lib/syncPlan';
 import { useLiveOdometer } from '@/components/ui/useLiveOdometer';
 import { DocumentsView } from '@/components/views/DocumentsView';
 import { NotesView } from '@/components/views/NotesView';
@@ -111,7 +112,7 @@ const accessoryKeys = (a: AccessoryGear): string[] => [String(a.id), (a.itemName
 // generic merge: anything from localStorage that the remote list does not
 // represent is preserved instead of silently dropped.
 /** Ids made on this device before the record reached the cloud. */
-const isLocalOnly = (item: unknown) => /^(srv|acc|trip)-/.test(String((item as { id?: unknown })?.id ?? ''));
+const isLocalOnly = (item: unknown) => isLocalId((item as { id?: unknown })?.id);
 
 /**
  * Cloud list first, plus local records the cloud doesn't have yet. Only records that were
@@ -119,6 +120,7 @@ const isLocalOnly = (item: unknown) => /^(srv|acc|trip)-/.test(String((item as {
  * was deleted on purpose, and keeping it here would bring it back.
  */
 function mergeByKeys<T>(remote: T[], local: T[], keyOf: (item: T) => string[]): T[] {
+  if (remote.length === 0) return local; // an empty refresh is usually a failed read: keep what we have
   const seen = new Set<string>();
   for (const item of remote) keyOf(item).forEach((k) => seen.add(k));
   const missing = local.filter((item) => !keyOf(item).some((k) => seen.has(k)) && isLocalOnly(item));

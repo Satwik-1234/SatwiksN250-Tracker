@@ -6,7 +6,9 @@
  * - drop: has a cloud id but the cloud no longer has it, so it was deleted on purpose
  *         somewhere else. Re-pushing it would bring deleted data back.
  *
- * `live` is null when the cloud could not be read: then nothing is dropped.
+ * `live` is null when the cloud could not be read: then nothing is dropped. An empty list is
+ * treated the same way: offline reads come back empty, and "the owner deleted every record"
+ * is far less likely than "the read failed".
  */
 export function planSync<T extends { id: string }>(
   local: T[],
@@ -14,7 +16,7 @@ export function planSync<T extends { id: string }>(
   key: (x: T) => string,
   localPrefix: string
 ): { push: T[]; keep: T[]; drop: T[] } {
-  if (live === null) return { push: local.filter((x) => String(x.id).startsWith(localPrefix)), keep: local.filter((x) => !String(x.id).startsWith(localPrefix)), drop: [] };
+  if (live === null || live.length === 0) return { push: local.filter((x) => String(x.id).startsWith(localPrefix)), keep: local.filter((x) => !String(x.id).startsWith(localPrefix)), drop: [] };
   const byId = new Map(live.map((x) => [String(x.id), x]));
   const byKey = new Map(live.map((x) => [key(x), x]));
   const push: T[] = [];
@@ -35,3 +37,6 @@ export function planSync<T extends { id: string }>(
   }
   return { push, keep, drop };
 }
+
+/** Ids made on this device before the record reached the cloud (services, trips, gear). */
+export const isLocalId = (id: unknown): boolean => /^(srv|acc|trip)-/.test(String(id ?? ''));
