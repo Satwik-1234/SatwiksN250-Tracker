@@ -8,6 +8,8 @@ import { estimateTank } from '@/lib/metrics';
 import { StatusChip, Empty } from '@/components/analytics/kit';
 import { MileageTab } from '@/components/analytics/MileageTab';
 import { FuelingTab } from '@/components/analytics/FuelingTab';
+import { BrandsTab } from '@/components/analytics/BrandsTab';
+import { MaintenanceTab } from '@/components/analytics/MaintenanceTab';
 
 interface AnalyticsViewProps {
   logs: FuelLog[];
@@ -27,7 +29,7 @@ const TABS: [Tab, string][] = [
 ];
 const TAB_KEY = 'n250_analytics_tab';
 
-export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, trips = [], latestOdometer = 0 }) => {
+export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, services = [], trips = [], latestOdometer = 0 }) => {
   const [tab, setTab] = React.useState<Tab>('mileage');
   React.useEffect(() => {
     queueMicrotask(() => {
@@ -117,10 +119,10 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ logs, metrics, tri
         <MileageTab tanks={tanks} base={base} price={price} rides={rides} odoPoints={odoPoints} />
       ) : tab === 'fueling' ? (
         <FuelingTab logs={fuel} kmpl={kmpl} litresNow={litresNow} />
+      ) : tab === 'brands' ? (
+        <BrandsTab tanks={tanks} logs={fuel} base={base} />
       ) : (
-        <div className="mt-2.5 rounded-[14px] border border-[var(--color-border)] bg-surface">
-          <Empty>Coming in the next step.</Empty>
-        </div>
+        <MaintenanceTab tanks={tanks} services={services} odometer={latestOdometer} />
       )}
     </div>
   );
