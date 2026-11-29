@@ -1045,7 +1045,7 @@ export default function Home() {
           )}
 
           {activeTab === 'analytics' && (
-            <AnalyticsView logs={logs} metrics={metrics} services={services} accessories={accessories} />
+            <AnalyticsView logs={logs} metrics={metrics} services={services} accessories={accessories} trips={trips} latestOdometer={latestOdometer} />
           )}
 
           {activeTab === 'trips' && (
