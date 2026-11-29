@@ -477,9 +477,13 @@ export async function addServiceLog(log: Omit<ServiceLog, 'id'>, file?: File): P
   return { id: data.id, uploadWarning };
 }
 
-export async function fetchServiceLogs(): Promise<ServiceLog[]> {
+/** strict: throw on a failed read instead of returning [] (sync must not mistake an error for "no rows"). */
+export async function fetchServiceLogs(opts: { strict?: boolean } = {}): Promise<ServiceLog[]> {
   const { data, error } = await supabase.from('service_logs').select('*').order('date', { ascending: false });
-  if (error) return [];
+  if (error) {
+    if (opts.strict) throw error;
+    return [];
+  }
   return data.map(row => ({
     id: row.id,
     date: row.date,
@@ -624,9 +628,13 @@ export async function updateAccessory(id: string, item: Omit<AccessoryGear, 'id'
   return { uploadWarning };
 }
 
-export async function fetchAccessories(): Promise<AccessoryGear[]> {
+/** strict: throw on a failed read instead of returning []. */
+export async function fetchAccessories(opts: { strict?: boolean } = {}): Promise<AccessoryGear[]> {
   const { data, error } = await supabase.from('accessories_gear').select('*').order('date_purchased', { ascending: false });
-  if (error) return [];
+  if (error) {
+    if (opts.strict) throw error;
+    return [];
+  }
   return data.map(row => ({
     id: row.id,
     datePurchased: row.date_purchased ? String(row.date_purchased).split('T')[0] : row.date_purchased,
@@ -683,12 +691,14 @@ export async function deleteAccessory(id: string): Promise<void> {
 // TRIPS SUPABASE OPERATIONS
 // --------------------------------------------------------
 
-export async function fetchTripsFromSupabase(): Promise<Trip[]> {
+/** strict: throw on a failed read instead of returning []. */
+export async function fetchTripsFromSupabase(opts: { strict?: boolean } = {}): Promise<Trip[]> {
   const { data, error } = await supabase
     .from('trips')
     .select('*')
     .order('departure_date', { ascending: false });
 
+  if (error && opts.strict) throw error;
   if (error || !data || data.length === 0) return [];
 
   return data.map((row: any) => ({
@@ -735,7 +745,8 @@ export function subscribeToTrips(callback: (trips: Trip[]) => void) {
 }
 
 export async function saveTripToSupabase(trip: Omit<Trip, 'id'>, id?: string): Promise<string> {
-  const tripId = id || `trip-${Date.now()}`;
+  // A real cloud id: a "trip-…" id here would look like a never-saved local record to sync.
+  const tripId = id || crypto.randomUUID();
   const payload: any = {
     id: tripId,
     name: trip.name,

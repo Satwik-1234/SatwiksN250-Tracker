@@ -21,6 +21,7 @@ import { ConsoleView } from '@/components/views/ConsoleView';
 import { applyServiceTasks } from '@/lib/care';
 import { saveCareToCloud, flushCareOutbox } from '@/services/careService';
 import { bestKnownOdometer } from '@/lib/careOutbox';
+import { isLocalId } from '@/lib/syncPlan';
 import { useLiveOdometer } from '@/components/ui/useLiveOdometer';
 import { DocumentsView } from '@/components/views/DocumentsView';
 import { NotesView } from '@/components/views/NotesView';
@@ -110,10 +111,19 @@ const accessoryKeys = (a: AccessoryGear): string[] => [String(a.id), (a.itemName
 // Identity keys for the same logical entity across devices/sources, plus a
 // generic merge: anything from localStorage that the remote list does not
 // represent is preserved instead of silently dropped.
+/** Ids made on this device before the record reached the cloud. */
+const isLocalOnly = (item: unknown) => isLocalId((item as { id?: unknown })?.id);
+
+/**
+ * Cloud list first, plus local records the cloud doesn't have yet. Only records that were
+ * never saved (local ids) are kept: a record with a cloud id that the cloud no longer has
+ * was deleted on purpose, and keeping it here would bring it back.
+ */
 function mergeByKeys<T>(remote: T[], local: T[], keyOf: (item: T) => string[]): T[] {
+  if (remote.length === 0) return local; // an empty refresh is usually a failed read: keep what we have
   const seen = new Set<string>();
   for (const item of remote) keyOf(item).forEach((k) => seen.add(k));
-  const missing = local.filter((item) => !keyOf(item).some((k) => seen.has(k)));
+  const missing = local.filter((item) => !keyOf(item).some((k) => seen.has(k)) && isLocalOnly(item));
   return [...remote, ...missing];
 }
 
@@ -1045,7 +1055,7 @@ export default function Home() {
           )}
 
           {activeTab === 'analytics' && (
-            <AnalyticsView logs={logs} metrics={metrics} services={services} accessories={accessories} />
+            <AnalyticsView logs={logs} metrics={metrics} services={services} accessories={accessories} trips={trips} latestOdometer={latestOdometer} />
           )}
 
           {activeTab === 'trips' && (

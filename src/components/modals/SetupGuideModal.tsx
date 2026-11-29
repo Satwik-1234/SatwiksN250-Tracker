@@ -64,7 +64,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-      <div className="bg-[var(--color-text-1)] border border-white/10 rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-[#121418] border border-white/10 rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-white/10 bg-black/60">
           <div className="flex items-center space-x-3">
@@ -126,35 +126,35 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
                 <button
                   type="button"
                   onClick={() => downloadFuelCsv(exportEntities.logs)}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#121418] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
                 >
                   <Download className="h-3.5 w-3.5" /> Fuel CSV
                 </button>
                 <button
                   type="button"
                   onClick={() => downloadTripsCsv(exportEntities.trips)}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#121418] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
                 >
                   <Download className="h-3.5 w-3.5" /> Trips CSV
                 </button>
                 <button
                   type="button"
                   onClick={() => downloadServicesCsv(exportEntities.services)}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#121418] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
                 >
                   <Download className="h-3.5 w-3.5" /> Services CSV
                 </button>
                 <button
                   type="button"
                   onClick={() => downloadAccessoriesCsv(exportEntities.accessories)}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#121418] border border-white/10 text-ink-3 hover:text-white hover:bg-white/5 text-xs font-semibold transition"
                 >
                   <Download className="h-3.5 w-3.5" /> Accessories CSV
                 </button>
                 <button
                   type="button"
                   onClick={() => downloadFullBackup(exportEntities)}
-                  className="col-span-2 sm:col-span-3 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-text-1)] border border-accent text-[var(--lamp-info)] hover:bg-white/5 text-xs font-semibold transition"
+                  className="col-span-2 sm:col-span-3 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#121418] border border-accent text-[var(--lamp-info)] hover:bg-white/5 text-xs font-semibold transition"
                 >
                   <FileJson className="h-3.5 w-3.5" /> Full JSON Backup (all 5 entities)
                 </button>
@@ -255,7 +255,7 @@ export const SetupGuideModal: React.FC<SetupGuideModalProps> = ({
                 type="checkbox"
                 checked={config.autoSync}
                 onChange={(e) => onSaveConfig({ ...config, autoSync: e.target.checked })}
-                className="w-4 h-4 rounded text-[var(--lamp-info)] focus:ring-accent border-white/10 bg-[var(--color-text-1)]"
+                className="w-4 h-4 rounded text-[var(--lamp-info)] focus:ring-accent border-white/10 bg-[#121418]"
               />
               <span>Auto-rewrite sheet on every change</span>
             </label>

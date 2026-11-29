@@ -1,4 +1,5 @@
 import { FuelLog, Trip, ServiceLog, AccessoryGear } from '../types/fuel';
+import { planSync, isLocalId } from '@/lib/syncPlan';
 import { StorageService, REAL_RAW_LOGS, REAL_RAW_TRIPS } from './googleSheetsService';
 import { errorMessage } from '../lib/errors';
 import {
@@ -637,21 +638,22 @@ function accessoryIdentity(a: AccessoryGear): string {
 function mergeRemoteWithPendingTrips(remote: Trip[], pending: Trip[]): Trip[] {
   const ids = new Set(remote.map((r) => String(r.id)));
   const keys = new Set(remote.map(tripIdentity).filter(Boolean));
-  const kept = pending.filter((t) => !ids.has(String(t.id)) && !keys.has(tripIdentity(t)));
+  // With a real cloud list, keep only never-saved local trips (a cloud-id trip missing from the cloud was deleted).
+  const kept = pending.filter((t) => !ids.has(String(t.id)) && !keys.has(tripIdentity(t)) && (remote.length === 0 || isLocalId(t.id)));
   return [...remote, ...kept];
 }
 
 function mergeRemoteWithPendingServices(remote: ServiceLog[], pending: ServiceLog[]): ServiceLog[] {
   const ids = new Set(remote.map((r) => String(r.id)));
   const keys = new Set(remote.map(serviceIdentity).filter((k) => !k.startsWith('_')));
-  const kept = pending.filter((s) => !ids.has(String(s.id)) && !keys.has(serviceIdentity(s)));
+  const kept = pending.filter((s) => !ids.has(String(s.id)) && !keys.has(serviceIdentity(s)) && (remote.length === 0 || isLocalId(s.id)));
   return [...remote, ...kept];
 }
 
 function mergeRemoteWithPendingAccessories(remote: AccessoryGear[], pending: AccessoryGear[]): AccessoryGear[] {
   const ids = new Set(remote.map((r) => String(r.id)));
   const keys = new Set(remote.map(accessoryIdentity).filter(Boolean));
-  const kept = pending.filter((a) => !ids.has(String(a.id)) && !keys.has(accessoryIdentity(a)));
+  const kept = pending.filter((a) => !ids.has(String(a.id)) && !keys.has(accessoryIdentity(a)) && (remote.length === 0 || isLocalId(a.id)));
   return [...remote, ...kept];
 }
 
@@ -674,9 +676,10 @@ export async function syncLocalEntitiesToSupabase(): Promise<{
     // 1. Fetch live records currently in Supabase to compare
     const [liveLogs, liveTrips, liveServices, liveAccessories] = await Promise.all([
       fetchFuelLogsFromSupabase().catch(() => []),
-      fetchTripsFromSupabase().catch(() => []),
-      fetchServiceLogsFromSupabase().catch(() => []),
-      fetchAccessoriesFromSupabase().catch(() => []),
+      // strict: a failed read throws and becomes null, so sync never mistakes it for "no rows".
+      fetchTripsFromSupabase({ strict: true }).catch(() => null),
+      fetchServiceLogsFromSupabase({ strict: true }).catch(() => null),
+      fetchAccessoriesFromSupabase({ strict: true }).catch(() => null),
     ]);
 
     const liveOdos = new Set(liveLogs.map((l) => Number(l.odometer)));
@@ -709,93 +712,42 @@ export async function syncLocalEntitiesToSupabase(): Promise<{
       }
     }
 
-    // 3. Sync Trips that are local or missing.
-    // After a successful push the local copy adopts the DB id, so the next
-    // session can't mistake it for "missing" and push a duplicate row again.
-    const liveTripNames = new Set(liveTrips.map((t) => t.name.toLowerCase().trim()));
-    const liveTripIds = new Set(liveTrips.map((t) => String(t.id)));
-    const currentTrips = StorageService.getTrips();
-    const refreshedTrips = [...currentTrips];
-    for (let i = 0; i < currentTrips.length; i++) {
-      const t = currentTrips[i];
-      const nameKey = (t.name || '').toLowerCase().trim();
-      if (liveTripNames.has(nameKey)) {
-        // Already in Supabase: adopt the canonical DB id for this trip.
-        if (String(t.id).startsWith('trip-')) {
-          const live = liveTrips.find((x) => (x.name || '').toLowerCase().trim() === nameKey);
-          if (live) refreshedTrips[i] = { ...t, id: live.id };
+    // 3–5. Trips, services, accessories. A record with a local id ("trip-…") was made on
+    // this device and is pushed. A record with a cloud id that the cloud no longer has was
+    // deleted on purpose elsewhere, so it is dropped here instead of being brought back.
+    const pushAll = async <T extends { id: string }>(plan: { push: T[]; keep: T[]; drop: T[] }, save: (x: T) => Promise<{ success: boolean; id?: string | number }>) => {
+      const out: T[] = [...plan.keep];
+      let n = 0;
+      for (const x of plan.push) {
+        try {
+          const res = await save(x);
+          if (res.success && res.id) {
+            out.push({ ...x, id: String(res.id) });
+            n++;
+          } else out.push(x);
+        } catch (err) {
+          console.warn('Failed to sync a local record to Supabase:', x.id, err);
+          out.push(x);
         }
-        continue;
       }
-      try {
-        const res = await saveTrip(t);
-        if (res.success && res.id) {
-          refreshedTrips[i] = { ...t, id: res.id };
-          liveTripNames.add(nameKey);
-          liveTripIds.add(String(res.id));
-          syncedTrips++;
-        }
-      } catch (err) {
-        console.warn('Failed to sync local trip to Supabase:', t.id, err);
-      }
-    }
-    StorageService.saveTrips(refreshedTrips);
+      if (plan.drop.length) console.info('[sync] dropped records deleted in the cloud:', plan.drop.map((x) => x.id));
+      return { out, n };
+    };
 
-    // 4. Sync Services that are local or missing.
-    // Adopt/persist the DB id after a successful push so the entry cannot be
-    // re-pushed as a duplicate on the next session.
-    const liveServiceKeys = new Set(liveServices.map((s) => `${s.odometer}_${(s.serviceType || '').toLowerCase()}`));
-    const currentServices = StorageService.getServices();
-    const refreshedServices = [...currentServices];
-    for (let i = 0; i < currentServices.length; i++) {
-      const s = currentServices[i];
-      const sKey = `${s.odometer}_${(s.serviceType || '').toLowerCase()}`;
-      if (liveServiceKeys.has(sKey)) {
-        if (String(s.id).startsWith('srv-')) {
-          const live = liveServices.find((x) => `${x.odometer}_${(x.serviceType || '').toLowerCase()}` === sKey);
-          if (live) refreshedServices[i] = { ...s, id: String(live.id) };
-        }
-        continue;
-      }
-      try {
-        const res = await saveService(s);
-        if (res.success && res.id) {
-          refreshedServices[i] = { ...s, id: String(res.id) };
-          liveServiceKeys.add(sKey);
-          syncedServices++;
-        }
-      } catch (err) {
-        console.warn('Failed to sync local service log to Supabase:', s.id, err);
-      }
-    }
-    StorageService.saveServices(refreshedServices);
+    const tripPlan = planSync(StorageService.getTrips(), liveTrips, (t) => (t.name || '').toLowerCase().trim(), 'trip-');
+    const trips = await pushAll(tripPlan, saveTrip);
+    StorageService.saveTrips(trips.out);
+    syncedTrips = trips.n;
 
-    // 5. Sync Accessories that are local or missing (same adopt/persist rule).
-    const liveAccNames = new Set(liveAccessories.map((a) => (a.itemName || '').toLowerCase().trim()));
-    const currentAccessories = StorageService.getAccessories();
-    const refreshedAccessories = [...currentAccessories];
-    for (let i = 0; i < currentAccessories.length; i++) {
-      const a = currentAccessories[i];
-      const accKey = (a.itemName || '').toLowerCase().trim();
-      if (liveAccNames.has(accKey)) {
-        if (String(a.id).startsWith('acc-')) {
-          const live = liveAccessories.find((x) => (x.itemName || '').toLowerCase().trim() === accKey);
-          if (live) refreshedAccessories[i] = { ...a, id: String(live.id) };
-        }
-        continue;
-      }
-      try {
-        const res = await saveAccessory(a);
-        if (res.success && res.id) {
-          refreshedAccessories[i] = { ...a, id: String(res.id) };
-          liveAccNames.add(accKey);
-          syncedAccessories++;
-        }
-      } catch (err) {
-        console.warn('Failed to sync local accessory to Supabase:', a.id, err);
-      }
-    }
-    StorageService.saveAccessories(refreshedAccessories);
+    const servicePlan = planSync(StorageService.getServices(), liveServices, (x) => `${x.odometer}_${(x.serviceType || '').toLowerCase()}`, 'srv-');
+    const servicesRes = await pushAll(servicePlan, saveService);
+    StorageService.saveServices(servicesRes.out);
+    syncedServices = servicesRes.n;
+
+    const accPlan = planSync(StorageService.getAccessories(), liveAccessories, (a) => (a.itemName || '').toLowerCase().trim(), 'acc-');
+    const accRes = await pushAll(accPlan, saveAccessory);
+    StorageService.saveAccessories(accRes.out);
+    syncedAccessories = accRes.n;
 
     // 6. After uploading local-only records, pull authoritative data.
     // CRITICAL: merge, don't overwrite. The pull may arrive BEFORE a failed
@@ -811,9 +763,9 @@ export async function syncLocalEntitiesToSupabase(): Promise<{
     // Fetch may be cached/truncated; fall back to the direct Supabase lists
     // fetched at the start of this run when one of them comes back empty.
     const remoteLogs = finalLogs.length > 0 ? finalLogs : liveLogs;
-    const remoteTrips = finalTrips.length > 0 ? finalTrips : liveTrips;
-    const remoteServices = finalServices.length > 0 ? finalServices : liveServices;
-    const remoteAccessories = finalAccessories.length > 0 ? finalAccessories : liveAccessories;
+    const remoteTrips = finalTrips.length > 0 ? finalTrips : liveTrips ?? [];
+    const remoteServices = finalServices.length > 0 ? finalServices : liveServices ?? [];
+    const remoteAccessories = finalAccessories.length > 0 ? finalAccessories : liveAccessories ?? [];
 
     if (remoteLogs.length > 0 || StorageService.getLogs().some((l) => !l.synced)) {
       const merged = mergeRemoteWithPendingLogs(remoteLogs, StorageService.getLogs().filter((l) => !l.synced));
@@ -823,21 +775,22 @@ export async function syncLocalEntitiesToSupabase(): Promise<{
     if (remoteTripKeys.size > 0) {
       StorageService.saveTrips([
         ...remoteTrips,
-        ...StorageService.getTrips().filter((t) => !remoteTripKeys.has((t.name || '').toLowerCase().trim())),
+        // only never-saved local trips: a cloud-id trip missing from the cloud was deleted
+        ...StorageService.getTrips().filter((t) => isLocalId(t.id) && !remoteTripKeys.has((t.name || '').toLowerCase().trim())),
       ]);
     }
     const remoteServiceKeys = new Set(remoteServices.map((s) => `${s.odometer}_${(s.serviceType || '').toLowerCase()}`));
     if (remoteServiceKeys.size > 0) {
       StorageService.saveServices([
         ...remoteServices,
-        ...StorageService.getServices().filter((s) => !remoteServiceKeys.has(`${s.odometer}_${(s.serviceType || '').toLowerCase()}`)),
+        ...StorageService.getServices().filter((s) => isLocalId(s.id) && !remoteServiceKeys.has(`${s.odometer}_${(s.serviceType || '').toLowerCase()}`)),
       ]);
     }
     const remoteAccKeys = new Set(remoteAccessories.map((a) => (a.itemName || '').toLowerCase().trim()));
     if (remoteAccKeys.size > 0) {
       StorageService.saveAccessories([
         ...remoteAccessories,
-        ...StorageService.getAccessories().filter((a) => !remoteAccKeys.has((a.itemName || '').toLowerCase().trim())),
+        ...StorageService.getAccessories().filter((a) => isLocalId(a.id) && !remoteAccKeys.has((a.itemName || '').toLowerCase().trim())),
       ]);
     }
 

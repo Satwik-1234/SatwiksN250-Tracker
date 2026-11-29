@@ -39,7 +39,7 @@ export function LcdList({ entries, onPick }: { entries: ConsoleEntry[]; onPick: 
             </span>
             <span className="readout text-right text-[18px] leading-none" style={{ color }}>
               {value}
-              <small className="block text-[9px] font-semibold tracking-[0.1em] opacity-60">{caption}</small>
+              <small className="block text-[10px] font-semibold tracking-[0.1em]">{caption}</small>
             </span>
           </button>
         );

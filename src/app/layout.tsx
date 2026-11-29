@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ServiceWorkerRegister from "@/components/pwa/ServiceWorkerRegister";
-import { themeInitScript } from "@/components/ui/ThemeToggle";
+import { themeInitScript, ThemeSync } from "@/components/ui/ThemeToggle";
 
 
 const barlow = Barlow({
@@ -67,6 +67,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col font-sans text-[var(--color-text-1)]">
+        <ThemeSync />
         {children}
         <ServiceWorkerRegister />
       </body>

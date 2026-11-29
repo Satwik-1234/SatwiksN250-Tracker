@@ -228,6 +228,79 @@ The **+** FAB opens a sheet with: Log refill, Log ride (photo), Update odometer.
 - Points 1, 2, 3, 5 and 6 come with the Home rebuild (Tank by tank, piece 3).
 - Point 4 comes after the photo ride log (piece 4), because it needs ride photos.
 
+### 8. Analytics (approved 2026-11-28)
+
+**Why.** The owner found the current Analytics disconnected: nine unrelated cards, no conclusions, and one dual-axis chart. They want what an enthusiast and a race engineer would read. That means status at a glance, records, and the effect of setup changes, and it should refresh with every ride, refill and care job.
+
+**Approved mockup:** `docs/superpowers/mockups/2026-11-28-analytics.html` (the real numbers in it come from the 12 Nov backup). Rejected along the way:
+- A question-and-answer page.
+- Peer-style Overview plus a "Lab" tab.
+- Graphite "telemetry" panels. The owner does not want dark backgrounds.
+
+**Naming:**
+- The page is called **Analytics**.
+- No "race data sheet", "REV", or other race-themed titles in the UI (the owner found them cringe).
+- The style stays: dense tables, mono numbers, status colours.
+
+**Style rules:**
+- Pearl Day white and blue base; no dark panels.
+- Numbers are in JetBrains Mono, tabular.
+- Section headers are small condensed uppercase on a light grey bar.
+- **Status colours (RAG)** mark how a value compares, and every one ships with a symbol:
+  - green ▲ = on target
+  - yellow ● = watch
+  - red ▼ = act now
+- Mileage RAG compares against the **baseline**, the median full-to-full tank (now 38.2 km/L):
+  - green at ≥ +2 km/L
+  - yellow within ±2
+  - red at ≤ −2
+- Ride grades: A ≥ +5, B ≥ +2, C within ±2, D ≥ −5, F below −5.
+- Status colours:
+  - green `#1a9e55` (bg `#e3f5ea`, text `#126b3b`)
+  - yellow `#e8a400` (bg `#fff3d1`, text `#7a5200`)
+  - red `#e5332a` (bg `#fde8e6`, text `#b3211a`)
+- Category colours (validated, light and dark) are used only for spend and brand-share stacks:
+  - fuel / Jio-BP `#1f56d6`
+  - service / Nayara `#0e9384`
+  - gear / IOCL `#c77a14`
+  - HPCL `#8a4fd6`
+  - Other `#98a2b3`
+- Every chart has one y-axis and a hover/tap tooltip.
+
+**Layout:** a header card ("Analytics", odometer, date, RAG key), then four sticky tabs.
+
+1. **Mileage**
+   - Tiles: baseline, last tank, best, worst.
+   - Latest ride debrief: grade, km/L, Δ baseline, Δ previous best, ₹ saved, MID vs real.
+   - Delta trace: each tank vs baseline as RAG bars, with tanks estimated from bars drawn dashed.
+   - Ride log: date, type, km, km/L, Δ, ₹ saved or lost, grade.
+   - Efficiency window: rides grouped by distance band, labelled IN WINDOW / MARGINAL / OUT.
+2. **Fueling**
+   - Tiles: fills, litres, average ₹/L, average gap.
+   - Fuel strategy range bar: full range, low-fuel lamp (~3.06 L), last bar (~2.4 L), next refill date at the current pace.
+   - Fill-up log. The ₹/L chip is green at or below the median price, yellow up to +2%, red above. Each fill is marked full (F) or top-up (P), with km since the last fill.
+   - Fill cadence: days between fills, green under 10, yellow 10–14, red over 14.
+   - Fuel spend per month.
+3. **Brands**
+   - Leaderboard: tanks, litres, ₹/L, km/L, Δ, confidence (HIGH ≥ 5 tanks, MED 3–4, LOW ≤ 2), plus a one-line conclusion naming the best-evidenced brand.
+   - **Performance per month by brand:** a brand × month grid where each cell shows km/L, n and its RAG colour; estimated cells are dashed.
+   - Litres by brand per month: stacked bars.
+   - A tank is credited to the brand it was **started** on (the petrol actually ridden on).
+4. **Maintenance**
+   - Tiles: overdue, due soon, on track, km to next service.
+   - Bajaj service schedule timeline: done and next free services, with the current odometer marked.
+   - Maintenance schedule: every care item sorted by urgency, with interval, last done (or "stock" / "never"), a life bar (yellow from 80%, red when due) and what is left.
+   - Setup changes vs performance: average km/L of 3 tanks before and 3 after each change (oil change, additive, chain lube, service), with Δ and confidence.
+   - Care log activity calendar.
+   - The riding calendar heatmap (blue ramp) stays in the app as well. Mileage or Fueling is the builder's choice.
+
+**Data rules:**
+- All numbers are computed live from fuel logs, trips (rides), services, accessories and the care log. Nothing is hard-coded.
+- They update after every new ride, refill or care entry.
+- Partial top-ups use the real-mileage bar estimate (section 7).
+- Anything built on fewer than 3 tanks says so: LOW confidence, "waiting", or "too few".
+- The current Analytics charts are replaced.
+
 ## Left to the builder
 
 - Exact component split (e.g. a shared `LcdPopup`, `TelltaleGlyph`, `SegmentBar`) and the file moves.
@@ -244,3 +317,4 @@ The **+** FAB opens a sheet with: Log refill, Log ride (photo), Update odometer.
 3. Home rebuild + real mileage (points 1, 2, 3, 5, 6)
 4. Photo ride log + MID calibration (real mileage point 4)
 5. Smart reminders
+6. Analytics (section 8). Independent of 3–5; its ride-based parts fill in as the photo ride log adds rides.

@@ -13,7 +13,7 @@
   --color-border:    #dfe3ea;
   --color-text-1:    #15171c;
   --color-text-2:    #5b6474;
-  --color-text-3:    #8b93a1;
+  --color-text-3:    #667085;   /* 4.8:1 on white; was #8b93a1 (3.1:1) */
   --color-accent:    #1f56d6;   /* decal blue */
   --color-accent-strong: #1946b4;
   --color-accent-fg: #1f56d6;   /* accent text; lighter in dark */
@@ -26,7 +26,7 @@
   --color-danger-bg: #fdeceb;
   --color-warn-fg:   #a86400;
   --color-warn-bg:   #fff4e0;
-  --color-ok-fg:     #1a8a50;
+  --color-ok-fg:     #157a45;
   --color-ok-bg:     #e6f6ee;
   --color-chip-bg:   #eef1f6;
   --color-chip-fg:   #475062;
@@ -46,6 +46,12 @@
   --lamp-overdue: #ff3b30;
   --lamp-info:    #3d7dff;
   --lamp-off:     rgba(255, 255, 255, 0.14);
+  /* Analytics status (RAG): green on target, yellow watch, red act now */
+  --rag-g: #1a9e55; --rag-g-bg: #e3f5ea; --rag-g-tx: #126b3b;
+  --rag-y: #e8a400; --rag-y-bg: #fff3d1; --rag-y-tx: #7a5200;
+  --rag-r: #e5332a; --rag-r-bg: #fde8e6; --rag-r-tx: #b3211a;
+  /* Analytics categories (validated): fuel / service / gear / 4th / other */
+  --cat-1: #1f56d6; --cat-2: #0e9384; --cat-3: #c77a14; --cat-4: #8a4fd6; --cat-5: #98a2b3;
   --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04);
   --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
   --font-disp: var(--font-display), var(--font-body), system-ui, sans-serif;
@@ -65,7 +71,7 @@
   --color-border:    #1f2430;
   --color-text-1:    #eef0f3;
   --color-text-2:    #a4acbb;
-  --color-text-3:    #6f7888;
+  --color-text-3:    #8a93a3;   /* 5.3:1 on #141821 */
   --color-accent:    #3d7dff;
   --color-accent-strong: #2f6af0;
   --color-accent-fg: #8db2ff;
@@ -84,6 +90,9 @@
   --color-inverse:   #eef0f3;
   --color-inverse-fg:#0c0e12;
   --color-grid:      #1f2430;
+  --rag-g-bg: rgba(26, 158, 85, 0.18); --rag-g-tx: #5be39a;
+  --rag-y-bg: rgba(232, 164, 0, 0.18); --rag-y-tx: #ffc04d;
+  --rag-r-bg: rgba(229, 51, 42, 0.18); --rag-r-tx: #ff6a60;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }
