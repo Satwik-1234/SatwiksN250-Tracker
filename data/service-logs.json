@@ -75,12 +75,21 @@
     "documentUrl": "https://guttdxdsvpdknjztflcp.supabase.co/storage/v1/object/public/bike_documents_N250/service_bills/1794464996177_ewpjq.webp"
   },
   {
-    "id": "c223ad4c-41f0-49f9-8950-3e7a1480428f",
-    "date": "2026-11-12T00:00:00.000Z",
-    "odometer": 5021,
-    "serviceType": "Periodic service",
-    "serviceCenter": "Logged from the console",
-    "totalCost": 0,
-    "notes": "Marked done from the service lamp. Add the bill in Service when handy."
+    "id": "95e4d4a1-e697-414d-b242-bae73a5fcbc0",
+    "date": "2026-10-20T00:00:00.000Z",
+    "odometer": 5400,
+    "serviceType": "Routine Service",
+    "serviceCenter": "King size auto spa ",
+    "totalCost": 70,
+    "notes": "Odo is approximate "
+  },
+  {
+    "id": "c5229f2b-bce0-4822-a289-cc719887c927",
+    "date": "2026-11-15T00:00:00.000Z",
+    "odometer": 5780,
+    "serviceType": "Wash",
+    "serviceCenter": "King size auto spa",
+    "totalCost": 70,
+    "notes": "Odo is unclear not remember "
   }
 ]

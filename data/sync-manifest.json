@@ -1,13 +1,15 @@
 {
-  "generatedAt": "2026-11-19T15:41:40.071Z",
+  "generatedAt": "2026-12-17T13:08:17.275Z",
   "source": "postgres",
   "dbConnected": true,
   "counts": {
-    "fuelLogs": 23,
-    "trips": 6,
-    "services": 9,
+    "fuelLogs": 26,
+    "trips": 7,
+    "services": 10,
     "accessories": 9,
-    "chainLube": 1
+    "chainLube": 1,
+    "careItems": 16,
+    "careHistory": 25
   },
   "note": "Cross-verification manifest: these counts must match the app and the Google Sheet tabs."
 }
